@@ -1,5 +1,5 @@
 # Goa Tourism Pulse — Monthly Review & Footfall Intelligence Report
-**Report Cycle:** 2026-12  |  **Generated:** 2026-12-26T19:03:25Z  |  **Synthesis Engine:** `analytical_fallback`
+**Report Cycle:** 2026-12  |  **Generated:** 2026-12-26T19:04:22Z  |  **Synthesis Engine:** `analytical_fallback`
 
 ## Executive Verdict
 Goa achieved a record 10.80M arrivals in 2025 and reached 9.70M through Nov 2026 (+1.19% YoY), yet implied foreign arrivals contracted 18.3% — directly echoing guest-review frustration around Taxi Fares & App-Cab Restrictions (−0.343★), Overcrowding, Traffic & Parking (−0.197★), and Late-Night Noise & Beach Touts (−0.097★). Meanwhile, official GSPCB testing recorded 79/240 coastal water-quality exceedances (32.9%), creating sharp brand separation between slipping mass beaches (Baga, Calangute, Colva, Miramar) and rising Blue Flag / culinary stars (Morjim, Galgibaga, Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits). Latest monitored signal: “Goa not chasing numbers, for volume go to Vietnam, Thailand, says Khaunte - ETHospitalityWorld”. Immediate 30-day priority: enforce fixed QR taxi rates at GOX/GOI and beach gates, deploy live GSPCB bathing-status boards, and push transparent seafood/tariff pricing.
@@ -25,43 +25,43 @@ Models: NMF (TF-IDF, 1–2 n-grams), LDA (CountVectorizer, batch VB) · Reviews 
 ## 3. Recommended Fixes by Issue
 
 ### Taxi Fares & App-Cab Restrictions (−0.343★ drag)
-*NMF keywords:* `local, cab, app, meter, 45 arrange, arrange, alternate`  
+*NMF keywords:* `local, cab, app, meter, arrange alternate, arrange, alternate cab`  
 *LDA keywords:* `local, cab, app, meter, alternate, arrange`
 - [ ] Mandate app-based taxi kiosks (GoaMiles + open mobility API) inside all major beach zones, Mopa (GOX), and Dabolim (GOI) exits.
 - [ ] Publish QR-verifiable fixed-rate zone cards at every hotel concierge and tourist shack with direct 1364 helpline escalation.
 - [ ] License multi-stop shared airport shuttles linking GOX → Siolim/Assagao/Anjuna/Calangute and GOI → South Goa resorts.
 
 ### Overcrowding, Traffic & Parking (−0.197★ drag)
-*NMF keywords:* `traffic, lane, chaotic, entry, parking, congested, corners`  
-*LDA keywords:* `traffic, chaotic, entry, lane, parking, corners`
+*NMF keywords:* `traffic, lane, chaotic, entry, parking, compared, congested`  
+*LDA keywords:* `traffic, chaotic, lane, entry, parking, corners`
 - [ ] Introduce park-and-ride EV shuttles for Calangute–Baga, Fontainhas, Parra Palm Road, and Dudhsagar jeep counters during peak weekends.
 - [ ] Shift Dudhsagar jeep bookings to timed digital QR slots with shaded waiting bays and transparent posted pricing.
 - [ ] Build clean, solar-lit public restrooms and hydration stations at Old Goa heritage plazas and Partagali Mutt.
 
 ### Late-Night Noise & Beach Touts (−0.097★ drag)
-*NMF keywords:* `hawkers, visible tourist, balance, monitors visible, patrols restore, patrols, restore balance`  
-*LDA keywords:* `hawkers, balance, visible, decibel, patrols, restore`
+*NMF keywords:* `hawkers, tourist police, decibel, tourist, restore balance, police, monitors visible`  
+*LDA keywords:* `hawkers, aggressive, visible, decibel, monitors, restore`
 - [ ] Install IoT decibel loggers along Anjuna, Vagator, and Baga cliff zones tied to automated 10 PM outdoor sound compliance alerts.
 - [ ] Zone designated licensed water-sports & artisan kiosks to stop roaming touting on family stretches (Calangute, Baga, Colva).
 - [ ] Maintain visible Tourist Police beach patrols + QR 1364 signage every 250m for quick dispute resolution.
 
 ### Service Delays & Value Erosion (−0.080★ drag)
-*NMF keywords:* `hospitality, service, staff, table, weekend, slow turnaround, tables waiting`  
-*LDA keywords:* `hospitality, service, turnaround, hour, tables, slow`
+*NMF keywords:* `hospitality, service, staff, table, weekend, tables, tables waiting`  
+*LDA keywords:* `hospitality, service, hour, tables, table, staff`
 - [ ] Enforce printed seafood market-rate menus before table order with zero surprise cover charges on casual beach shacks.
 - [ ] Roll out SMS/WhatsApp waitlist paging at high-demand legacy icons (Britto's, Martin's Corner, Ritz Classic, Thalassa) to curb walk-in friction.
 - [ ] Invest in seasonal hospitality training to retain skilled F&B crews year-round rather than scrambling every November.
 
 ### Beach Water Quality & Sewage (−0.071★ drag)
-*NMF keywords:* `broken taps, broken, bins, entrance restrooms, restrooms broken, overflowing bins, restrooms`  
-*LDA keywords:* `bins, broken, foul, entrance, restrooms, quality`
+*NMF keywords:* `taps foul, foul, foul smell, taps, overflowing bins, restrooms broken, bins`  
+*LDA keywords:* `taps, entrance, broken, bins, smell, quality`
 - [ ] Prioritize interceptor sewage drains & mini-STPs at Miramar (8/12 failed), Colva (7/12), Baga, Calangute, Baina, and Bambolim (6/12).
 - [ ] Publish live monthly GSPCB water-safety color badges directly on beach boards and tourism portals (like Blue Flag transparency).
 - [ ] Replicate Morjim & Galgibaga Blue Flag waste protocols across the top 12 high-footfall beaches with shack-linked plastic audits.
 
 ### Tariff Surge, Mould & Room Upkeep (−0.020★ drag)
-*NMF keywords:* `room, weak, hot, peak, needs, urgently, value`  
-*LDA keywords:* `room, weak, 5500, did, fittings, easily`
+*NMF keywords:* `room, weak, hot, peak, needs, urgently, better`  
+*LDA keywords:* `room, weak, upkeep, older, 5500, high`
 - [ ] Deploy pre-monsoon & post-monsoon anti-fungal waterproofing, dehumidifier checklists, and UV AC coil servicing across mid-scale rooms.
 - [ ] Eliminate opaque mandatory gala dinner add-ons; bundle airport pickup or late checkout to defend ADR against Vietnam/Sri Lanka.
 - [ ] Add staggered mobile pre-check-in and WhatsApp concierge to cut peak flight-bank lobby queues under 8 minutes.

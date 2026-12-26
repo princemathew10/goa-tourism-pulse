@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T19:03:25Z",
+  "generated_at_utc": "2026-12-26T19:04:22Z",
   "report_month": "2026-12",
   "report_month_label": "December 2026",
   "llm_mode": "analytical_fallback",
@@ -35,9 +35,9 @@
         "cab",
         "app",
         "meter",
-        "45 arrange",
+        "arrange alternate",
         "arrange",
-        "alternate"
+        "alternate cab"
       ],
       "lda_keywords": [
         "local",
@@ -135,14 +135,14 @@
         "chaotic",
         "entry",
         "parking",
-        "congested",
-        "corners"
+        "compared",
+        "congested"
       ],
       "lda_keywords": [
         "traffic",
         "chaotic",
-        "entry",
         "lane",
+        "entry",
         "parking",
         "corners"
       ],
@@ -229,19 +229,19 @@
       "rating_drag_stars": 0.097,
       "nmf_keywords": [
         "hawkers",
-        "visible tourist",
-        "balance",
-        "monitors visible",
-        "patrols restore",
-        "patrols",
-        "restore balance"
+        "tourist police",
+        "decibel",
+        "tourist",
+        "restore balance",
+        "police",
+        "monitors visible"
       ],
       "lda_keywords": [
         "hawkers",
-        "balance",
+        "aggressive",
         "visible",
         "decibel",
-        "patrols",
+        "monitors",
         "restore"
       ],
       "monthly_mentions": [
@@ -330,16 +330,16 @@
         "staff",
         "table",
         "weekend",
-        "slow turnaround",
+        "tables",
         "tables waiting"
       ],
       "lda_keywords": [
         "hospitality",
         "service",
-        "turnaround",
         "hour",
         "tables",
-        "slow"
+        "table",
+        "staff"
       ],
       "monthly_mentions": [
         2,
@@ -422,20 +422,20 @@
       "avg_topic_rating": 1.55,
       "rating_drag_stars": 0.071,
       "nmf_keywords": [
-        "broken taps",
-        "broken",
-        "bins",
-        "entrance restrooms",
-        "restrooms broken",
+        "taps foul",
+        "foul",
+        "foul smell",
+        "taps",
         "overflowing bins",
-        "restrooms"
+        "restrooms broken",
+        "bins"
       ],
       "lda_keywords": [
-        "bins",
-        "broken",
-        "foul",
+        "taps",
         "entrance",
-        "restrooms",
+        "broken",
+        "bins",
+        "smell",
         "quality"
       ],
       "monthly_mentions": [
@@ -523,15 +523,15 @@
         "peak",
         "needs",
         "urgently",
-        "value"
+        "better"
       ],
       "lda_keywords": [
         "room",
         "weak",
+        "upkeep",
+        "older",
         "5500",
-        "did",
-        "fittings",
-        "easily"
+        "high"
       ],
       "monthly_mentions": [
         2,
@@ -608,34 +608,34 @@
       "keywords": [
         "charm",
         "heritage",
-        "lanes",
-        "indo",
-        "lanes bakeries",
-        "guides monsoon"
+        "portuguese",
+        "guides",
+        "heritage charm",
+        "engaging guides"
       ],
       "share_pct": 36.4
     },
     {
       "theme_index": 2,
       "keywords": [
-        "sunrise kayaking",
-        "swims respectful",
-        "stays",
-        "swims",
-        "calm swims",
-        "respectful eco"
+        "cove",
+        "crescent",
+        "crescent cove",
+        "eco stays",
+        "sunrise",
+        "respectful"
       ],
       "share_pct": 24.1
     },
     {
       "theme_index": 1,
       "keywords": [
-        "serene",
-        "spiritual cultural",
+        "community hospitality",
+        "community",
         "setting",
-        "deeply",
-        "deeply serene",
-        "cultural setting"
+        "serene spiritual",
+        "spiritual cultural",
+        "hospitality kept"
       ],
       "share_pct": 23.5
     },
@@ -643,11 +643,11 @@
       "theme_index": 3,
       "keywords": [
         "ghats",
-        "emerald",
-        "emerald western",
-        "thriving",
-        "trails",
-        "thriving year"
+        "year round",
+        "western ghats",
+        "western",
+        "round",
+        "prove"
       ],
       "share_pct": 16.0
     }
