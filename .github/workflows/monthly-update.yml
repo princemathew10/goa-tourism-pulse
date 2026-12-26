@@ -26,7 +26,7 @@ jobs:
       - name: Install NLP pipeline dependencies
         run: python -m pip install --upgrade pip && pip install -r pipeline/requirements.txt
 
-      - name: Fetch live RSS signals & run topic modelling + report
+      - name: Fetch live RSS/API signals & run topic modelling + report
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
@@ -34,14 +34,15 @@ jobs:
           OLLAMA_MODEL: ${{ secrets.OLLAMA_MODEL || 'llama3.2' }}
         run: python pipeline/run_monthly_pipeline.py
 
-      - name: Commit updated data & monthly report
+      - name: Commit updated data & monthly archive
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/monthly_insights.json data/live_signals.json reports/
+          git add data/monthly_insights.json data/live_signals.json data/reviews_corpus.json data/venues.json reports/
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
             git commit -m "chore(data): automated monthly Goa Tourism Pulse update ($(date -u +%Y-%m))"
-            git push
+            git pull --rebase origin main
+            git push origin main
           fi

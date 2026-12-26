@@ -356,13 +356,20 @@ def build_insights():
             "rising_count": sum(1 for v in v_tier if v["trend"] == "rising")
         }
 
+    # Dynamic monthly cycle (rolls automatically into 2027, 2028, ...)
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    report_month = now_utc.strftime("%Y-%m")
+    report_month_label = now_utc.strftime("%B %Y")
+    latest_headline = (live.get("headlines") or [{}])[0].get("title", "")
+    headline_note = f" Latest monitored signal: “{latest_headline}”." if latest_headline else ""
+
     # Build executive summary via local Ollama LLM (or grounded analytical fallback)
     top3 = topic_stats[:3]
     prompt = (
-        "You are a Goa Tourism Intelligence analyst writing the December 2026 monthly executive brief.\n"
-        f"Official DoT Goa data: 2025 total = 10,802,410 (10.28M dom, 517,802 foreign). "
-        f"Jan-Nov 2026 = 9,698,737 (+1.19% YoY; domestic +2.15%, implied foreign -18.3%). "
-        f"GSPCB water tests: 79/240 samples failed (Miramar 8/12, Colva 7/12, Baga/Calangute 6/12). "
+        f"You are a Goa Tourism Intelligence analyst writing the {report_month_label} monthly executive brief.\n"
+        f"Official DoT Goa baseline: 2025 total = 10,802,410 (10.28M dom, 517,802 foreign). "
+        f"Latest YTD (Jan-Nov 2026) = 9,698,737 (+1.19% YoY; domestic +2.15%, implied foreign -18.3%). "
+        f"GSPCB water tests: 79/240 samples failed (Miramar 8/12, Colva 7/12, Baga/Calangute 6/12).{headline_note} "
         f"Topic model (n={len(reviews)}, avg {avg_rating}★) top 3 rating drags: "
         + "; ".join([f"{t['title']} (-{t['rating_drag_stars']}★, {t['share_of_negative_pct']}% neg)" for t in top3])
         + ". Write a concise 3-sentence executive verdict and 2 priority actions."
@@ -376,14 +383,15 @@ def build_insights():
             f"and {top3[2]['title']} (−{top3[2]['rating_drag_stars']}★). Meanwhile, official GSPCB testing recorded "
             f"79/240 coastal water-quality exceedances (32.9%), creating sharp brand separation between slipping mass "
             f"beaches (Baga, Calangute, Colva, Miramar) and rising Blue Flag / culinary stars (Morjim, Galgibaga, "
-            f"Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits). Immediate "
-            f"30-day priority: enforce fixed QR taxi rates at GOX/GOI and beach gates, deploy live GSPCB bathing-status "
-            f"boards, and push transparent seafood/tariff pricing ahead of the peak December–February window."
+            f"Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits).{headline_note} "
+            f"Immediate 30-day priority: enforce fixed QR taxi rates at GOX/GOI and beach gates, deploy live GSPCB "
+            f"bathing-status boards, and push transparent seafood/tariff pricing."
         )
 
     output = {
-        "generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "report_month": "2026-12",
+        "generated_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "report_month": report_month,
+        "report_month_label": report_month_label,
         "llm_mode": llm_mode,
         "ollama_command": "OLLAMA_MODEL=llama3.2 python3 pipeline/run_monthly_pipeline.py",
         "model_metadata": {
@@ -407,8 +415,28 @@ def build_insights():
 
     OUT_JSON.write_text(json.dumps(output, indent=2, ensure_ascii=False))
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    write_markdown_report(output, footfall, venues, REPORTS_DIR / "monthly_report_2026-12.md")
-    print(f"Topic model complete ({llm_mode}). LDA perplexity={lda_perplexity}. Wrote {OUT_JSON}")
+    archive_file = REPORTS_DIR / f"monthly_report_{report_month}.md"
+    latest_file = REPORTS_DIR / "latest_report.md"
+    write_markdown_report(output, footfall, venues, archive_file)
+    latest_file.write_text(archive_file.read_text(encoding="utf-8"), encoding="utf-8")
+
+    # Maintain stable JSON archive index for the dashboard
+    archive_entries = sorted(
+        [
+            {
+                "month": p.stem.replace("monthly_report_", ""),
+                "file": f"reports/{p.name}",
+            }
+            for p in REPORTS_DIR.glob("monthly_report_*.md")
+        ],
+        key=lambda x: x["month"],
+        reverse=True,
+    )
+    (REPORTS_DIR / "archive_index.json").write_text(
+        json.dumps({"latest": f"reports/latest_report.md", "reports": archive_entries}, indent=2),
+        encoding="utf-8",
+    )
+    print(f"Topic model complete ({llm_mode}, cycle={report_month}). LDA perplexity={lda_perplexity}. Wrote {OUT_JSON}")
 
 
 def write_markdown_report(insights, footfall, venues, path: Path):

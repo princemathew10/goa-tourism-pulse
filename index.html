@@ -38,7 +38,7 @@
       </nav>
 
       <div class="header-meta">
-        <span class="cycle-chip" id="report-cycle-chip" title="Latest monthly pipeline cycle">Cycle · Dec 2026</span>
+        <span class="cycle-chip" id="report-cycle-chip" title="Latest monthly pipeline cycle">Cycle · Latest</span>
         <button class="btn-outline" id="btn-download-report" title="Download latest Markdown intelligence report">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
           Report .md
@@ -75,7 +75,7 @@
         <div class="verdict-header">
           <div>
             <span class="eyebrow">Monthly Intelligence Verdict</span>
-            <h2>December 2026 Executive Synthesis</h2>
+            <h2 id="verdict-heading">Monthly Executive Synthesis</h2>
           </div>
           <span class="engine-badge" id="llm-mode-badge">Engine: Analytical + Ollama-Ready</span>
         </div>
@@ -324,7 +324,7 @@
           <span class="eyebrow">GitHub Actions Cron · Real-Time Monthly Automation</span>
           <h2 id="pipe-title">Automated Topic Pipeline, Local LLM &amp; Live Sources</h2>
         </div>
-        <button class="btn-primary" id="btn-download-report-2">Download Dec 2026 Report (.md)</button>
+        <button class="btn-primary" id="btn-download-report-2">Download Latest Report (.md)</button>
       </div>
 
       <div class="pipeline-flow">
@@ -403,7 +403,7 @@ OLLAMA_MODEL=llama3.2 python3 pipeline/run_monthly_pipeline.py</code></pre>
   <footer class="site-footer">
     <div class="footer-inner">
       <p><strong>Goa Tourism Pulse</strong> · Built for transparent destination intelligence &amp; monthly automated updates on GitHub Pages.</p>
-      <p class="mono-sm">Helpline: 1364 · Data last updated Dec 2026</p>
+      <p class="mono-sm" id="footer-updated">Helpline: 1364 · Automated monthly update</p>
     </div>
   </footer>
 

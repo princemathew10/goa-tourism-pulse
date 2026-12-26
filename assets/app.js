@@ -17,7 +17,7 @@
       fetch('./data/monthly_insights.json').then(r => r.json()),
       fetch('./data/live_signals.json').then(r => r.json()).catch(() => ({ headlines: [], connectors: {} })),
       fetch('./assets/goa_coastline.geojson').then(r => r.json()).catch(() => null),
-      fetch('./reports/monthly_report_2026-12.md').then(r => r.text()).catch(() => '')
+      fetch('./reports/latest_report.md').then(r => r.ok ? r.text() : '').catch(() => '')
     ]);
     state = { footfall, venues, insights, live, geojson, reportMd };
   }
@@ -55,8 +55,13 @@
     const h26 = state.footfall.headline_2026_ytd;
     const mm = state.insights.model_metadata;
     const topPain = state.insights.topics[0];
+    const cycleLabel = state.insights.report_month_label || state.insights.report_month;
 
-    document.getElementById('report-cycle-chip').textContent = `Cycle · ${state.insights.report_month}`;
+    document.getElementById('report-cycle-chip').textContent = `Cycle · ${cycleLabel}`;
+    const vh = document.getElementById('verdict-heading');
+    if (vh) vh.textContent = `${cycleLabel} Executive Synthesis`;
+    const dl2 = document.getElementById('btn-download-report-2');
+    if (dl2) dl2.textContent = `Download ${cycleLabel} Report (.md)`;
     document.getElementById('llm-mode-badge').textContent = state.insights.llm_mode.startsWith('ollama')
       ? `Local LLM: ${state.insights.llm_mode}`
       : 'Engine: Guided TF-IDF/LDA · Ollama-Ready';
@@ -328,7 +333,10 @@
   }
 
   function renderPipeline() {
-    document.getElementById('live-checked-at').textContent = `Checked: ${(state.live.last_checked_utc || '').slice(0, 10)}`;
+    const checkedDate = (state.live.last_checked_utc || state.insights.generated_at_utc || '').slice(0, 10);
+    document.getElementById('live-checked-at').textContent = `Checked: ${checkedDate}`;
+    const footerEl = document.getElementById('footer-updated');
+    if (footerEl && checkedDate) footerEl.textContent = `Helpline: 1364 · Auto-updated ${checkedDate}`;
     const conn = state.live.connectors || {};
     document.getElementById('connectors-grid').innerHTML = Object.entries(conn).map(([k, v]) => `
       <div class="conn-item">

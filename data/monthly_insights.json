@@ -1,6 +1,7 @@
 {
-  "generated_at_utc": "2026-12-26T18:40:30Z",
+  "generated_at_utc": "2026-12-26T19:03:25Z",
   "report_month": "2026-12",
+  "report_month_label": "December 2026",
   "llm_mode": "analytical_fallback",
   "ollama_command": "OLLAMA_MODEL=llama3.2 python3 pipeline/run_monthly_pipeline.py",
   "model_metadata": {
@@ -17,7 +18,7 @@
     "total_rating_drag": 0.8,
     "corpus_provenance": "structured_corpus_modeled_on_verified_2025_2026_themes"
   },
-  "executive_summary": "Goa achieved a record 10.80M arrivals in 2025 and reached 9.70M through Nov 2026 (+1.19% YoY), yet implied foreign arrivals contracted 18.3% — directly echoing guest-review frustration around Taxi Fares & App-Cab Restrictions (−0.343★), Overcrowding, Traffic & Parking (−0.197★), and Late-Night Noise & Beach Touts (−0.097★). Meanwhile, official GSPCB testing recorded 79/240 coastal water-quality exceedances (32.9%), creating sharp brand separation between slipping mass beaches (Baga, Calangute, Colva, Miramar) and rising Blue Flag / culinary stars (Morjim, Galgibaga, Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits). Immediate 30-day priority: enforce fixed QR taxi rates at GOX/GOI and beach gates, deploy live GSPCB bathing-status boards, and push transparent seafood/tariff pricing ahead of the peak December–February window.",
+  "executive_summary": "Goa achieved a record 10.80M arrivals in 2025 and reached 9.70M through Nov 2026 (+1.19% YoY), yet implied foreign arrivals contracted 18.3% — directly echoing guest-review frustration around Taxi Fares & App-Cab Restrictions (−0.343★), Overcrowding, Traffic & Parking (−0.197★), and Late-Night Noise & Beach Touts (−0.097★). Meanwhile, official GSPCB testing recorded 79/240 coastal water-quality exceedances (32.9%), creating sharp brand separation between slipping mass beaches (Baga, Calangute, Colva, Miramar) and rising Blue Flag / culinary stars (Morjim, Galgibaga, Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits). Latest monitored signal: “Goa not chasing numbers, for volume go to Vietnam, Thailand, says Khaunte - ETHospitalityWorld”. Immediate 30-day priority: enforce fixed QR taxi rates at GOX/GOI and beach gates, deploy live GSPCB bathing-status boards, and push transparent seafood/tariff pricing.",
   "topics": [
     {
       "id": "taxi_transport",
@@ -791,5 +792,5 @@
       "rising_count": 38
     }
   },
-  "live_headline_count": 15
+  "live_headline_count": 20
 }
