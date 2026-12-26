@@ -32,7 +32,7 @@
       <nav class="main-nav" aria-label="Primary dashboard sections">
         <button class="nav-btn active" data-tab="overview" id="nav-overview">Overview</button>
         <button class="nav-btn" data-tab="heatmap" id="nav-heatmap">Goa Heatmap</button>
-        <button class="nav-btn" data-tab="diagnostics" id="nav-diagnostics">Rating Drivers</button>
+        <button class="nav-btn" data-tab="diagnostics" id="nav-diagnostics">Insights &amp; Fixes</button>
         <button class="nav-btn" data-tab="places" id="nav-places">Legacy &amp; New Finds</button>
         <button class="nav-btn" data-tab="pipeline" id="nav-pipeline">Monthly Pipeline</button>
       </nav>
@@ -176,10 +176,15 @@
     <section class="view" id="view-heatmap" aria-labelledby="heatmap-title">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Spatial Seasonality · 37 Tracked Spots</span>
+          <span class="eyebrow" id="heatmap-eyebrow">Spatial Seasonality · OpenStreetMap Verified Spots</span>
           <h2 id="heatmap-title">Monthly Favorite Spots Heatmap of Goa</h2>
         </div>
         <div class="map-toolbar">
+          <div class="segmented" id="map-basemap-toggle" title="Choose free map basemap">
+            <button class="seg-btn active" data-basemap="topo">Topo</button>
+            <button class="seg-btn" data-basemap="osm">Street</button>
+            <button class="seg-btn" data-basemap="satellite">Satellite</button>
+          </div>
           <div class="segmented" id="map-layer-toggle">
             <button class="seg-btn active" data-layer="footfall">Visitor Heat</button>
             <button class="seg-btn" data-layer="sentiment">Sentiment</button>
@@ -249,12 +254,12 @@
       </div>
     </section>
 
-    <!-- ============ VIEW 3: RATING DRIVERS / TOPIC MODEL ============ -->
+    <!-- ============ VIEW 3: REVIEW INSIGHTS & MONTHLY FIX PLAN ============ -->
     <section class="view" id="view-diagnostics" aria-labelledby="diag-title">
       <div class="section-head">
         <div>
-          <span class="eyebrow">scikit-learn TF-IDF / NMF + LDA + Local LLM</span>
-          <h2 id="diag-title">What’s Hurting Ratings &amp; Monthly Fix Plan</h2>
+          <span class="eyebrow">Guest Review Topic Modelling · Actionable Fixes</span>
+          <h2 id="diag-title">Review Insights &amp; Monthly Fix Plan</h2>
         </div>
         <div class="filter-inline">
           <label for="diag-category-filter">Category:</label>
@@ -266,30 +271,6 @@
             <option value="Heritage & Nature">Heritage &amp; Nature</option>
           </select>
         </div>
-      </div>
-
-      <div class="model-metrics-bar" id="model-metrics-bar"></div>
-
-      <div class="grid-2-wide">
-        <article class="panel">
-          <div class="panel-head">
-            <div>
-              <span class="eyebrow">Seasonal Pain Evolution</span>
-              <h3>Monthly Mention Volume by Rating-Hurting Topic</h3>
-            </div>
-          </div>
-          <div class="chart-wrap lg"><canvas id="chart-topic-timeline"></canvas></div>
-        </article>
-
-        <article class="panel">
-          <div class="panel-head">
-            <div>
-              <span class="eyebrow">Positive Signal Extraction (NMF)</span>
-              <h3>What Guests Love Most (4–5★ Reviews)</h3>
-            </div>
-          </div>
-          <div id="positive-themes-list" class="pos-themes"></div>
-        </article>
       </div>
 
       <div class="topics-grid" id="topics-grid"></div>

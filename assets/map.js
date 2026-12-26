@@ -1,33 +1,70 @@
-/* Goa Tourism Pulse — Interactive 12-Month Goa Heatmap (Leaflet + GeoJSON + Canvas Thermal Glow) */
+/* Goa Tourism Pulse — Interactive 12-Month Goa Heatmap (Free Esri/OSM Tiles + Real GeoJSON + Google Maps/Search Links) */
 window.GoaMap = (function () {
   let map = null;
+  let baseTileLayer = null;
   let geoLayer = null;
   let heatLayerGroup = null;
   let markerLayerGroup = null;
   let venuesData = [];
   let footfallData = null;
-  let currentMonth = 12; // Default December
+  let currentMonth = 12;
   let currentLayer = 'footfall';
   let currentZone = 'all';
+  let currentBasemap = 'topo';
   let playTimer = null;
   let onVenueSelect = null;
 
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-  const ZONE_BOUNDS = {
-    all: [[14.88, 73.62], [15.80, 74.36]],
-    'North Goa': [[15.44, 73.66], [15.75, 74.02]],
-    'South Goa': [[14.92, 73.85], [15.36, 74.16]],
-    'Hinterland': [[15.22, 73.88], [15.72, 74.36]]
+  // Free, NO-API-KEY public basemaps (replaces CARTO which now requires an API key)
+  const BASEMAPS = {
+    topo: {
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+      options: {
+        attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap contributors',
+        maxZoom: 17,
+        minZoom: 8
+      }
+    },
+    osm: {
+      url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      options: {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 18,
+        minZoom: 8
+      }
+    },
+    satellite: {
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      options: {
+        attribution: 'Tiles &copy; Esri &mdash; Earthstar Geographics',
+        maxZoom: 17,
+        minZoom: 8
+      }
+    }
   };
 
+  const ZONE_BOUNDS = {
+    all: [[14.88, 73.65], [15.79, 74.36]],
+    'North Goa': [[15.44, 73.66], [15.76, 74.02]],
+    'South Goa': [[14.92, 73.86], [15.36, 74.16]],
+    'Hinterland': [[15.22, 73.88], [15.70, 74.36]]
+  };
+
+  function googleMapsUrl(v) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ', Goa, India')}`;
+  }
+
+  function googleSearchUrl(v) {
+    return `https://www.google.com/search?q=${encodeURIComponent(v.name + ' Goa')}`;
+  }
+
   function heatColor(val) {
-    // 0..100 => serene sea teal -> warm amber -> glowing terracotta coral
     if (val >= 85) return '#B83B28';
     if (val >= 70) return '#D9643A';
     if (val >= 55) return '#E59B38';
-    if (val >= 38) return '#3D9A93';
+    if (val >= 38) return '#2F948D';
     return '#1D6472';
   }
 
@@ -46,6 +83,15 @@ window.GoaMap = (function () {
     return '#267754';
   }
 
+  function setBasemap(key) {
+    if (!map || !BASEMAPS[key]) return;
+    currentBasemap = key;
+    if (baseTileLayer) map.removeLayer(baseTileLayer);
+    const cfg = BASEMAPS[key];
+    baseTileLayer = L.tileLayer(cfg.url, cfg.options).addTo(map);
+    baseTileLayer.bringToBack();
+  }
+
   function init(venues, footfall, geojson, selectCallback) {
     venuesData = venues;
     footfallData = footfall;
@@ -54,28 +100,26 @@ window.GoaMap = (function () {
     const el = document.getElementById('goa-map');
     if (!el || map) return;
 
+    const ey = document.getElementById('heatmap-eyebrow');
+    if (ey) ey.textContent = `Spatial Seasonality · ${venues.length} OpenStreetMap-Verified Spots`;
+
     map = L.map('goa-map', {
       zoomControl: true,
-      scrollWheelZoom: false
-    }).fitBounds(ZONE_BOUNDS.all, { padding: [18, 18] });
+      scrollWheelZoom: true
+    }).fitBounds(ZONE_BOUNDS.all, { padding: [16, 16] });
 
-    // CartoDB Positron clean coastal basemap
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
-      maxZoom: 14,
-      minZoom: 8
-    }).addTo(map);
+    setBasemap('topo');
 
-    // Offline-resilient Goa North & South District polygon outlines
+    // Crisp real OpenStreetMap district boundary overlay
     if (geojson) {
       geoLayer = L.geoJSON(geojson, {
         style: feature => ({
           color: '#0F3D46',
-          weight: 1.5,
-          opacity: 0.42,
-          fillColor: feature.properties.name === 'North Goa' ? '#F5EFE4' : '#EFE8DA',
-          fillOpacity: 0.35
+          weight: 1.8,
+          dashArray: '4 4',
+          opacity: 0.55,
+          fillColor: feature.properties.name === 'North Goa' ? '#146C78' : '#C87E21',
+          fillOpacity: 0.05
         })
       }).addTo(map);
     }
@@ -109,6 +153,14 @@ window.GoaMap = (function () {
   }
 
   function bindControls() {
+    document.querySelectorAll('#map-basemap-toggle .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#map-basemap-toggle .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        setBasemap(btn.dataset.basemap);
+      });
+    });
+
     document.querySelectorAll('#map-layer-toggle .seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#map-layer-toggle .seg-btn').forEach(b => b.classList.remove('active'));
@@ -123,7 +175,7 @@ window.GoaMap = (function () {
         document.querySelectorAll('#map-zone-toggle .seg-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentZone = btn.dataset.zone;
-        map.flyToBounds(ZONE_BOUNDS[currentZone], { padding: [22, 22], duration: 0.65 });
+        map.flyToBounds(ZONE_BOUNDS[currentZone], { padding: [20, 20], duration: 0.6 });
         render();
       });
     });
@@ -163,26 +215,51 @@ window.GoaMap = (function () {
     return venuesData.filter(v => currentZone === 'all' || v.region === currentZone);
   }
 
+  function buildPopupHtml(v, mIdx, accentColor) {
+    const heat = v.monthly_heat[mIdx];
+    const gMap = googleMapsUrl(v);
+    const gSearch = googleSearchUrl(v);
+    const extra = currentLayer === 'water' && v.water_risk
+      ? `<div style="margin:4px 0;font-weight:700;color:${accentColor}">${v.water_risk}</div>`
+      : `<div style="margin:4px 0;color:#435B60">${MONTHS[mIdx]} Heat: <strong>${heat}/100</strong> · <strong>★ ${v.rating}</strong> (${v.review_count.toLocaleString()})</div>`;
+
+    return `
+      <div class="map-popup-card">
+        <a href="${gSearch}" target="_blank" rel="noopener noreferrer" class="popup-title-link" title="Search ${v.name} on Google">
+          ${v.name} <span style="font-size:11px">↗</span>
+        </a>
+        <div class="popup-sub">${v.tier} · ${v.category} · ${v.taluka}</div>
+        ${extra}
+        <div class="popup-sig">${v.signature}</div>
+        <div class="popup-actions">
+          <a href="${gMap}" target="_blank" rel="noopener noreferrer" class="popup-btn primary">Google Maps ↗</a>
+          <a href="${gSearch}" target="_blank" rel="noopener noreferrer" class="popup-btn">Google Search</a>
+          <button type="button" class="popup-btn" onclick="window.GoaApp && window.GoaApp.openVenueById('${v.id}')">Details</button>
+        </div>
+      </div>`;
+  }
+
   function renderLegend() {
     const el = document.getElementById('map-legend');
     if (!el) return;
     if (currentLayer === 'footfall') {
-      el.innerHTML = `<span><strong>Heat Intensity (${MONTHS[currentMonth - 1]}):</strong></span>
+      el.innerHTML = `<span><strong>${MONTHS[currentMonth - 1]} Heat:</strong></span>
         <span>Low</span>
-        <span class="legend-grad" style="background:linear-gradient(90deg,#1D6472,#3D9A93,#E59B38,#D9643A,#B83B28)"></span>
-        <span>Peak</span>`;
+        <span class="legend-grad" style="background:linear-gradient(90deg,#1D6472,#2F948D,#E59B38,#D9643A,#B83B28)"></span>
+        <span>Peak</span>
+        <span class="mono-sm" style="margin-left:4px">Click pin → Google Maps / Search</span>`;
     } else if (currentLayer === 'sentiment') {
       el.innerHTML = `<span><i class="legend-dot" style="background:#267754"></i>Delight (≥0.85)</span>
         <span><i class="legend-dot" style="background:#459B82"></i>Positive</span>
         <span><i class="legend-dot" style="background:#C87E21"></i>Mixed</span>
-        <span><i class="legend-dot" style="background:#C2593F"></i>Strained (&lt;0.55)</span>`;
+        <span><i class="legend-dot" style="background:#C2593F"></i>Strained</span>`;
     } else if (currentLayer === 'water') {
       el.innerHTML = `<span><i class="legend-dot" style="background:#146C78"></i>Blue Flag</span>
         <span><i class="legend-dot" style="background:#267754"></i>Low Risk</span>
-        <span><i class="legend-dot" style="background:#D4882A"></i>Moderate (4/12 fail)</span>
+        <span><i class="legend-dot" style="background:#D4882A"></i>Moderate</span>
         <span><i class="legend-dot" style="background:#B83B28"></i>High (6–8/12 fail)</span>`;
     } else {
-      el.innerHTML = `<span><i class="legend-dot" style="background:#267754"></i>Exciting New Find (2025–26)</span>
+      el.innerHTML = `<span><i class="legend-dot" style="background:#267754"></i>New Find (2025–26)</span>
         <span><i class="legend-dot" style="background:#C87E21"></i>Legacy Icon</span>`;
     }
   }
@@ -190,7 +267,6 @@ window.GoaMap = (function () {
   function render() {
     if (!map) return;
 
-    // Update month pills active state
     document.querySelectorAll('#months-track .month-pill').forEach(btn => {
       const active = Number(btn.dataset.month) === currentMonth;
       btn.classList.toggle('active', active);
@@ -209,36 +285,36 @@ window.GoaMap = (function () {
 
       if (currentLayer === 'footfall') {
         color = heatColor(heat);
-        radiusMeters = 2000 + heat * 62;
-        markerRadius = 5 + (heat / 100) * 5;
+        radiusMeters = 1400 + heat * 36;
+        markerRadius = 4.5 + (heat / 100) * 4.5;
       } else if (currentLayer === 'sentiment') {
         color = sentimentColor(v.sentiment);
-        radiusMeters = 3200 + v.sentiment * 3400;
-        markerRadius = 7.5;
+        radiusMeters = 2000 + v.sentiment * 2200;
+        markerRadius = 6.5;
       } else if (currentLayer === 'water') {
         if (v.category !== 'Beach') return;
         color = waterColor(v);
-        radiusMeters = v.water_risk && v.water_risk.includes('High') ? 7000 : 4800;
-        markerRadius = 8.5;
+        radiusMeters = v.water_risk && v.water_risk.includes('High') ? 5400 : 3400;
+        markerRadius = 8;
       } else {
         color = v.tier === 'New Find' ? '#267754' : '#C87E21';
-        radiusMeters = 3800;
-        markerRadius = 7.5;
+        radiusMeters = 2500;
+        markerRadius = 6.5;
       }
 
-      // Multi-ring soft thermal aura for painterly heatmap feel
+      // Soft thermal heat aura
       L.circle([v.lat, v.lng], {
-        radius: radiusMeters * 1.45,
+        radius: radiusMeters * 1.4,
         fillColor: color,
-        fillOpacity: currentLayer === 'footfall' ? 0.14 : 0.16,
+        fillOpacity: currentLayer === 'footfall' ? 0.13 : 0.15,
         stroke: false,
         interactive: false
       }).addTo(heatLayerGroup);
 
       L.circle([v.lat, v.lng], {
-        radius: radiusMeters * 0.85,
+        radius: radiusMeters * 0.78,
         fillColor: color,
-        fillOpacity: currentLayer === 'footfall' ? 0.28 : 0.24,
+        fillOpacity: currentLayer === 'footfall' ? 0.25 : 0.22,
         stroke: false,
         interactive: false
       }).addTo(heatLayerGroup);
@@ -246,24 +322,16 @@ window.GoaMap = (function () {
       const dot = L.circleMarker([v.lat, v.lng], {
         radius: markerRadius,
         color: '#FFFFFF',
-        weight: 1.8,
+        weight: 1.5,
         fillColor: color,
         fillOpacity: 0.94
       }).addTo(markerLayerGroup);
 
-      const extraLine = currentLayer === 'water'
-        ? `<div style="font-weight:600;color:${color}">${v.water_risk}</div>`
-        : `<div>${MONTHS[mIdx]} Heat: <strong>${heat}/100</strong> · ${v.rating}★</div>`;
-
+      dot.bindPopup(buildPopupHtml(v, mIdx, color), { maxWidth: 280, minWidth: 220 });
       dot.bindTooltip(
-        `<div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;line-height:1.35">
-          <strong>${v.name}</strong><br/>
-          <span style="color:#6C8084">${v.tier} · ${v.category} · ${v.taluka}</span>
-          ${extraLine}
-        </div>`,
-        { direction: 'top', offset: [0, -6] }
+        `<span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:600">${v.name}</span> <span style="color:#6C8084;font-size:11px">(${v.rating}★)</span>`,
+        { direction: 'top', offset: [0, -5] }
       );
-      dot.on('click', () => { if (onVenueSelect) onVenueSelect(v); });
     });
 
     renderLegend();
@@ -304,7 +372,7 @@ window.GoaMap = (function () {
     }
 
     const topEl = document.getElementById('side-top-spots');
-    topEl.innerHTML = list.slice(0, 6).map(v => {
+    topEl.innerHTML = list.slice(0, 7).map(v => {
       const val = currentLayer === 'sentiment'
         ? Math.round(v.sentiment * 100)
         : v.monthly_heat[mIdx];
@@ -318,12 +386,12 @@ window.GoaMap = (function () {
 
       return `<div class="fav-row" data-vid="${v.id}">
         <div class="fav-top">
-          <span>${v.name}</span>
+          <a href="${googleSearchUrl(v)}" target="_blank" rel="noopener noreferrer" class="fav-link" onclick="event.stopPropagation()" title="Google Search ${v.name}">${v.name}</a>
           <span class="mono-sm" style="color:${barColor};font-weight:700">${rightTxt}</span>
         </div>
         <div class="fav-sub">
-          <span>${v.taluka} · ${v.category}</span>
-          <span>${v.rating}★ · ${v.tier}</span>
+          <span>${v.taluka} · ${v.category} · ${v.rating}★</span>
+          <a href="${googleMapsUrl(v)}" target="_blank" rel="noopener noreferrer" class="fav-map-link" onclick="event.stopPropagation()">Maps ↗</a>
         </div>
         <div class="fav-bar"><i style="width:${Math.min(val, 100)}%;background:${barColor}"></i></div>
       </div>`;
@@ -333,8 +401,11 @@ window.GoaMap = (function () {
       row.addEventListener('click', () => {
         const venue = venuesData.find(x => x.id === row.dataset.vid);
         if (venue) {
-          map.flyTo([venue.lat, venue.lng], 12, { duration: 0.6 });
-          if (onVenueSelect) onVenueSelect(venue);
+          map.flyTo([venue.lat, venue.lng], 13, { duration: 0.6 });
+          L.popup({ maxWidth: 280, minWidth: 220 })
+            .setLatLng([venue.lat, venue.lng])
+            .setContent(buildPopupHtml(venue, mIdx, heatColor(venue.monthly_heat[mIdx])))
+            .openOn(map);
         }
       });
     });
@@ -346,5 +417,5 @@ window.GoaMap = (function () {
     }
   }
 
-  return { init, invalidate, stopPlay };
+  return { init, invalidate, stopPlay, googleMapsUrl, googleSearchUrl };
 })();

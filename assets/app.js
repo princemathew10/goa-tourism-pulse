@@ -30,9 +30,6 @@
     } else {
       GoaMap.stopPlay();
     }
-    if (tab === 'diagnostics') {
-      GoaCharts.renderTopicTimeline(state.insights);
-    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     history.replaceState(null, '', `#${tab}`);
   }
@@ -66,7 +63,7 @@
     document.getElementById('executive-summary-text').textContent = state.insights.executive_summary;
     document.getElementById('total-gap-label').textContent = `−${mm.total_rating_drag.toFixed(2)}★`;
     document.getElementById('corpus-note').textContent =
-      `Analyzed ${mm.total_reviews_analyzed} reviews across 37 venues · LDA perplexity ${mm.lda_perplexity}`;
+      `Analyzed ${mm.total_reviews_analyzed} reviews across ${state.venues.length} Goa spots · LDA perplexity ${mm.lda_perplexity}`;
 
     const kpis = [
       {
@@ -114,7 +111,6 @@
     GoaCharts.renderEntryModes(state.footfall, 'scheduled');
     GoaCharts.renderWaterQuality(state.footfall);
 
-    // Chart mode switchers
     document.querySelectorAll('#annual-chart-mode .seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#annual-chart-mode .seg-btn').forEach(b => b.classList.remove('active'));
@@ -149,22 +145,6 @@
   }
 
   function renderDiagnostics() {
-    const mm = state.insights.model_metadata;
-    document.getElementById('model-metrics-bar').innerHTML = `
-      <div class="metric-tile"><small>Total Reviews Modeled</small><strong>${mm.total_reviews_analyzed}</strong></div>
-      <div class="metric-tile"><small>Critical Reviews (≤3★)</small><strong>${mm.negative_reviews_modeled} (${Math.round(mm.negative_reviews_modeled / mm.total_reviews_analyzed * 100)}%)</strong></div>
-      <div class="metric-tile"><small>Overall vs Benchmark</small><strong>${mm.overall_avg_rating}★ <span style="font-size:0.75rem;color:#C2593F">/ ${mm.baseline_benchmark_rating}★</span></strong></div>
-      <div class="metric-tile"><small>LDA Perplexity</small><strong>${mm.lda_perplexity}</strong></div>`;
-
-    document.getElementById('positive-themes-list').innerHTML = state.insights.positive_themes.map((p, i) => `
-      <div class="pos-theme-item">
-        <div class="pos-theme-top">
-          <span>Winning Theme #${i + 1}</span>
-          <span>${p.share_pct}% of positive reviews</span>
-        </div>
-        <div class="kw-wrap">${p.keywords.map(k => `<span class="kw-chip">${k}</span>`).join('')}</div>
-      </div>`).join('');
-
     const drawTopics = (cat = 'all') => {
       const list = state.insights.topics.filter(t => cat === 'all' || (t.category_breakdown && t.category_breakdown[cat] > 0));
       document.getElementById('topics-grid').innerHTML = list.map((t, idx) => `
@@ -203,14 +183,17 @@
 
     drawTopics('all');
     document.getElementById('diag-category-filter').addEventListener('change', e => drawTopics(e.target.value));
-    GoaCharts.renderTopicTimeline(state.insights);
   }
 
   function renderVenues() {
-    const tc = state.insights.tier_comparison;
+    const legacyList = state.venues.filter(v => v.tier === 'Legacy');
+    const newList = state.venues.filter(v => v.tier === 'New Find');
+    const avg = arr => (arr.reduce((s, x) => s + x.rating, 0) / Math.max(arr.length, 1)).toFixed(2);
+    const rising = arr => arr.filter(x => x.trend === 'rising').length;
+
     document.getElementById('tier-summary-chips').innerHTML = `
-      <div class="tier-chip">Legacy Icons: <strong>${tc['Legacy'].venue_count} spots · ${tc['Legacy'].avg_venue_rating}★ avg</strong> (${tc['Legacy'].rising_count} rising)</div>
-      <div class="tier-chip">New Finds 2025–26: <strong>${tc['New Find'].venue_count} spots · ${tc['New Find'].avg_venue_rating}★ avg</strong> (${tc['New Find'].rising_count} rising)</div>`;
+      <div class="tier-chip">Legacy Icons: <strong>${legacyList.length} spots · ${avg(legacyList)}★ avg</strong> (${rising(legacyList)} rising)</div>
+      <div class="tier-chip">New Finds 2025–26: <strong>${newList.length} spots · ${avg(newList)}★ avg</strong> (${rising(newList)} rising)</div>`;
 
     const applyFilters = () => {
       const q = document.getElementById('venue-search').value.trim().toLowerCase();
@@ -238,11 +221,13 @@
       document.getElementById('venues-grid').innerHTML = list.map(v => {
         const badgeCls = v.tier === 'New Find' ? 'new' : 'legacy';
         const arrow = v.trend === 'rising' ? `↑ +${v.trend_delta.toFixed(1)}★` : v.trend === 'slipping' ? `↓ ${v.trend_delta.toFixed(1)}★` : '→ Steady';
+        const gSearch = GoaMap.googleSearchUrl(v);
+        const gMap = GoaMap.googleMapsUrl(v);
         const riskBadge = v.water_risk?.includes('Blue Flag')
           ? `<span class="blue-mini">Blue Flag</span>`
           : v.water_risk?.includes('High')
             ? `<span class="risk-mini">GSPCB High Risk</span>`
-            : `<span class="mono-sm">${v.price_tier} · ${v.review_count.toLocaleString()} rev</span>`;
+            : `<a href="${gMap}" target="_blank" rel="noopener noreferrer" class="fav-map-link" onclick="event.stopPropagation()">Google Maps ↗</a>`;
 
         return `<article class="venue-card" data-vid="${v.id}" tabindex="0" role="button" aria-label="View details for ${v.name}">
           <div class="venue-head">
@@ -250,8 +235,8 @@
             <span class="venue-rating">★ ${v.rating.toFixed(1)}</span>
           </div>
           <div>
-            <h3>${v.name}</h3>
-            <p class="venue-sub">${v.taluka}, ${v.region} · ${v.category}</p>
+            <h3><a href="${gSearch}" target="_blank" rel="noopener noreferrer" class="venue-title-link" onclick="event.stopPropagation()" title="Google Search ${v.name}">${v.name}</a></h3>
+            <p class="venue-sub">${v.taluka}, ${v.region} · ${v.category} · ${v.price_tier}</p>
           </div>
           <p class="venue-desc">${v.signature}</p>
           <div class="venue-foot">
@@ -280,6 +265,8 @@
     const backdrop = document.getElementById('drawer-backdrop');
     const drawer = document.getElementById('venue-drawer');
     const bestM = v.best_months.map(m => MONTHS[m - 1]).join(', ');
+    const gMap = GoaMap.googleMapsUrl(v);
+    const gSearch = GoaMap.googleSearchUrl(v);
     const bars = v.monthly_heat.map((h, i) => `
       <div class="drawer-bar-col">
         <div class="drawer-bar" style="height:${Math.max(h, 8)}%;background:${h >= 80 ? '#C2593F' : h >= 55 ? '#146C78' : '#8DB3B8'}" title="${MONTHS[i]}: ${h}/100"></div>
@@ -288,8 +275,15 @@
 
     document.getElementById('drawer-content').innerHTML = `
       <span class="tier-badge ${v.tier === 'New Find' ? 'new' : 'legacy'}" style="margin-bottom:8px;display:inline-block">${v.tier} · ${v.category}</span>
-      <h2 style="font-size:1.6rem;color:#0F3D46;margin-bottom:4px">${v.name}</h2>
-      <p class="venue-sub" style="margin-bottom:14px">${v.taluka}, ${v.region} · GPS ${v.lat.toFixed(4)}, ${v.lng.toFixed(4)}</p>
+      <h2 style="font-size:1.6rem;color:#0F3D46;margin-bottom:4px">
+        <a href="${gSearch}" target="_blank" rel="noopener noreferrer" class="venue-title-link">${v.name} ↗</a>
+      </h2>
+      <p class="venue-sub" style="margin-bottom:12px">${v.taluka}, ${v.region} · GPS ${v.lat.toFixed(4)}, ${v.lng.toFixed(4)}</p>
+
+      <div class="drawer-actions">
+        <a href="${gMap}" target="_blank" rel="noopener noreferrer" class="btn-primary">Open in Google Maps ↗</a>
+        <a href="${gSearch}" target="_blank" rel="noopener noreferrer" class="btn-outline">Google Search ↗</a>
+      </div>
 
       <div class="side-stats-row" style="margin-bottom:16px">
         <div><small>Rating</small><strong>★ ${v.rating}</strong></div>
@@ -317,6 +311,13 @@
     drawer.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(() => drawer.classList.add('open'));
   }
+
+  window.GoaApp = {
+    openVenueById(id) {
+      const v = state.venues?.find(x => x.id === id);
+      if (v) openDrawer(v);
+    }
+  };
 
   function closeDrawer() {
     const backdrop = document.getElementById('drawer-backdrop');
