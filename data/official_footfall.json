@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "title": "Goa Official Tourism & Environmental Intelligence Dataset",
+    "last_updated": "2026-12-26",
+    "sources": [
+      {
+        "name": "Department of Tourism, Government of Goa (goatourism.gov.in)",
+        "url": "https://goatourism.gov.in/blog-list/goa-records-strong-and-sustained-growth-in-tourist-arrivals-2025-figures-reflect-continued-momentum/",
+        "scope": "Annual arrivals (2017–2025), scheduled intl flights, charter flights, cruise arrivals"
+      },
+      {
+        "name": "Goa Tourism H1 2025 Official Press Release",
+        "url": "https://goatourism.gov.in/blog-list/tourism-booms-in-goa/",
+        "scope": "Monthly domestic & foreign breakdown Jan–Jun 2025 (54.55L total)"
+      },
+      {
+        "name": "Goa Legislative Assembly Reply & DoT Statement (Dec 13, 2026)",
+        "url": "https://travel.economictimes.indiatimes.com/news/destination/states/goa-records-96-98-lakh-tourist-arrivals-till-november-2026-up-1-19/136718433",
+        "scope": "2022–2025 exact counts; Jan–Jul, Jan–Sep, Jun–Sep & Jan–Nov 2026 official arrivals"
+      },
+      {
+        "name": "Goa State Pollution Control Board (GSPCB)",
+        "url": "https://www.livemint.com/news/trends/sick-after-the-first-night-entrepreneur-slams-goas-expensive-taxis-poor-hotel-conditions-and-contaminated-beaches-11798271350827.html",
+        "scope": "Beach bathing water quality fecal bacteria test failures (Apr 2025 – Mar 2026)"
+      }
+    ]
+  },
+  "headline_2025": {
+    "domestic": 10284608,
+    "foreign": 517802,
+    "total": 10802410,
+    "yoy_growth_pct": 3.78,
+    "foreign_share_pct": 4.79,
+    "foreign_vs_2017_peak_pct": -41.85
+  },
+  "headline_2026_ytd": {
+    "period": "Jan–Nov 2026",
+    "total": 9698737,
+    "total_prior_year": 9585109,
+    "yoy_total_pct": 1.19,
+    "domestic": 9331314,
+    "domestic_prior_year": 9135331,
+    "yoy_domestic_pct": 2.15,
+    "foreign_implied": 367423,
+    "foreign_prior_year_implied": 449778,
+    "yoy_foreign_implied_pct": -18.31,
+    "monsoon_jun_sep_2026": 3050984,
+    "monsoon_jun_sep_2025": 3011130,
+    "yoy_monsoon_pct": 1.32,
+    "jan_jul_2026": 6137882,
+    "jan_sep_2026": 7690149
+  },
+  "annual_series": [
+    { "year": 2017, "domestic": 6895234, "foreign": 890459, "total": 7785693, "status": "official", "note": "Pre-COVID foreign peak (DoT)" },
+    { "year": 2018, "domestic": 7081559, "foreign": 933841, "total": 8015400, "status": "official_total", "note": "Total official DoT; split aligned with MoT" },
+    { "year": 2019, "domestic": 7127287, "foreign": 937113, "total": 8064400, "status": "official_total", "note": "CEIC foreign peak; DoT total 80.64L" },
+    { "year": 2020, "domestic": 3585000, "foreign": 302000, "total": 3887000, "status": "estimated", "note": "Pandemic disruption estimate" },
+    { "year": 2021, "domestic": 2501193, "foreign": 22128, "total": 2523321, "status": "official_ceic", "note": "Pandemic trough (CEIC/MoT)" },
+    { "year": 2022, "domestic": 7018945, "foreign": 169005, "total": 7187950, "status": "official", "note": "Assembly reply by Tourism Minister" },
+    { "year": 2023, "domestic": 8175460, "foreign": 452702, "total": 8628162, "status": "official", "note": "Mopa (GOX) operationalised" },
+    { "year": 2024, "domestic": 9941285, "foreign": 467911, "total": 10409196, "status": "official", "note": "Crossed 1 crore milestone" },
+    { "year": 2025, "domestic": 10284608, "foreign": 517802, "total": 10802410, "status": "official", "note": "All-time total record" },
+    { "year": 2026, "domestic": 9331314, "foreign": 367423, "total": 9698737, "status": "official_ytd", "note": "Jan–Nov 2026 YTD (Dec pending)" }
+  ],
+  "monthly_2025": [
+    { "month": 1, "label": "Jan", "season": "Peak Winter", "domestic": 986000, "foreign": 70000, "total": 1056000, "source": "Official (DoT H1 Release)", "festivals": "Food & Culture Fest, New Year Tail", "weather": "21–31°C · Dry, Breezy", "top_zone": "North Coast & Panaji" },
+    { "month": 2, "label": "Feb", "season": "Peak Winter", "domestic": 844000, "foreign": 61000, "total": 905000, "source": "Official (DoT H1 Release)", "festivals": "Goa Carnival, Shiv Jayanti", "weather": "22–32°C · Ideal Beach Weather", "top_zone": "Panaji, Calangute & Morjim" },
+    { "month": 3, "label": "Mar", "season": "Shoulder", "domestic": 832000, "foreign": 56000, "total": 888000, "source": "Official (DoT H1 Release)", "festivals": "Shigmo Festival (19 Centres)", "weather": "24–33°C · Warm & Sunny", "top_zone": "Ponda, Panaji & South Beaches" },
+    { "month": 4, "label": "Apr", "season": "Summer", "domestic": 814000, "foreign": 28000, "total": 842000, "source": "Official (DoT H1 Release)", "festivals": "Easter, Heritage Walks", "weather": "26–34°C · Hot, Calm Sea", "top_zone": "South Resorts & Fontainhas" },
+    { "month": 5, "label": "May", "season": "Summer", "domestic": 897000, "foreign": 30000, "total": 927000, "source": "Official (DoT H1 Release)", "festivals": "Summer School Holidays, Shack Close (May 31)", "weather": "27–35°C · Humid, Pre-Monsoon", "top_zone": "Family Resorts & Old Goa" },
+    { "month": 6, "label": "Jun", "season": "Monsoon", "domestic": 808000, "foreign": 25000, "total": 833000, "source": "Official (DoT H1 Release)", "festivals": "Sao Joao (Siolim), Chikhal Kalo", "weather": "24–30°C · Heavy Rains, Lush", "top_zone": "Siolim, Divar & Hinterland" },
+    { "month": 7, "label": "Jul", "season": "Monsoon", "domestic": 656068, "foreign": 22000, "total": 678068, "source": "Derived (Reconciled to Jan–Jul)", "festivals": "Monsoon Trekking, Spice Trails", "weather": "24–29°C · Peak Monsoon", "top_zone": "Dudhsagar, Chorla & Mayem" },
+    { "month": 8, "label": "Aug", "season": "Monsoon", "domestic": 715000, "foreign": 21032, "total": 736032, "source": "Derived (Reconciled to Jun–Sep)", "festivals": "Bonderam (Divar), Ganesh Chaturthi Prep", "weather": "24–29°C · Emerald Ghats", "top_zone": "Divar Island, Netravali & Tambdi Surla" },
+    { "month": 9, "label": "Sep", "season": "Late Monsoon", "domestic": 741000, "foreign": 23000, "total": 764000, "source": "Derived (Reconciled to Jan–Sep)", "festivals": "World Tourism Month, Shack Season Opens", "weather": "24–30°C · Clearing Skies", "top_zone": "Assagao Cafes, Panaji & Palolem" },
+    { "month": 10, "label": "Oct", "season": "Post-Monsoon", "domestic": 817000, "foreign": 38480, "total": 855480, "source": "Official (DoT Oct 2025 Review)", "festivals": "Diwali, Vintage Car & Bike Fest", "weather": "24–32°C · Pleasant Evenings", "top_zone": "Assagao, Siolim & Agonda" },
+    { "month": 11, "label": "Nov", "season": "Peak Winter", "domestic": 1022263, "foreign": 75266, "total": 1097529, "source": "Derived (Reconciled to Jan–Nov)", "festivals": "IFFI Panaji, IRONMAN Goa, Kartik Purnima", "weather": "22–32°C · Crisp & Festive", "top_zone": "Panaji, Vagator & Morjim" },
+    { "month": 12, "label": "Dec", "season": "Peak Winter", "domestic": 1152277, "foreign": 68024, "total": 1220301, "source": "Derived (2025 Total − Jan–Nov)", "festivals": "Christmas, Sunburn/NYE, Feast of St Francis Xavier", "weather": "20–31°C · Peak Season Surge", "top_zone": "Baga–Vagator, Assagao & Palolem" }
+  ],
+  "monthly_2026_anchors": [
+    { "period": "Jan–Jul 2026", "total": 6137882, "yoy_pct": 0.08, "domestic": 5901769, "foreign": 236113 },
+    { "period": "Jun–Sep 2026", "total": 3050984, "yoy_pct": 1.32, "domestic": null, "foreign": null },
+    { "period": "Jan–Sep 2026", "total": 7690149, "yoy_pct": 0.76, "domestic": 7421709, "foreign": 268440 },
+    { "period": "Jan–Nov 2026", "total": 9698737, "yoy_pct": 1.19, "domestic": 9331314, "foreign": 367423 }
+  ],
+  "entry_modes": {
+    "scheduled_intl_flights": [
+      { "year": 2017, "flights": 2460, "passengers": 335573, "note": "Dabolim only" },
+      { "year": 2021, "flights": 265, "passengers": 11971, "note": "COVID restrictions" },
+      { "year": 2022, "flights": 1135, "passengers": 134922, "note": "Recovery" },
+      { "year": 2023, "flights": 1416, "passengers": 195067, "note": "GOI + GOX dual airport" },
+      { "year": 2024, "flights": 1546, "passengers": 195990, "note": "GOI + GOX dual airport" },
+      { "year": 2025, "flights": 1784, "passengers": 235798, "note": "643 GOI + 1,141 GOX" }
+    ],
+    "charter_flights": [
+      { "year": 2017, "flights": 1024, "passengers": 249374 },
+      { "year": 2019, "flights": 799, "passengers": 216738 },
+      { "year": 2023, "flights": 356, "passengers": 72795 },
+      { "year": 2024, "flights": 266, "passengers": 58680 },
+      { "year": 2025, "flights": 189, "passengers": 40336 }
+    ],
+    "cruises": [
+      { "year": 2017, "vessels": 34, "total_passengers": 40822, "foreign": 40822, "domestic": 0 },
+      { "year": 2019, "vessels": 44, "total_passengers": 63606, "foreign": 63606, "domestic": 0 },
+      { "year": 2022, "vessels": 5, "total_passengers": 12856, "foreign": null, "domestic": null },
+      { "year": 2023, "vessels": 52, "total_passengers": 58603, "foreign": null, "domestic": null },
+      { "year": 2024, "vessels": 50, "total_passengers": 66555, "foreign": null, "domestic": null },
+      { "year": 2025, "vessels": 37, "total_passengers": 51510, "foreign": 10086, "domestic": 41424 }
+    ],
+    "airport_split_2025": {
+      "dabolim_goi_intl_flights": 643,
+      "mopa_gox_intl_flights": 1141,
+      "combined_fy2526_passengers_m": 5.4
+    }
+  },
+  "infrastructure": {
+    "registered_hotels": 9005,
+    "rooms": 77253,
+    "beds": 119719,
+    "classified_homestays": 320,
+    "homestays_5yr_ago": 3,
+    "coastline_km": 105,
+    "beaches_with_lifeguards": 54,
+    "beaches_with_cleaning": 51,
+    "blue_flag_beaches": ["Morjim", "Galgibaga"],
+    "tourism_helpline": "1364",
+    "homestay_grant_inr": 200000,
+    "central_assistance_cr": 400
+  },
+  "gspcb_water_quality": {
+    "period": "Apr 2025 – Mar 2026",
+    "total_samples": 240,
+    "exceeded_samples": 79,
+    "exceedance_rate_pct": 32.9,
+    "beaches": [
+      { "beach": "Miramar", "zone": "North / Central", "failed_months": 8, "out_of": 12, "risk": "High" },
+      { "beach": "Colva", "zone": "South Goa", "failed_months": 7, "out_of": 12, "risk": "High" },
+      { "beach": "Baga", "zone": "North Goa", "failed_months": 6, "out_of": 12, "risk": "High" },
+      { "beach": "Calangute", "zone": "North Goa", "failed_months": 6, "out_of": 12, "risk": "High" },
+      { "beach": "Baina", "zone": "Central / Vasco", "failed_months": 6, "out_of": 12, "risk": "High" },
+      { "beach": "Bambolim", "zone": "Central / Tiswadi", "failed_months": 6, "out_of": 12, "risk": "High" },
+      { "beach": "Palolem", "zone": "South Goa", "failed_months": 4, "out_of": 12, "risk": "Moderate" },
+      { "beach": "Benaulim", "zone": "South Goa", "failed_months": 4, "out_of": 12, "risk": "Moderate" },
+      { "beach": "Betalbatim", "zone": "South Goa", "failed_months": 4, "out_of": 12, "risk": "Moderate" }
+    ]
+  }
+}

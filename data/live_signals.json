@@ -1,0 +1,118 @@
+{
+  "last_checked_utc": "2026-12-26T17:47:22Z",
+  "fetch_status": "ok",
+  "connectors": {
+    "official_dot_portal": "active (https://goatourism.gov.in)",
+    "google_news_rss": "ok",
+    "google_places_api": "optional (set GOOGLE_PLACES_API_KEY secret)",
+    "serpapi_reviews": "optional (set SERPAPI_KEY secret)",
+    "local_ollama_llm": "ready locally (ollama serve)"
+  },
+  "headlines": [
+    {
+      "stream": "Goa tourist arrivals",
+      "title": "Goa not chasing numbers, for volume go to Vietnam, Thailand, says Khaunte - ETHospitalityWorld",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQNl9Wdjg5dXpxb0FQRExLV2tBSnFQZkQ2QjFkWWRfQkhvdC04M3I5LXZNSXUwLVpkNWlrOUxSTHVtU09uVGoxODFzN01ZWWpaUVBOQ2VUX0c1WEM1Yjk1TEVBQ1BvbEE1bVNicEFwV1hDNmF0alpDSGdaVXByaUdaMHZlNzhINGtsUmxFaHhlNFY0ZmFDUW5LbHRoa0ZORGtWaUdKWUR6Rk9QbVdTMVJrS2daa1JfTGs1YUp2aUhSZXBiSWN2TndwOVYyMWxNRVd4bEw3WWpUSUfSAd4BQVVfeXFMTkNjd29VYmozLXJEQ1JISENwXzF2bmJwQWYxLUM0OG1zd2F4NzZjaDBOOHZfRDBUUU9mek5sYnp1M1NjeUlTMjR3X2FSSFVxcVJZRi1rS2RLZC1fMGVfc1BQOTBTcmRoaWZzYXBtdE1HZkhsTmFoYnFjQlMxUHlEZVI5UHRGM1dMZ2diOGRjbzNnZlhoS0dYV1AxUXRhZ3psZmk2VG84amVvRnFTZkRfWnhiZDhydXhLNFg1bzJWOEdDalRrRWs3a2dDV1JSbFhJVDVEUE56TUtkT2ZZSVRB?oc=5",
+      "published": "Thu, 24 Dec 2026 05:40:15 GMT",
+      "source": "ETHospitalityWorld"
+    },
+    {
+      "stream": "Goa tourist arrivals",
+      "title": "Goa records 50% rise in tourist footfall since 2022, number of foreign visitors triples - DD News",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOYnZLdVFSa2F5bmF4ajB5MEJuZHMyVzlYUVJURkowcTFfU2g2WmZGM09MeURHNFFBTk5YYkY4VFVVRWV0aExQNXFJVFIyMlNBX3o3eFhQcVdLam1WNnAzZEI0YjgwNzhNNElGYkJmZDlyUUVBRHd4XzlmQzFTajlLYUZRcEtYbFVEQ0tXU2lNalBvNVNtWGNybXZQeTJXVjI4b1dkYUItend3a1puZzFJNQ?oc=5",
+      "published": "Thu, 24 Dec 2026 05:19:00 GMT",
+      "source": "DD News"
+    },
+    {
+      "stream": "Goa tourist arrivals",
+      "title": "'We are losing out to Vietnam, Thailand': Goa hotel operator flags growing challenges for Indian tourism - Business Today",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQUkN6VUQxYlpDcXlvQlMwOFk0S3lDUkVBMVp5WWNaYUJKX3FLcGVvODJES3FnVDFWQ2h5Vk1yOTZyTVk3M3VvVVdFbl9UOWRJMlE1T0xLdWU5YUF5VVZ2T2xQZkxES0xLR0NhVkc5OWhuaFNwZWdmVmx3UklRRDNIU19ZbV82Z0lKR1VZd29JVEd5ZklzUHVjTlRReEh2VXc0VDR1RE9ub1VmZGJXTG5RWEFlWUVyMlIzdl9ObU9fVFJKWjFmZWNXRG1MTWxvek10ZHNDZTBqeXNZUTZnNXNEUFZHcWYzNllCWnhSeC16XzjSAfYBQVVfeXFMTUNfZm9LdFJoTTQyT3ozR0QwVHhadC1SQVdNNG05b0F4X1RtTU84QkJhd0otZkNpbEw5YjFfd2JPS3ZmV1lVbkpJZzFCaFNvZWZua0g2Q0pTU1BRczFLbGF3T1R1QkdVSGpKT2NqTkUxVFBrUW9yZTZaZGJEeEVudlpnUGRCeGl6MGNDbHNlWVk0ZFhHUExtOUJyZU1GTnBxbV9OOXVieXJiMzR5S29iSnpqVnRtMGJDdDkwM1VZT0VaVjVjbUc0OTlxTXZHRmpmZFVxbkFqZXRoTnVGemZlcUotRVlIOHBzVEdYNFN3QUNjbHFnX21R?oc=5",
+      "published": "Sun, 20 Dec 2026 15:10:06 GMT",
+      "source": "Business Today"
+    },
+    {
+      "stream": "Goa tourist arrivals",
+      "title": "Goa records strong tourist arrivals, 4-5 star hotels fully booked - The News Mill",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbjJ0dHR1QThPZ1VKMm5SLVhVMUlvLW1QXzVHLVJNeW1KWmFXZW5uRVA4cF92OW55dTJFdktXZnpsY2hGZFUtMklnaE03SVRlZm00S2taZWU5TGlLVjlJa2M4WTNESVkwM3p4RFVyMGFIMHVTckU1YVhwbVR4b245VkJEdG5vckRleTZXRXlaakQ3SVhjYTM3RzVoWVNFQQ?oc=5",
+      "published": "Wed, 23 Dec 2026 15:38:03 GMT",
+      "source": "The News Mill"
+    },
+    {
+      "stream": "Goa tourist arrivals",
+      "title": "Goa minister doesn't want state to become cheap holiday hotspot like Thailand or Vietnam; says 'Goa is Goa - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxQWXd4ZF9xNktlZHZQU2Y1a2h6YkljM1BVcmE4bWxGV0djc09RQUtZaGxrUjZ6UmxTYlowa3VjTzZFaVRYZVhoZWtOSWt5WDgtWVpxcmhZbGQyNU4wVWJ3a0NCMUt0MmtXOFkzRndWQWFpbzRPbHpDeGNjaEEtR1l1U0d3VHdYdlBST1MtVVF2eTdOc09oQXdWSTRZVkl6ZTBpUnNCWEtpY2tqWGF3dHQ3VVdHMjZkZzdMbzVVZzNDempGU0RsQXM1TkU1SWViTm45TE9QcVFRdjJoN0g2Q0lIb0QzT2I3bzhqRUJkbmhuWEdfVzNKdTNSSDdSUm5kUVFPTmFTVlAyb1lOcndWQWp6RlloTy14cDRUdnlVNWoyTHFYRnd4czAzNVJZYVlWczRPU2hjQ3Vya3lsd3dfZkFsREpjeW04eWZtUm5CaNIB0gJBVV95cUxPZEgwckxwMU44enQtV2ZvMkNMblJWaW9hR3BIV0pVc2JuNHpFeDBtUFEtYjk4MUZSdUtHdlNTVUNHV1VUcHY5ZXRFczRWdlI1SFJRcmVJQUl6cEoyWDFwY2g4RUNIV3NpTUkzaExsRVRDUjRMSVpYYmhCWmptR0JJWkxqTnM2dEJRd20xdGl1Wk1hYUFrMFdYbjl5OG5lM2RYRjBpNmFNd25yWXlodUFBYkVoV3ducU5GLUp4clNfMGI3YjV2alFiN3p3QkNtaHJQdlowbmpRVE9PWVZkY1BmalJ6V0ttb2FOTW5RQ01meEdvUkR3TFZsX3NuX195VTktdGEzSFFZTGZYYUFBN3FsVTM0SzgxOHRFSFNnT1BLdE5iYmxQZFlWQ2hJa0FySHg5c2ZvckNXZkVmeUpzbGM5R2F3TWFJZUNGUmJfeFdVMHJmZw?oc=5",
+      "published": "Wed, 23 Dec 2026 05:59:12 GMT",
+      "source": "The Economic Times"
+    },
+    {
+      "stream": "Goa beaches & infrastructure",
+      "title": "‘Sick after the first night’: Entrepreneur slams Goa's expensive taxis, poor hotel conditions and contaminated beaches - Livemint",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNZmpJSm5CYlhCam9sZFdOaG1tRHhwb2V3dGhJaXRyR0FnZUVPRU84YkNCZTJUZjlGSlN0M0txYlVfT3ZNaDBnZFFmY3o5bTFhN2drckctbG94bTM3QzExRkQtbGJKMW9ncEpPZzV2NWRaSjZNcXl0ZG1XVGkzRmp2blJyU2NmQzl4V3JuU19kS3FUaWs1aDNGVUdoOThBeGlBaVFHejdjVjE0RHMzVVY1Ung5YUMzTEg4NFg2LXR1cDJFbFNRMklnbGVya3BSYngzUkdIUS11dFpGeHZyRDFNSzB4bHpwYmVEMzN6aE1rYjlHZDRQZHZsakhWR3c3TGPSAYQCQVVfeXFMUFZTRHJUZ05ka2tsV2JXQjF5c2tfWUN5LVB4aXhDWTZ6RDIxR3hRY1I5c0NuN1VJX091MGE1QnhrVHdDWDdEYWVrNVR6YkNyVUxicWo1a1pNd0FwZlVIQW1hS3VuVGM0UkhvelFGVUR3TlEwd3N6c2dLV043R1ZKY3VXRXA1cDI0SFFTUWw2aFJpeDVqR1oySHYzWjZYVkgyVXNscktESm1xdnB6TkRnek5CdlZzTjlNT0w1MV9qVlJWZjU2bzRndDE0Njl1eWxyRF9EdWZBUWhad1JtUTh2eXQ1ZDBIOC1vUlE2U1RmTVVBUDA4ZzJMWHlLRWtQR1c1cFc2SXA?oc=5",
+      "published": "Sat, 26 Dec 2026 07:54:30 GMT",
+      "source": "Livemint"
+    },
+    {
+      "stream": "Goa beaches & infrastructure",
+      "title": "Is Goa Killing Its Own Tourism? 19% Drop In Arrivals, Empty Beaches, Exorbitant Taxi Prices & More - Curly Tales",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWnJfSlRjMzhNRFJDSk16Z0F1ekVXUmVJMFgyY3gteW5iOVZwQWt6LVBRTUdGczVsUnREd2dZVTk1OFdiOEpveGlleGJVSnJnd3FQa3RQZVpHNXVMaUZ5QkVxaE05YzRPbk9yM18wZk42UVZDdlVGakE2NG93bURPLThBMmdRUV83ZUl5ZTBjdGZNbWI4aGJWSXFXRmI3VXpVekVfZ3psdzRrS25WMmVtYmRzamx6RHV4WjZoQTVQTU9fRUE3YUlZ0gHMAUFVX3lxTE5aWEJHVWdVX1FIUHM2cTh5VzVxLUczaElNeHJnOTE5bEN6eXZPSGtIRHJBZEVTRmxIZklQVkY2OURDQWljLXVlOHRldG5OOURqZGJpeUxfMkdZU2VBTlJ2ZllYa1BoV045ZHh0S1VvTXIxbGNBcVdQR0pfNFFycFFMdHhMUEFLWUJ0clNzVnAwQzh3S0FSalhYc0NnaHFQdGtDaUM0bWlvUFpDQ3kyTzRTcklhNUc2bG5NRlZSend2QkVJZ3cydkd1QzU3eQ?oc=5",
+      "published": "Mon, 21 Dec 2026 14:35:18 GMT",
+      "source": "Curly Tales"
+    },
+    {
+      "stream": "Goa beaches & infrastructure",
+      "title": "Goa's tourism pitch runs into a last-mile problem over fares, infra gaps - Business Standard",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOZDFmV2MyLVppeFA5T0o0cVpMc3pTeFl4enRCU21JTFdNdmtHVVVWM2xiN1pYbEdTY3lja1ByY05JVEdwdzdDbXByX0ptVE5ldTdYRVV1cGd6dzRJMk8xZDQ1SFpPcG9wM25xSDljRGJHS2E0d2VGekxGLXJYVnFwUExtRHdWWjItZlhaa0VYSG9ldGV6MTdkTWVBcUVDRTdLcHBreFRVY0ZZVkpzNm11d21URC0zOHZtQWpoaUxYcld2T3hCVE9BbkQxa2o0WmhUc0NiZdIB2gFBVV95cUxNYmdobmE0eXgyekFtellIVDFHWnYxMXdFWlNEUTYxMVZiTnMtNkkzYVY1QWlac18zZC1PNkpZckIzZkl1OEZnZmoyeXBhcmlISGZ0QU0xdG5jM2d6aXJLYW1vQmUtdkxad1JxWmw0cUk1YlE5aUFHdlFxV0ZKbUQwenpjTTQ3aUY2M1REUFgtTUxUazlLUFdzUnc0LW4zZEUxaTM2Q1BtWFkyRTJVM3dKdVd0b0FMREtweEM1VUc5YnZQa2NwUFItVXA4RmpuZWF0QWZCaUVCa1lVUQ?oc=5",
+      "published": "Thu, 24 Dec 2026 16:32:16 GMT",
+      "source": "Business Standard"
+    },
+    {
+      "stream": "Goa beaches & infrastructure",
+      "title": "Goa, this season: Gone! What went wrong? Harsh Goenka highlights high costs, poor infrastructure and 5 way - The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPdFEwd2E0bFpORjFsLVdpR3lyU2RtRmNBZEd2S0hKWTFQanpTSkFFN29idFAxeTVtOE9TbjdVR2Q2ei11ZE00cjQ4NTNOWlFFNFhSSEk1bFR1NGc5RmFjSHBaQ2wtWWFfQy0yVlJUX204aGRnT2xuUFJHX21McmRuNVpRWEY4T09TcGV1VnM2RXJpMGlOYlFMS2V6UGpCOFJGRVhXVkw2Tjk4R3dwOW9iWEFhSXVPTEliY2RLSFBfbkRJOHMzQm9lQ0dTQlRtb0R5azlnS2JoelVadmE1OUJWWGJlOGtFRTNBdDVqdzVtMTJKWTVfQzJCa1MxUzhNVkxCS0p5a2wxLU5pYzdxZTFxbGozUGl3U2twQTdr0gGgAkFVX3lxTFB3NWJyYlRUbkkyMEdRMS13SHpITldwTk9wWGhVaFFUbjhPNHU2eVc1MzFJRTlESWItT0psNFhDcUY0N050Yjd6RnJNelZNejU3YVd1akNWUDZmN1JWQzlYUnA0NzU3V1NyUkpVTHlrT3VYY3hITG4wYm1wbGtzNE1jakVuN2JRU0xNbnRqeV9ETEVXUlpGSGxWT1otUzhTTVNDdGF0R1lKSHczeUx6aEx6cEdHTjk0SWZDZFlVMTFweld6NmZSSEtxZDlDUVVxazhnbFZqY1F0ckV6NUF0OE00ZjVLWV8yX1N6Z1FNTjhCMTlaN1VJam42VVk0Q1RKRnl1aUQzcHJrWE42cjUta1dmcUZoZVNpZDg0VUtsVnhVVA?oc=5",
+      "published": "Tue, 22 Dec 2026 15:45:12 GMT",
+      "source": "The Economic Times"
+    },
+    {
+      "stream": "Goa beaches & infrastructure",
+      "title": "High taxi fares draw flak in Goa, tourism minister calls criticism ‘scripted narrative’ | India News - Hindustan Times",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNdk0yWmRTbGVlSzRyUFhFVmhCWWE0SjVFLWlGRjdVTEd5cVhyVnBOa2VEdmNib2xERlBmNkJtVnBCWEVTVVdiV2ExMmRadUdSeHBQOHg0Q2VJX3preFhIelA3VElFeU1DdnhwYVh6U2VaRkJ4R05sWURYS2pBSHNiLWpzc1gtVnk2Q1NMNU5Yam9QS21PTWRMOUt6LWRtWUUxWGZ0WTk0S1ZFbjhySElTRTRzQVZqbUFqZ0FSckFfakkwRFFfeG5QMnZUcDZnSDcwTnpPYVZ2RUlzT0oyWlRRVNIB5gFBVV95cUxQUk1BTHZNUFhGLTR1ZExuVUlCVkJ6bFZ6X2ZEWDFBcTJleV82OTk4QXRocUctaVFWcG12cnd0RDE5T2xfMnFERGVLS2h2WXBTcnhlbGJjMkRPY0Fqa05VbXpnM1gtcFRLWU1HVUNCVWxxVlJkVjhCUjVWRk5kZm8yVDhjWGtBdVA5X1RwQ2ZpX1J2Z01FajZheTRuYVFQNmU0Z3JvdHl3V3NMT2xmUzNSQllFQUlMUWdybjNvNGwyc0RQSFZpdzNUUGdHYjk5bTlQXzhwMmdmSnNFQW1kVU00eWVXcWx5UQ?oc=5",
+      "published": "Tue, 22 Dec 2026 14:36:35 GMT",
+      "source": "Hindustan Times"
+    },
+    {
+      "stream": "Goa new restaurants & openings",
+      "title": "New restaurants in Goa in 2026 - Condé Nast Traveller India",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1sck9lRGhaeVc1VlZCaWZsRFlGNUVrRl9jdXBZN1dfOTNlTm1zQWt2RHYtZjFFZEhxQjJ4M3Nld3dyUmlqVDhYU1JlUUNWUEZJWHo2TWZQZFVVSG1fcVdXVkNPUENxSVNua2hxMUJsT0MydmFhVE1F?oc=5",
+      "published": "Sat, 26 Dec 2026 08:30:00 GMT",
+      "source": "Condé Nast Traveller India"
+    },
+    {
+      "stream": "Goa new restaurants & openings",
+      "title": "The Best New Restaurants in Goa in 2026 - Time Out Worldwide",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9iWm9CSWFHa0JUTXF2dktpTVZLRjRyT0xXZDRVbjBTVmZWalpLV1pFc2E1cWtpcWlJLW9PZ3VHZUJUN0dUaHItRFhfTnhMRW11LXlON2dOSXhhNlZnTDhvQXYtbHlFbE13eUNjRkgybkRDNFVhVENPNFZVMA?oc=5",
+      "published": "Wed, 28 Oct 2026 07:00:00 GMT",
+      "source": "Time Out Worldwide"
+    },
+    {
+      "stream": "Goa new restaurants & openings",
+      "title": "New restaurants in Goa in 2026 - Condé Nast Traveller India",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5VWTJoajd4Q1lMZm5ZMWlQSEZKY1NEWkVuUGRiWXZoVWpNeVp1MGNEb2ZScmpuakRRQ0dDMmN0bXBXTWVfZkZJVzNKVE41Mnh4c3BZYmg5Q0VvSXh3VTNfQVZZZVB2d1d0YnBnTU5PbloxUQ?oc=5",
+      "published": "Tue, 21 Jul 2026 07:00:00 GMT",
+      "source": "Condé Nast Traveller India"
+    },
+    {
+      "stream": "Goa new restaurants & openings",
+      "title": "The 50 Best Restaurants in India - Condé Nast Traveler",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1wemlLS3ZRV0ZpVENPV1c1aVNGMS1sN01icDV5RERPOUhTVUUxVTFhNnRSU0dCUGpkcmNMWUpNTFNOc24zNVZpaE93N1RBbWJJRjUtVmxIdThkdHVHNGhibHRjajd3Wm96UnBiUGdwRTdmbHc?oc=5",
+      "published": "Sat, 31 Oct 2026 07:00:00 GMT",
+      "source": "Condé Nast Traveler"
+    },
+    {
+      "stream": "Goa new restaurants & openings",
+      "title": "28 new restaurants in India you need to eat at this October - Vogue India",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUnlKcEVxME5oN2xxUnBSMmRLcS01cTRTbmdJbmpzRVhzRzBtY2lIQjljOWE5OF92ekt3ZHdFZ1JYNUoyT2dTMF84ZkZtc0VBSF9zU005aTJsdGVpSHlHODZScWN2bzlmUXNYSFVHMTZ2bjI1R1BNQ1ZyU3BQcEg0R1dSdEEwaldVUlE3dkpkUVNBVVZK?oc=5",
+      "published": "Sat, 10 Oct 2026 07:00:00 GMT",
+      "source": "Vogue India"
+    }
+  ]
+}

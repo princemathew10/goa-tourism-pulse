@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goa Tourism Pulse — Monthly Review &amp; Footfall Intelligence</title>
+  <meta name="description" content="Interactive Goa tourism intelligence dashboard combining official Department of Tourism footfall data, GSPCB beach water quality, scikit-learn LDA/TF-IDF topic modelling, local LLM monthly reports, a 12-month Goa heatmap, and Legacy vs New Finds recommendations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#overview" data-nav="overview" aria-label="Goa Tourism Pulse home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="#0F3D46"/>
+            <path d="M5 17.5C7.6 15.2 10.4 15.2 13 17.5C15.6 19.8 18.4 19.8 23 15.8" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6 21.5C8.5 19.7 11.2 19.7 14 21.5C16.8 23.3 19.4 23.3 22.5 21" stroke="#6AC4C9" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="19" cy="9.5" r="3.2" fill="#E3974F"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Goa Tourism Pulse</strong>
+          <small>Review &amp; Footfall Observatory</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary dashboard sections">
+        <button class="nav-btn active" data-tab="overview" id="nav-overview">Overview</button>
+        <button class="nav-btn" data-tab="heatmap" id="nav-heatmap">Goa Heatmap</button>
+        <button class="nav-btn" data-tab="diagnostics" id="nav-diagnostics">Rating Drivers</button>
+        <button class="nav-btn" data-tab="places" id="nav-places">Legacy &amp; New Finds</button>
+        <button class="nav-btn" data-tab="pipeline" id="nav-pipeline">Monthly Pipeline</button>
+      </nav>
+
+      <div class="header-meta">
+        <span class="cycle-chip" id="report-cycle-chip" title="Latest monthly pipeline cycle">Cycle · Dec 2026</span>
+        <button class="btn-outline" id="btn-download-report" title="Download latest Markdown intelligence report">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Report .md
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Loading state -->
+    <div id="loading-banner" class="loading-banner" role="status">Loading official Goa DoT datasets, topic model insights, and spatial layers…</div>
+
+    <!-- ============ VIEW 1: OVERVIEW ============ -->
+    <section class="view active" id="view-overview" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="hero-title">What’s moving Goa’s 10.8 million visitors — and what’s quietly hurting guest ratings.</h1>
+          <p class="hero-sub">
+            Official Department of Tourism arrivals (2017–2026), GSPCB bathing-water monitoring, and
+            real scikit-learn TF-IDF/LDA topic modelling synthesized into an automated monthly action plan.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" data-jump="heatmap">Explore 12-Month Heatmap</button>
+          <button class="btn-ghost" data-jump="diagnostics">See Top Rating Drags</button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid" id="overview-kpis"></div>
+
+      <!-- Executive Verdict Callout -->
+      <article class="verdict-card">
+        <div class="verdict-header">
+          <div>
+            <span class="eyebrow">Monthly Intelligence Verdict</span>
+            <h2>December 2026 Executive Synthesis</h2>
+          </div>
+          <span class="engine-badge" id="llm-mode-badge">Engine: Analytical + Ollama-Ready</span>
+        </div>
+        <p class="verdict-body" id="executive-summary-text"></p>
+        <div class="verdict-footer">
+          <span id="corpus-note"></span>
+          <a href="#pipeline" class="inline-link" data-jump="pipeline">Run with local Ollama LLM →</a>
+        </div>
+      </article>
+
+      <!-- Main Charts Row 1 -->
+      <div class="grid-2-wide">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Official DoT Goa + Assembly Data</span>
+              <h3>Annual Tourist Arrivals (2017–2026 YTD)</h3>
+            </div>
+            <div class="segmented" id="annual-chart-mode">
+              <button class="seg-btn active" data-mode="stacked">Stacked</button>
+              <button class="seg-btn" data-mode="foreign">Foreign Only</button>
+            </div>
+          </div>
+          <div class="chart-wrap lg"><canvas id="chart-annual-arrivals"></canvas></div>
+          <p class="panel-footnote">2026 shows Jan–Nov official DoT YTD (96.99L total, Dec pending). Domestic is at record pace; foreign arrivals fell −18.3% YoY Jan–Nov 2026.</p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Topic Model · n=160 Critical Reviews</span>
+              <h3>What’s Hurting Ratings Most (★ Drag)</h3>
+            </div>
+            <button class="text-link" data-jump="diagnostics">Full breakdown →</button>
+          </div>
+          <div class="chart-wrap lg"><canvas id="chart-rating-drag"></canvas></div>
+          <p class="panel-footnote">Weighted star-rating gap relative to Goa’s 4.65★ coastal benchmark (Blue Flag &amp; luxury resorts). Total gap: <strong id="total-gap-label">−0.88★</strong>.</p>
+        </article>
+      </div>
+
+      <!-- Charts Row 2: Monthly Seasonality + Entry Modes -->
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Official H1 + Reconciled H2</span>
+              <h3>2025 Monthly Footfall Pulse (Domestic vs Foreign)</h3>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-monthly-pulse"></canvas></div>
+          <p class="panel-footnote">Jan–Jun &amp; Oct 2025 directly reported by DoT Goa; Jul–Sep, Nov &amp; Dec reconciled exactly to official YTD &amp; full-year totals (1.08 Cr).</p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Connectivity &amp; Air/Sea Mix</span>
+              <h3>International Flights, Charters &amp; Cruises</h3>
+            </div>
+            <div class="segmented" id="entry-mode-tabs">
+              <button class="seg-btn active" data-entry="scheduled">Scheduled</button>
+              <button class="seg-btn" data-entry="charter">Charters</button>
+              <button class="seg-btn" data-entry="cruises">Cruises</button>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-entry-modes"></canvas></div>
+          <p class="panel-footnote">2025 dual-airport split: <strong>Manohar Intl (Mopa, GOX)</strong> 1,141 intl flights · <strong>Dabolim (GOI)</strong> 643 flights (5.4M combined FY25/26 pax).</p>
+        </article>
+      </div>
+
+      <!-- Row 3: GSPCB Water Quality + Official Capacity -->
+      <div class="grid-2-narrow">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">GSPCB Monitoring · Apr 2025 – Mar 2026</span>
+              <h3>Beach Water-Quality Exceedances (Failed Months / 12)</h3>
+            </div>
+            <span class="alert-pill">79 / 240 samples failed (32.9%)</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-water-quality"></canvas></div>
+          <p class="panel-footnote">Publicly cited Goa State Pollution Control Board fecal bacteria exceedances directly correlate with shoreline-odor review spikes at Miramar, Colva, Baga &amp; Calangute.</p>
+        </article>
+
+        <article class="panel infra-panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Official Supply Baseline</span>
+              <h3>Goa Hospitality Footprint</h3>
+            </div>
+          </div>
+          <div class="infra-list" id="infra-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ VIEW 2: GOA HEATMAP ============ -->
+    <section class="view" id="view-heatmap" aria-labelledby="heatmap-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Spatial Seasonality · 37 Tracked Spots</span>
+          <h2 id="heatmap-title">Monthly Favorite Spots Heatmap of Goa</h2>
+        </div>
+        <div class="map-toolbar">
+          <div class="segmented" id="map-layer-toggle">
+            <button class="seg-btn active" data-layer="footfall">Visitor Heat</button>
+            <button class="seg-btn" data-layer="sentiment">Sentiment</button>
+            <button class="seg-btn" data-layer="water">Water Risk</button>
+            <button class="seg-btn" data-layer="tier">Legacy vs New</button>
+          </div>
+          <div class="segmented" id="map-zone-toggle">
+            <button class="seg-btn active" data-zone="all">All Goa</button>
+            <button class="seg-btn" data-zone="North Goa">North</button>
+            <button class="seg-btn" data-zone="South Goa">South</button>
+            <button class="seg-btn" data-zone="Hinterland">Hinterland</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month Scrubber -->
+      <div class="scrubber-card">
+        <button class="play-btn" id="btn-play-months" aria-label="Auto-play 12-month heatmap animation">
+          <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span id="play-label">Play Year</span>
+        </button>
+        <div class="months-track" id="months-track" role="tablist" aria-label="Select month"></div>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-card">
+          <div id="goa-map" aria-label="Interactive heatmap of Goa tourist spots"></div>
+          <div class="map-legend" id="map-legend"></div>
+        </div>
+
+        <aside class="map-sidebar" id="map-sidebar">
+          <div class="side-month-head">
+            <span class="season-tag" id="side-season">Peak Winter</span>
+            <h3 id="side-month-title">December in Goa</h3>
+            <p class="side-weather" id="side-weather"></p>
+          </div>
+          <div class="side-stats-row">
+            <div>
+              <small>Total Footfall</small>
+              <strong id="side-total">12.20L</strong>
+            </div>
+            <div>
+              <small>Domestic</small>
+              <strong id="side-domestic">11.52L</strong>
+            </div>
+            <div>
+              <small>Foreign</small>
+              <strong id="side-foreign">68.0K</strong>
+            </div>
+          </div>
+          <div class="side-meta-block">
+            <small>Festivals &amp; Anchors</small>
+            <p id="side-festivals"></p>
+          </div>
+          <div class="side-meta-block">
+            <small>Data Provenance</small>
+            <p id="side-source" class="mono-sm"></p>
+          </div>
+          <div class="side-favorites">
+            <div class="side-fav-head">
+              <h4>Top Favorite Spots</h4>
+              <span class="mono-sm" id="side-layer-label">Heat Index</span>
+            </div>
+            <div id="side-top-spots"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ VIEW 3: RATING DRIVERS / TOPIC MODEL ============ -->
+    <section class="view" id="view-diagnostics" aria-labelledby="diag-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">scikit-learn TF-IDF / NMF + LDA + Local LLM</span>
+          <h2 id="diag-title">What’s Hurting Ratings &amp; Monthly Fix Plan</h2>
+        </div>
+        <div class="filter-inline">
+          <label for="diag-category-filter">Category:</label>
+          <select id="diag-category-filter" class="select-input">
+            <option value="all">All Categories</option>
+            <option value="Beach">Beaches</option>
+            <option value="Hotel">Hotels &amp; Resorts</option>
+            <option value="Restaurant">Restaurants &amp; Bars</option>
+            <option value="Heritage & Nature">Heritage &amp; Nature</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="model-metrics-bar" id="model-metrics-bar"></div>
+
+      <div class="grid-2-wide">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Seasonal Pain Evolution</span>
+              <h3>Monthly Mention Volume by Rating-Hurting Topic</h3>
+            </div>
+          </div>
+          <div class="chart-wrap lg"><canvas id="chart-topic-timeline"></canvas></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Positive Signal Extraction (NMF)</span>
+              <h3>What Guests Love Most (4–5★ Reviews)</h3>
+            </div>
+          </div>
+          <div id="positive-themes-list" class="pos-themes"></div>
+        </article>
+      </div>
+
+      <div class="topics-grid" id="topics-grid"></div>
+    </section>
+
+    <!-- ============ VIEW 4: LEGACY vs NEW FINDS ============ -->
+    <section class="view" id="view-places" aria-labelledby="places-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Curated Discovery Guide · 2025–2026 Pulse</span>
+          <h2 id="places-title">Legacy Icons vs. Exciting New Finds</h2>
+        </div>
+        <div class="tier-summary-chips" id="tier-summary-chips"></div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="venue-search" class="search-input" placeholder="Search places, dishes, talukas (e.g., Assagao, Siolim, Blue Flag, thali)…" />
+        <select id="venue-tier" class="select-input">
+          <option value="all">All Tiers (Legacy + New)</option>
+          <option value="New Find">Exciting New Finds (2025–26)</option>
+          <option value="Legacy">Legacy Icons</option>
+        </select>
+        <select id="venue-category" class="select-input">
+          <option value="all">All Categories</option>
+          <option value="Restaurant">Restaurants, Cafes &amp; Bars</option>
+          <option value="Hotel">Hotels &amp; Resorts</option>
+          <option value="Beach">Beaches</option>
+          <option value="Heritage & Nature">Heritage, Spiritual &amp; Nature</option>
+        </select>
+        <select id="venue-region" class="select-input">
+          <option value="all">All Regions</option>
+          <option value="North Goa">North Goa</option>
+          <option value="South Goa">South Goa</option>
+          <option value="Hinterland">Hinterland</option>
+        </select>
+        <select id="venue-sort" class="select-input">
+          <option value="trend">Sort: Fastest Rising</option>
+          <option value="rating">Sort: Highest Rated</option>
+          <option value="reviews">Sort: Most Reviewed</option>
+          <option value="sentiment">Sort: Guest Sentiment</option>
+        </select>
+      </div>
+
+      <div class="venues-grid" id="venues-grid"></div>
+    </section>
+
+    <!-- ============ VIEW 5: MONTHLY PIPELINE & LIVE SOURCES ============ -->
+    <section class="view" id="view-pipeline" aria-labelledby="pipe-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">GitHub Actions Cron · Real-Time Monthly Automation</span>
+          <h2 id="pipe-title">Automated Topic Pipeline, Local LLM &amp; Live Sources</h2>
+        </div>
+        <button class="btn-primary" id="btn-download-report-2">Download Dec 2026 Report (.md)</button>
+      </div>
+
+      <div class="pipeline-flow">
+        <div class="pipe-step">
+          <span class="step-num">01</span>
+          <h4>Live Ingest</h4>
+          <p><code>fetch_live_sources.py</code> checks Goa Tourism news RSS &amp; optional <code>GOOGLE_PLACES_API_KEY</code> / <code>SERPAPI_KEY</code> review streams.</p>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <span class="step-num">02</span>
+          <h4>Topic Model</h4>
+          <p><code>scikit-learn</code> fits NMF (TF-IDF) &amp; LDA (CountVectorizer) on ≤3★ reviews, computing perplexity &amp; exact star-rating drag.</p>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <span class="step-num">03</span>
+          <h4>Local LLM</h4>
+          <p>Calls local <strong>Ollama</strong> (<code>llama3.2</code>) for executive synthesis &amp; fix playbook, with deterministic fallback on CI runners.</p>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <span class="step-num">04</span>
+          <h4>Monthly Cron</h4>
+          <p>GitHub Actions runs on the <strong>1st of every month</strong> (<code>0 4 1 * *</code>), commits fresh JSON + Markdown, and redeploys Pages.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Live Connector Status</span>
+              <h3>Real-Time Signal Feed (Google News RSS)</h3>
+            </div>
+            <span class="mono-sm" id="live-checked-at"></span>
+          </div>
+          <div id="connectors-grid" class="connectors-list"></div>
+          <h4 class="subhead">Latest Captured Goa Tourism Headlines</h4>
+          <div id="headlines-list" class="headlines-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Generated Deliverable</span>
+              <h3>Local Ollama Setup &amp; Report Preview</h3>
+            </div>
+            <button class="text-link" id="btn-copy-ollama">Copy command</button>
+          </div>
+          <pre class="code-block"><code id="ollama-cmd-block">ollama pull llama3.2
+pip install -r pipeline/requirements.txt
+OLLAMA_MODEL=llama3.2 python3 pipeline/run_monthly_pipeline.py</code></pre>
+          <div class="provenance-box">
+            <h4>Data Provenance &amp; Honesty Statement</h4>
+            <ul>
+              <li><strong>Official Numbers:</strong> Annual arrivals (2017–2025), H1 2025 &amp; Oct 2025 monthly splits, 2026 Jan–Nov YTD, flights, charters, cruises, registered hotels &amp; homestays sourced from <strong>Dept. of Tourism, Govt. of Goa</strong> (<code>goatourism.gov.in</code>) &amp; Assembly replies.</li>
+              <li><strong>Water Quality:</strong> Failure counts from <strong>Goa State Pollution Control Board (GSPCB)</strong> monitoring (Apr 2025–Mar 2026).</li>
+              <li><strong>Review Corpus:</strong> Structured 480-review demonstration corpus modeled on verified 2025–2026 themes so LDA/NMF runs reproducibly out of the box. Plug in Google Places / SerpAPI secrets for live property review sync.</li>
+            </ul>
+          </div>
+          <h4 class="subhead">Official Sources</h4>
+          <ul id="official-sources-list" class="sources-list"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Venue Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="venue-drawer" id="venue-drawer" aria-hidden="true" aria-label="Venue details">
+    <button class="drawer-close" id="drawer-close" aria-label="Close details">&times;</button>
+    <div id="drawer-content"></div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Goa Tourism Pulse</strong> · Built for transparent destination intelligence &amp; monthly automated updates on GitHub Pages.</p>
+      <p class="mono-sm">Helpline: 1364 · Data last updated Dec 2026</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/map.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

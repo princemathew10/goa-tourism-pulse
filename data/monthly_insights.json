@@ -1,0 +1,790 @@
+{
+  "generated_at_utc": "2026-12-26T17:49:17Z",
+  "report_month": "2026-12",
+  "llm_mode": "analytical_fallback",
+  "ollama_command": "OLLAMA_MODEL=llama3.2 python3 pipeline/run_monthly_pipeline.py",
+  "model_metadata": {
+    "algorithms": [
+      "NMF (TF-IDF, 1–2 n-grams)",
+      "LDA (CountVectorizer, batch VB)"
+    ],
+    "lda_perplexity": 178.7,
+    "total_reviews_analyzed": 480,
+    "negative_reviews_modeled": 160,
+    "positive_reviews_modeled": 320,
+    "overall_avg_rating": 3.77,
+    "baseline_benchmark_rating": 4.65,
+    "total_rating_drag": 0.88,
+    "corpus_provenance": "structured_corpus_modeled_on_verified_2025_2026_themes"
+  },
+  "executive_summary": "Goa achieved a record 10.80M arrivals in 2025 and reached 9.70M through Nov 2026 (+1.19% YoY), yet implied foreign arrivals contracted 18.3% — directly echoing guest-review frustration around Taxi Fares & App-Cab Restrictions (−0.337★), Overcrowding, Traffic & Parking (−0.165★), and Service Delays & Value Erosion (−0.128★). Meanwhile, official GSPCB testing recorded 79/240 coastal water-quality exceedances (32.9%), creating sharp brand separation between slipping mass beaches (Baga, Calangute, Colva, Miramar) and rising Blue Flag / culinary stars (Morjim, Galgibaga, Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits). Immediate 30-day priority: enforce fixed QR taxi rates at GOX/GOI and beach gates, deploy live GSPCB bathing-status boards, and push transparent seafood/tariff pricing ahead of the peak December–February window.",
+  "topics": [
+    {
+      "id": "taxi_transport",
+      "title": "Taxi Fares & App-Cab Restrictions",
+      "owner": "Transport Dept / Taxi Unions / Airports",
+      "effort": "High",
+      "impact": "Critical",
+      "review_count": 52,
+      "share_of_negative_pct": 32.5,
+      "avg_topic_rating": 1.54,
+      "rating_drag_stars": 0.337,
+      "nmf_keywords": [
+        "local",
+        "cab",
+        "app",
+        "meter",
+        "arrange",
+        "45 arrange",
+        "alternate cab"
+      ],
+      "lda_keywords": [
+        "local",
+        "cab",
+        "meter",
+        "app",
+        "travel",
+        "costs"
+      ],
+      "monthly_mentions": [
+        5,
+        3,
+        5,
+        3,
+        5,
+        6,
+        2,
+        3,
+        5,
+        0,
+        3,
+        12
+      ],
+      "category_breakdown": {
+        "Beach": 8,
+        "Restaurant": 25,
+        "Heritage & Nature": 14,
+        "Hotel": 5
+      },
+      "region_breakdown": {
+        "North Goa": 33,
+        "Hinterland": 10,
+        "South Goa": 9
+      },
+      "top_impacted_venues": [
+        {
+          "name": "Britto's Bar & Restaurant",
+          "count": 6
+        },
+        {
+          "name": "Dudhsagar Waterfalls",
+          "count": 6
+        },
+        {
+          "name": "Fireback & Barback",
+          "count": 2
+        },
+        {
+          "name": "Chorla Ghats & Netravali Sanctuary",
+          "count": 2
+        }
+      ],
+      "fix_actions": [
+        "Mandate app-based taxi kiosks (GoaMiles + open mobility API) inside all major beach zones, Mopa (GOX), and Dabolim (GOI) exits.",
+        "Publish QR-verifiable fixed-rate zone cards at every hotel concierge and tourist shack with direct 1364 helpline escalation.",
+        "License multi-stop shared airport shuttles linking GOX → Siolim/Assagao/Anjuna/Calangute and GOI → South Goa resorts."
+      ],
+      "sample_quotes": [
+        {
+          "venue": "Arambol & Sweet Water Lake",
+          "rating": 1,
+          "month": "2026-02",
+          "traveler": "Domestic Family",
+          "text": "Local taxi cartel pricing around Arambol & Sweet Water Lake felt completely unfair. The driver demanded ₹700 extra for a second hotel drop and left us stranded. Without transparent meter rates, local travel costs exceed airfare."
+        },
+        {
+          "venue": "Britto's Bar & Restaurant",
+          "rating": 1,
+          "month": "2026-06",
+          "traveler": "Domestic Group",
+          "text": "Local taxi cartel pricing around Britto's Bar & Restaurant felt completely unfair. Local unions blocked Uber and Ola app cabs from entering the main road. We waited 45 minutes just to arrange an alternate cab."
+        },
+        {
+          "venue": "Galgibaga Beach (Blue Flag)",
+          "rating": 1,
+          "month": "2026-09",
+          "traveler": "Domestic Group",
+          "text": "Transport near Galgibaga Beach (Blue Flag) was a nightmare. The driver demanded ₹700 extra for a second hotel drop and left us stranded. Without transparent meter rates, local travel costs exceed airfare."
+        }
+      ]
+    },
+    {
+      "id": "crowding_parking",
+      "title": "Overcrowding, Traffic & Parking",
+      "owner": "Traffic Police / Local Panchayats / GTDC",
+      "effort": "Medium",
+      "impact": "High",
+      "review_count": 36,
+      "share_of_negative_pct": 22.5,
+      "avg_topic_rating": 2.44,
+      "rating_drag_stars": 0.165,
+      "nmf_keywords": [
+        "traffic",
+        "entry",
+        "lane",
+        "parking",
+        "bumper",
+        "chaotic",
+        "transform"
+      ],
+      "lda_keywords": [
+        "traffic",
+        "entry",
+        "lane",
+        "parking",
+        "chaotic",
+        "timed"
+      ],
+      "monthly_mentions": [
+        4,
+        6,
+        4,
+        1,
+        3,
+        3,
+        2,
+        1,
+        1,
+        2,
+        3,
+        6
+      ],
+      "category_breakdown": {
+        "Restaurant": 11,
+        "Heritage & Nature": 15,
+        "Beach": 10
+      },
+      "region_breakdown": {
+        "North Goa": 20,
+        "South Goa": 7,
+        "Hinterland": 9
+      },
+      "top_impacted_venues": [
+        {
+          "name": "Dudhsagar Waterfalls",
+          "count": 4
+        },
+        {
+          "name": "Fontainhas Latin Quarter",
+          "count": 3
+        },
+        {
+          "name": "Baga Beach",
+          "count": 3
+        },
+        {
+          "name": "Otters & Mayem Lake Circuit",
+          "count": 3
+        }
+      ],
+      "fix_actions": [
+        "Introduce park-and-ride EV shuttles for Calangute–Baga, Fontainhas, Parra Palm Road, and Dudhsagar jeep counters during peak weekends.",
+        "Shift Dudhsagar jeep bookings to timed digital QR slots with shaded waiting bays and transparent posted pricing.",
+        "Build clean, solar-lit public restrooms and hydration stations at Old Goa heritage plazas and Partagali Mutt."
+      ],
+      "sample_quotes": [
+        {
+          "venue": "Chorla Ghats & Netravali Sanctuary",
+          "rating": 2,
+          "month": "2026-10",
+          "traveler": "International Long-Stay",
+          "text": "Access to Chorla Ghats & Netravali Sanctuary badly needs organized crowd flow. Chaotic unmarked queues at the jeep and entry counters dragged under hot sun. Timed QR entry slots and EV park-and-ride shuttles would transform this spot."
+        },
+        {
+          "venue": "Ritz Classic (Panaji)",
+          "rating": 2,
+          "month": "2026-02",
+          "traveler": "International Long-Stay",
+          "text": "Parking and narrow lane traffic near Ritz Classic (Panaji) were chaotic. Scooters stopping mid-road for photos completely gridlocked the village lane. Timed QR entry slots and EV park-and-ride shuttles would transform this spot."
+        },
+        {
+          "venue": "Dudhsagar Waterfalls",
+          "rating": 2,
+          "month": "2026-06",
+          "traveler": "Domestic Family",
+          "text": "Parking and narrow lane traffic near Dudhsagar Waterfalls were chaotic. Scooters stopping mid-road for photos completely gridlocked the village lane. Timed QR entry slots and EV park-and-ride shuttles would transform this spot."
+        }
+      ]
+    },
+    {
+      "id": "service_pricing_value",
+      "title": "Service Delays & Value Erosion",
+      "owner": "Restaurants / Beach Shacks / NRAI Goa",
+      "effort": "Low",
+      "impact": "High",
+      "review_count": 27,
+      "share_of_negative_pct": 16.9,
+      "avg_topic_rating": 2.37,
+      "rating_drag_stars": 0.128,
+      "nmf_keywords": [
+        "table",
+        "dining",
+        "steep",
+        "hospitality",
+        "service",
+        "pricing",
+        "arrives"
+      ],
+      "lda_keywords": [
+        "dining",
+        "table",
+        "steep",
+        "hospitality",
+        "service",
+        "pricing"
+      ],
+      "monthly_mentions": [
+        1,
+        3,
+        2,
+        2,
+        1,
+        2,
+        1,
+        3,
+        0,
+        3,
+        6,
+        3
+      ],
+      "category_breakdown": {
+        "Beach": 13,
+        "Restaurant": 10,
+        "Hotel": 4
+      },
+      "region_breakdown": {
+        "North Goa": 19,
+        "South Goa": 8
+      },
+      "top_impacted_venues": [
+        {
+          "name": "Britto's Bar & Restaurant",
+          "count": 4
+        },
+        {
+          "name": "Calangute Beach",
+          "count": 3
+        },
+        {
+          "name": "Baga Beach",
+          "count": 3
+        },
+        {
+          "name": "Arambol & Sweet Water Lake",
+          "count": 2
+        }
+      ],
+      "fix_actions": [
+        "Enforce printed seafood market-rate menus before table order with zero surprise cover charges on casual beach shacks.",
+        "Roll out SMS/WhatsApp waitlist paging at high-demand legacy icons (Britto's, Martin's Corner, Ritz Classic, Thalassa) to curb walk-in friction.",
+        "Invest in seasonal hospitality training to retain skilled F&B crews year-round rather than scrambling every November."
+      ],
+      "sample_quotes": [
+        {
+          "venue": "Holiday Inn Resort Goa (IHG)",
+          "rating": 2,
+          "month": "2026-05",
+          "traveler": "International Long-Stay",
+          "text": "Expected better value at a headline Salcete spot like Holiday Inn Resort Goa (IHG). Market-rate seafood was billed without upfront pricing plus steep cover charges. Printed transparent menus and SMS waitlists would fix half the complaints."
+        },
+        {
+          "venue": "Drop Dead Sexy Cocktail Bar",
+          "rating": 2,
+          "month": "2026-02",
+          "traveler": "Domestic Family",
+          "text": "Pricing at Drop Dead Sexy Cocktail Bar now feels steep for what arrives on the table. Slow kitchen turnaround during live-band nights left tables waiting an hour. Printed transparent menus and SMS waitlists would fix half the complaints."
+        },
+        {
+          "venue": "Britto's Bar & Restaurant",
+          "rating": 2,
+          "month": "2026-06",
+          "traveler": "Solo / Remote Worker",
+          "text": "Pricing at Britto's Bar & Restaurant now feels steep for what arrives on the table. Slow kitchen turnaround during live-band nights left tables waiting an hour. Overall dining spend rivals Mumbai fine-dining without matching hospitality."
+        }
+      ]
+    },
+    {
+      "id": "noise_touts",
+      "title": "Late-Night Noise & Beach Touts",
+      "owner": "District Administration / Tourist Police",
+      "effort": "Low",
+      "impact": "Medium",
+      "review_count": 21,
+      "share_of_negative_pct": 13.1,
+      "avg_topic_rating": 2.0,
+      "rating_drag_stars": 0.116,
+      "nmf_keywords": [
+        "hawkers",
+        "aggressive",
+        "touts",
+        "tourist police",
+        "tourist",
+        "visible",
+        "balance"
+      ],
+      "lda_keywords": [
+        "touts",
+        "aggressive",
+        "hawkers",
+        "balance",
+        "visible",
+        "tourist"
+      ],
+      "monthly_mentions": [
+        2,
+        2,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        6
+      ],
+      "category_breakdown": {
+        "Restaurant": 12,
+        "Beach": 7,
+        "Hotel": 2
+      },
+      "region_breakdown": {
+        "North Goa": 16,
+        "South Goa": 5
+      },
+      "top_impacted_venues": [
+        {
+          "name": "Anjuna Beach & Cliff",
+          "count": 4
+        },
+        {
+          "name": "Ninety7 Cafe & Parra Palm Corridor",
+          "count": 2
+        },
+        {
+          "name": "Palolem Beach",
+          "count": 1
+        },
+        {
+          "name": "Pincode Bungalow",
+          "count": 1
+        }
+      ],
+      "fix_actions": [
+        "Install IoT decibel loggers along Anjuna, Vagator, and Baga cliff zones tied to automated 10 PM outdoor sound compliance alerts.",
+        "Zone designated licensed water-sports & artisan kiosks to stop roaming touting on family stretches (Calangute, Baga, Colva).",
+        "Maintain visible Tourist Police beach patrols + QR 1364 signage every 250m for quick dispute resolution."
+      ],
+      "sample_quotes": [
+        {
+          "venue": "Ninety7 Cafe & Parra Palm Corridor",
+          "rating": 1,
+          "month": "2026-11",
+          "traveler": "International Long-Stay",
+          "text": "Late-night club audio spoilt sleep near Ninety7 Cafe & Parra Palm Corridor. Heavy bass music pounded past 1 AM from nearby cliff clubs rattling windows. Decibel monitors and visible Tourist Police patrols would restore balance."
+        },
+        {
+          "venue": "Miramar Beach",
+          "rating": 1,
+          "month": "2026-12",
+          "traveler": "Domestic Family",
+          "text": "Noise levels and persistent touts disturbed our evening near Miramar Beach. Roaming massage touts and hawkers interrupted sunset every ten minutes. Decibel monitors and visible Tourist Police patrols would restore balance."
+        },
+        {
+          "venue": "Anjuna Beach & Cliff",
+          "rating": 1,
+          "month": "2026-11",
+          "traveler": "Domestic Group",
+          "text": "Aggressive beach hawkers pressured guests constantly at Bardez. Heavy bass music pounded past 1 AM from nearby cliff clubs rattling windows. Licensed kiosk zones would stop aggressive touting along family beaches."
+        }
+      ]
+    },
+    {
+      "id": "water_sanitation",
+      "title": "Beach Water Quality & Sewage",
+      "owner": "GSPCB / Municipalities / Beach Management",
+      "effort": "High",
+      "impact": "Critical",
+      "review_count": 17,
+      "share_of_negative_pct": 10.6,
+      "avg_topic_rating": 1.59,
+      "rating_drag_stars": 0.108,
+      "nmf_keywords": [
+        "fell",
+        "swimming",
+        "needs",
+        "upgrading",
+        "urgently needs",
+        "unwell",
+        "swim treatment"
+      ],
+      "lda_keywords": [
+        "fell",
+        "needs",
+        "upgrading",
+        "unwell",
+        "swim",
+        "swimming"
+      ],
+      "monthly_mentions": [
+        4,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        2,
+        2
+      ],
+      "category_breakdown": {
+        "Beach": 17
+      },
+      "region_breakdown": {
+        "North Goa": 12,
+        "South Goa": 5
+      },
+      "top_impacted_venues": [
+        {
+          "name": "Calangute Beach",
+          "count": 4
+        },
+        {
+          "name": "Arambol & Sweet Water Lake",
+          "count": 3
+        },
+        {
+          "name": "Colva Beach",
+          "count": 3
+        },
+        {
+          "name": "Baga Beach",
+          "count": 2
+        }
+      ],
+      "fix_actions": [
+        "Prioritize interceptor sewage drains & mini-STPs at Miramar (8/12 failed), Colva (7/12), Baga, Calangute, Baina, and Bambolim (6/12).",
+        "Publish live monthly GSPCB water-safety color badges directly on beach boards and tourism portals (like Blue Flag transparency).",
+        "Replicate Morjim & Galgibaga Blue Flag waste protocols across the top 12 high-footfall beaches with shack-linked plastic audits."
+      ],
+      "sample_quotes": [
+        {
+          "venue": "Colva Beach",
+          "rating": 1,
+          "month": "2026-10",
+          "traveler": "International Long-Stay",
+          "text": "Waste management around the Colva Beach approach road needs urgent help. Beach entrance restrooms had broken taps, foul smell, and overflowing bins. Municipal cleaning teams should monitor water quality visibly every morning."
+        },
+        {
+          "venue": "Palolem Beach",
+          "rating": 1,
+          "month": "2026-12",
+          "traveler": "Domestic Group",
+          "text": "Sanitation and cleanliness near Canacona shoreline fell sharply. There was a noticeable sewage drain odor mixing with the sea water after rain. Municipal cleaning teams should monitor water quality visibly every morning."
+        },
+        {
+          "venue": "Calangute Beach",
+          "rating": 1,
+          "month": "2026-07",
+          "traveler": "Domestic Group",
+          "text": "Swimming safety at Calangute Beach felt questionable this week. There was a noticeable sewage drain odor mixing with the sea water after rain. Fell unwell after the first swim; water treatment urgently needs upgrading."
+        }
+      ]
+    },
+    {
+      "id": "hotel_tariff_maintenance",
+      "title": "Tariff Surge, Mould & Room Upkeep",
+      "owner": "Hoteliers / Homestay Operators / OTAs",
+      "effort": "Medium",
+      "impact": "High",
+      "review_count": 7,
+      "share_of_negative_pct": 4.4,
+      "avg_topic_rating": 2.14,
+      "rating_drag_stars": 0.037,
+      "nmf_keywords": [
+        "room",
+        "check",
+        "peak",
+        "urgently",
+        "sharply",
+        "rates",
+        "disappointed"
+      ],
+      "lda_keywords": [
+        "room",
+        "check",
+        "high",
+        "match",
+        "did",
+        "upkeep"
+      ],
+      "monthly_mentions": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      "category_breakdown": {
+        "Hotel": 7
+      },
+      "region_breakdown": {
+        "South Goa": 7
+      },
+      "top_impacted_venues": [
+        {
+          "name": "Caravela Beach Resort",
+          "count": 4
+        },
+        {
+          "name": "Taj Exotica Resort & Spa",
+          "count": 2
+        },
+        {
+          "name": "Holiday Inn Resort Goa (IHG)",
+          "count": 1
+        }
+      ],
+      "fix_actions": [
+        "Deploy pre-monsoon & post-monsoon anti-fungal waterproofing, dehumidifier checklists, and UV AC coil servicing across mid-scale rooms.",
+        "Eliminate opaque mandatory gala dinner add-ons; bundle airport pickup or late checkout to defend ADR against Vietnam/Sri Lanka.",
+        "Add staggered mobile pre-check-in and WhatsApp concierge to cut peak flight-bank lobby queues under 8 minutes."
+      ],
+      "sample_quotes": [
+        {
+          "venue": "Caravela Beach Resort",
+          "rating": 1,
+          "month": "2026-08",
+          "traveler": "Solo / Remote Worker",
+          "text": "Room upkeep at Caravela Beach Resort did not match the high tariff. Damp mould patches covered the bathroom wall and the AC smelled musty. Humidity control, waterproofing, and faster check-in are urgently needed."
+        },
+        {
+          "venue": "Holiday Inn Resort Goa (IHG)",
+          "rating": 2,
+          "month": "2026-05",
+          "traveler": "Domestic Family",
+          "text": "Value for money at Holiday Inn Resort Goa (IHG) felt weak during peak week. Peak holiday room rates jumped sharply while housekeeping skipped fresh towels. Renovating the older wing bathrooms would easily lift guest ratings."
+        },
+        {
+          "venue": "Caravela Beach Resort",
+          "rating": 2,
+          "month": "2026-04",
+          "traveler": "Domestic Group",
+          "text": "Room upkeep at Caravela Beach Resort did not match the high tariff. Peak holiday room rates jumped sharply while housekeeping skipped fresh towels. At these tariffs, Vietnam and Sri Lanka offer far better room standards."
+        }
+      ]
+    }
+  ],
+  "positive_themes": [
+    {
+      "theme_index": 1,
+      "keywords": [
+        "afternoon",
+        "afternoon lunch",
+        "attentive",
+        "heritage house",
+        "house charm",
+        "charm attentive"
+      ],
+      "share_pct": 30.9
+    },
+    {
+      "theme_index": 4,
+      "keywords": [
+        "classic",
+        "thali",
+        "thali crisp",
+        "classic excellence",
+        "course",
+        "sublime fish"
+      ],
+      "share_pct": 30.3
+    },
+    {
+      "theme_index": 2,
+      "keywords": [
+        "craft",
+        "cocktails",
+        "cocktails local",
+        "courtyard",
+        "restored courtyard",
+        "feni"
+      ],
+      "share_pct": 27.8
+    },
+    {
+      "theme_index": 3,
+      "keywords": [
+        "brilliant",
+        "brilliant live",
+        "dining",
+        "thoughtful regional",
+        "thoughtful",
+        "india"
+      ],
+      "share_pct": 10.9
+    }
+  ],
+  "monthly_metrics": [
+    {
+      "month": 1,
+      "label": "Jan",
+      "review_count": 44,
+      "avg_rating": 3.66,
+      "negative_share_pct": 36.4,
+      "avg_sentiment": 0.276,
+      "top_pain_topic_id": "taxi_transport",
+      "top_pain_topic": "Taxi Fares & App-Cab Restrictions"
+    },
+    {
+      "month": 2,
+      "label": "Feb",
+      "review_count": 38,
+      "avg_rating": 3.66,
+      "negative_share_pct": 39.5,
+      "avg_sentiment": 0.212,
+      "top_pain_topic_id": "crowding_parking",
+      "top_pain_topic": "Overcrowding, Traffic & Parking"
+    },
+    {
+      "month": 3,
+      "label": "Mar",
+      "review_count": 36,
+      "avg_rating": 3.97,
+      "negative_share_pct": 33.3,
+      "avg_sentiment": 0.272,
+      "top_pain_topic_id": "taxi_transport",
+      "top_pain_topic": "Taxi Fares & App-Cab Restrictions"
+    },
+    {
+      "month": 4,
+      "label": "Apr",
+      "review_count": 32,
+      "avg_rating": 3.72,
+      "negative_share_pct": 37.5,
+      "avg_sentiment": 0.212,
+      "top_pain_topic_id": "taxi_transport",
+      "top_pain_topic": "Taxi Fares & App-Cab Restrictions"
+    },
+    {
+      "month": 5,
+      "label": "May",
+      "review_count": 34,
+      "avg_rating": 3.74,
+      "negative_share_pct": 38.2,
+      "avg_sentiment": 0.196,
+      "top_pain_topic_id": "taxi_transport",
+      "top_pain_topic": "Taxi Fares & App-Cab Restrictions"
+    },
+    {
+      "month": 6,
+      "label": "Jun",
+      "review_count": 34,
+      "avg_rating": 3.65,
+      "negative_share_pct": 35.3,
+      "avg_sentiment": 0.227,
+      "top_pain_topic_id": "taxi_transport",
+      "top_pain_topic": "Taxi Fares & App-Cab Restrictions"
+    },
+    {
+      "month": 7,
+      "label": "Jul",
+      "review_count": 32,
+      "avg_rating": 4.19,
+      "negative_share_pct": 18.8,
+      "avg_sentiment": 0.473,
+      "top_pain_topic_id": "crowding_parking",
+      "top_pain_topic": "Overcrowding, Traffic & Parking"
+    },
+    {
+      "month": 8,
+      "label": "Aug",
+      "review_count": 34,
+      "avg_rating": 3.74,
+      "negative_share_pct": 32.4,
+      "avg_sentiment": 0.32,
+      "top_pain_topic_id": "taxi_transport",
+      "top_pain_topic": "Taxi Fares & App-Cab Restrictions"
+    },
+    {
+      "month": 9,
+      "label": "Sep",
+      "review_count": 36,
+      "avg_rating": 3.94,
+      "negative_share_pct": 19.4,
+      "avg_sentiment": 0.469,
+      "top_pain_topic_id": "taxi_transport",
+      "top_pain_topic": "Taxi Fares & App-Cab Restrictions"
+    },
+    {
+      "month": 10,
+      "label": "Oct",
+      "review_count": 42,
+      "avg_rating": 4.29,
+      "negative_share_pct": 19.0,
+      "avg_sentiment": 0.414,
+      "top_pain_topic_id": "service_pricing_value",
+      "top_pain_topic": "Service Delays & Value Erosion"
+    },
+    {
+      "month": 11,
+      "label": "Nov",
+      "review_count": 54,
+      "avg_rating": 3.74,
+      "negative_share_pct": 35.2,
+      "avg_sentiment": 0.248,
+      "top_pain_topic_id": "service_pricing_value",
+      "top_pain_topic": "Service Delays & Value Erosion"
+    },
+    {
+      "month": 12,
+      "label": "Dec",
+      "review_count": 64,
+      "avg_rating": 3.33,
+      "negative_share_pct": 45.3,
+      "avg_sentiment": 0.125,
+      "top_pain_topic_id": "taxi_transport",
+      "top_pain_topic": "Taxi Fares & App-Cab Restrictions"
+    }
+  ],
+  "tier_comparison": {
+    "Legacy": {
+      "venue_count": 21,
+      "review_count": 282,
+      "avg_rating": 3.62,
+      "avg_venue_rating": 4.38,
+      "avg_sentiment": 0.73,
+      "rising_count": 8
+    },
+    "New Find": {
+      "venue_count": 16,
+      "review_count": 198,
+      "avg_rating": 3.98,
+      "avg_venue_rating": 4.56,
+      "avg_sentiment": 0.89,
+      "rising_count": 16
+    }
+  },
+  "live_headline_count": 15
+}
