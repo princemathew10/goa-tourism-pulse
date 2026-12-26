@@ -106,7 +106,7 @@
         <article class="panel">
           <div class="panel-head">
             <div>
-              <span class="eyebrow">Topic Model · n=160 Critical Reviews</span>
+              <span class="eyebrow" id="drag-eyebrow">Topic Model · Critical Reviews</span>
               <h3>What’s Hurting Ratings Most (★ Drag)</h3>
             </div>
             <button class="text-link" data-jump="diagnostics">Full breakdown →</button>
@@ -363,6 +363,7 @@
             <span class="mono-sm" id="live-checked-at"></span>
           </div>
           <div id="connectors-grid" class="connectors-list"></div>
+          <div id="reddit-audit-box" class="reddit-audit-box"></div>
           <h4 class="subhead">Latest Captured Goa Tourism Headlines</h4>
           <div id="headlines-list" class="headlines-list"></div>
         </article>
@@ -383,7 +384,7 @@ OLLAMA_MODEL=llama3.2 python3 pipeline/run_monthly_pipeline.py</code></pre>
             <ul>
               <li><strong>Official Numbers:</strong> Annual arrivals (2017–2025), H1 2025 &amp; Oct 2025 monthly splits, 2026 Jan–Nov YTD, flights, charters, cruises, registered hotels &amp; homestays sourced from <strong>Dept. of Tourism, Govt. of Goa</strong> (<code>goatourism.gov.in</code>) &amp; Assembly replies.</li>
               <li><strong>Water Quality:</strong> Failure counts from <strong>Goa State Pollution Control Board (GSPCB)</strong> monitoring (Apr 2025–Mar 2026).</li>
-              <li><strong>Review Corpus:</strong> Structured 480-review demonstration corpus modeled on verified 2025–2026 themes so LDA/NMF runs reproducibly out of the box. Plug in Google Places / SerpAPI secrets for live property review sync.</li>
+              <li id="provenance-review-note"><strong>Review Corpus:</strong> Loading active review source breakdown…</li>
             </ul>
           </div>
           <h4 class="subhead">Official Sources</h4>

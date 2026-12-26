@@ -6,14 +6,30 @@
     "custom_csv_reviews_added": 0,
     "google_places_reviews_added": 0,
     "google_places_venues_updated": 0,
-    "serpapi_reviews_added": 0
+    "serpapi_maps_reviews_added": 0,
+    "serpapi_venues_updated": 0,
+    "serpapi_venues_attempted": 0,
+    "reddit_verified_reviews_added": 0,
+    "serpapi_calls_used_this_run": 0,
+    "serpapi_call_budget": 42,
+    "serpapi_last_error": null,
+    "corpus_total_reviews": 480,
+    "corpus_provenance": "structured_corpus_modeled_on_verified_2025_2026_themes"
+  },
+  "reddit_verification_audit": {
+    "candidates_scanned": 0,
+    "verified_accepted": 0,
+    "newly_added_to_corpus": 0,
+    "rejected_count": 0,
+    "rejection_reasons": {},
+    "verified_samples": []
   },
   "connectors": {
-    "official_dot_rss": "active (2026 dynamic queries)",
+    "google_maps_serpapi": "optional (set SERPAPI_KEY secret)",
+    "reddit_verified_gate": "optional (uses SERPAPI_KEY)",
+    "serpapi_calls_used_this_run": "0 / 42 (no key)",
     "google_news_rss": "ok (20 headlines)",
-    "custom_csv_dropin": "optional (drop data/custom_reviews.csv)",
-    "google_places_api": "optional (set GOOGLE_PLACES_API_KEY secret)",
-    "serpapi_reviews": "optional (set SERPAPI_KEY secret)",
+    "google_places_api": "optional (set GOOGLE_PLACES_API_KEY)",
     "local_ollama_llm": "ready locally (ollama serve)"
   },
   "headlines": [

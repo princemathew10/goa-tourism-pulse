@@ -50,6 +50,43 @@
     });
   }
 
+  function esc(str) {
+    return String(str ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+
+  function formatSourceSummary(mm) {
+    const sb = mm.source_breakdown || {};
+    const entries = Object.entries(sb);
+    if (!entries.length) {
+      return `Analyzed ${mm.total_reviews_analyzed} reviews across ${state.venues.length} Goa spots · LDA perplexity ${mm.lda_perplexity}`;
+    }
+    let gmaps = 0;
+    let reddit = 0;
+    let other = 0;
+    let synth = 0;
+    entries.forEach(([src, cnt]) => {
+      const s = src.toLowerCase();
+      if (s.includes('google maps') || s.includes('google places')) gmaps += cnt;
+      else if (s.includes('reddit')) reddit += cnt;
+      else if (s.includes('structured corpus')) synth += cnt;
+      else other += cnt;
+    });
+    const parts = [];
+    if (gmaps) parts.push(`${gmaps} Google Maps`);
+    if (reddit) parts.push(`${reddit} Verified Reddit`);
+    if (other) parts.push(`${other} Imported`);
+    if (synth) parts.push(`${synth} Starter Corpus`);
+    const label = mm.corpus_provenance === 'live_verified_google_maps_and_reddit'
+      ? 'real verified reviews'
+      : 'reviews';
+    return `Analyzed ${mm.total_reviews_analyzed} ${label} (${parts.join(' + ')}) across ${state.venues.length} Goa spots · LDA perplexity ${mm.lda_perplexity}`;
+  }
+
   function renderOverview() {
     const h25 = state.footfall.headline_2025;
     const h26 = state.footfall.headline_2026_ytd;
@@ -62,13 +99,16 @@
     if (vh) vh.textContent = `${cycleLabel} Executive Synthesis`;
     const dl2 = document.getElementById('btn-download-report-2');
     if (dl2) dl2.textContent = `Download ${cycleLabel} Report (.md)`;
+    const dragEy = document.getElementById('drag-eyebrow');
+    if (dragEy) dragEy.textContent = `Topic Model · n=${mm.negative_reviews_modeled} Critical Reviews`;
     document.getElementById('llm-mode-badge').textContent = state.insights.llm_mode.startsWith('ollama')
       ? `Local LLM: ${state.insights.llm_mode}`
-      : 'Engine: Guided TF-IDF/LDA · Ollama-Ready';
+      : (mm.corpus_provenance === 'live_verified_google_maps_and_reddit'
+        ? 'Live Verified Reviews · Ollama-Ready'
+        : 'Engine: Guided TF-IDF/LDA · Ollama-Ready');
     document.getElementById('executive-summary-text').textContent = state.insights.executive_summary;
     document.getElementById('total-gap-label').textContent = `−${mm.total_rating_drag.toFixed(2)}★`;
-    document.getElementById('corpus-note').textContent =
-      `Analyzed ${mm.total_reviews_analyzed} reviews across ${state.venues.length} Goa spots · LDA perplexity ${mm.lda_perplexity}`;
+    document.getElementById('corpus-note').textContent = formatSourceSummary(mm);
 
     const kpis = [
       {
@@ -174,11 +214,18 @@
               ${t.lda_keywords.filter(k => !t.nmf_keywords.includes(k)).slice(0, 4).map(k => `<span class="kw-chip lda">LDA: ${k}</span>`).join('')}
             </div>
           </div>
-          ${t.sample_quotes[0] ? `
-          <blockquote class="quote-box" style="margin:0">
-            “${t.sample_quotes[0].text}”
-            <cite>${t.sample_quotes[0].venue} · ${t.sample_quotes[0].rating}★ · ${t.sample_quotes[0].traveler} (${t.sample_quotes[0].month})</cite>
-          </blockquote>` : ''}
+          ${t.sample_quotes[0] ? (() => {
+            const q = t.sample_quotes[0];
+            const scoreBadge = q.verification_score ? ` · ${q.verification_score}/100` : '';
+            const citeText = `${esc(q.venue)} · ${q.rating}★ · ${esc(q.traveler)}${scoreBadge} (${esc(q.month)})`;
+            const citeHtml = q.url
+              ? `<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer" class="quote-link">${citeText} ↗</a>`
+              : citeText;
+            return `<blockquote class="quote-box" style="margin:0">
+              “${esc(q.text)}”
+              <cite>${citeHtml}</cite>
+            </blockquote>`;
+          })() : ''}
           <div>
             <small style="display:block;font-size:0.68rem;font-weight:700;text-transform:uppercase;color:#6C8084;margin-bottom:5px;letter-spacing:0.05em">Actionable Monthly Fix Plan</small>
             <ul class="fix-list">${t.fix_actions.map(a => `<li>${a}</li>`).join('')}</ul>
@@ -340,14 +387,54 @@
     const conn = state.live.connectors || {};
     document.getElementById('connectors-grid').innerHTML = Object.entries(conn).map(([k, v]) => `
       <div class="conn-item">
-        <strong>${k.replaceAll('_', ' ')}</strong>
-        <span>${v}</span>
+        <strong>${esc(k.replaceAll('_', ' '))}</strong>
+        <span>${esc(v)}</span>
       </div>`).join('');
 
+    const audit = state.live.reddit_verification_audit || {};
+    const auditEl = document.getElementById('reddit-audit-box');
+    if (auditEl) {
+      const scanned = audit.candidates_scanned || 0;
+      const verified = audit.verified_accepted || 0;
+      const rejected = audit.rejected_count || 0;
+      const reasons = Object.entries(audit.rejection_reasons || {});
+      const samples = (audit.verified_samples || []).slice(0, 5);
+      if (!scanned) {
+        auditEl.innerHTML = `<h4>6-Rule Reddit Verification Gate <span class="mono-sm">r/goatravel &amp; r/Goa</span></h4>
+          <p class="mono-sm">Runs automatically in GitHub Actions with SERPAPI_KEY. Filters spam, ticket resale, itinerary questions, bots &amp; unverified claims.</p>`;
+      } else {
+        auditEl.innerHTML = `
+          <h4>6-Rule Reddit Verification Gate <span class="mono-sm">score ≥ 60 required</span></h4>
+          <div class="audit-stats">
+            <span class="audit-pill">Scanned: ${scanned}</span>
+            <span class="audit-pill ok">Verified: ${verified}</span>
+            <span class="audit-pill rej">Rejected: ${rejected}</span>
+          </div>
+          ${reasons.length ? `<div class="audit-reasons">${reasons.map(([k, c]) => `<span class="audit-pill">${esc(k.replaceAll('_', ' '))}: ${c}</span>`).join('')}</div>` : ''}
+          ${samples.length ? `<div class="audit-samples">${samples.map(s => `
+            <a class="audit-sample-item" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">
+              <strong>${esc(s.title)}</strong>
+              <small>r/${esc(s.subreddit)} · ${s.verification_score}/100 · ${s.inferred_rating}★ est. · ${esc(s.matched_venue)}</small>
+            </a>`).join('')}</div>` : '<p class="mono-sm">No Reddit threads met all 6 verification criteria this cycle.</p>'}`;
+      }
+    }
+
+    const provNote = document.getElementById('provenance-review-note');
+    if (provNote) {
+      const mm = state.insights.model_metadata || {};
+      const sb = mm.source_breakdown || {};
+      const sbTxt = Object.entries(sb).map(([k, v]) => `${esc(k)}: ${v}`).join(' · ');
+      if (mm.corpus_provenance === 'live_verified_google_maps_and_reddit') {
+        provNote.innerHTML = `<strong>Review Corpus (Live Verified):</strong> ${mm.total_reviews_analyzed} real guest reviews (${sbTxt || 'Google Maps + Verified Reddit'}). Synthetic starter rows automatically graduated out once ≥150 live reviews were collected.`;
+      } else {
+        provNote.innerHTML = `<strong>Review Corpus:</strong> ${mm.total_reviews_analyzed} active reviews (${sbTxt || esc(mm.corpus_provenance)}). Automatically graduates to 100% live SerpApi Google Maps &amp; verified Reddit feedback once ≥150 real reviews accumulate.`;
+      }
+    }
+
     document.getElementById('headlines-list').innerHTML = (state.live.headlines || []).map(h => `
-      <a class="headline-item" href="${h.link}" target="_blank" rel="noopener noreferrer">
-        <strong>${h.title}</strong>
-        <small>${h.source || 'News RSS'} · ${h.stream || ''} · ${(h.published || '').slice(0, 16)}</small>
+      <a class="headline-item" href="${esc(h.link)}" target="_blank" rel="noopener noreferrer">
+        <strong>${esc(h.title)}</strong>
+        <small>${esc(h.source || 'News RSS')} · ${esc(h.stream || '')} · ${esc((h.published || '').slice(0, 16))}</small>
       </a>`).join('') || '<p class="mono-sm">No cached headlines found.</p>';
 
     document.getElementById('official-sources-list').innerHTML = state.footfall.metadata.sources.map(s => `

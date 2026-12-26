@@ -2,7 +2,7 @@
 **Report Cycle:** 2026-12  |  **Generated:** 2026-12-26T19:04:22Z  |  **Synthesis Engine:** `analytical_fallback`
 
 ## Executive Verdict
-Goa achieved a record 10.80M arrivals in 2025 and reached 9.70M through Nov 2026 (+1.19% YoY), yet implied foreign arrivals contracted 18.3% — directly echoing guest-review frustration around Taxi Fares & App-Cab Restrictions (−0.343★), Overcrowding, Traffic & Parking (−0.197★), and Late-Night Noise & Beach Touts (−0.097★). Meanwhile, official GSPCB testing recorded 79/240 coastal water-quality exceedances (32.9%), creating sharp brand separation between slipping mass beaches (Baga, Calangute, Colva, Miramar) and rising Blue Flag / culinary stars (Morjim, Galgibaga, Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits). Latest monitored signal: “Goa not chasing numbers, for volume go to Vietnam, Thailand, says Khaunte - ETHospitalityWorld”. Immediate 30-day priority: enforce fixed QR taxi rates at GOX/GOI and beach gates, deploy live GSPCB bathing-status boards, and push transparent seafood/tariff pricing.
+Goa achieved a record 10.80M arrivals in 2025 and reached 9.70M through Nov 2026 (+1.19% YoY), yet implied foreign arrivals contracted 18.3% — directly echoing guest-review feedback (n=480, avg 3.85★) frustration around Taxi Fares & App-Cab Restrictions (−0.367★), Overcrowding, Traffic & Parking (−0.185★), Late-Night Noise & Beach Touts (−0.097★). Meanwhile, official GSPCB testing recorded 79/240 coastal water-quality exceedances (32.9%), creating sharp brand separation between slipping mass beaches (Baga, Calangute, Colva, Miramar) and rising Blue Flag / culinary stars (Morjim, Galgibaga, Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits). Latest monitored signal: “Goa not chasing numbers, for volume go to Vietnam, Thailand, says Khaunte - ETHospitalityWorld”. Immediate 30-day priority: enforce fixed QR taxi rates at GOX/GOI and beach gates, deploy live GSPCB bathing-status boards, and push transparent seafood/tariff pricing.
 
 ## 1. Official Government Footfall Snapshot
 - **2025 Full Year (DoT Goa):** 10,802,410 total (10,284,608 domestic + 517,802 foreign, +3.78% YoY)
@@ -12,15 +12,16 @@ Goa achieved a record 10.80M arrivals in 2025 and reached 9.70M through Nov 2026
 
 ## 2. Topic Modelling: What's Hurting Ratings
 Models: NMF (TF-IDF, 1–2 n-grams), LDA (CountVectorizer, batch VB) · Reviews analyzed: **480** (148 critical ≤3★) · Avg rating: **3.85★** vs 4.65★ benchmark (LDA perplexity: 161.3)
+Source breakdown: Structured Corpus (modeled on 2025–2026 public themes): 480
 
 | Rank | Topic | Neg Share | Rating Drag | Avg ★ | Owner | Priority |
 | :--- | :--- | ---: | ---: | ---: | :--- | :--- |
-| 1 | **Taxi Fares & App-Cab Restrictions** | 37.2% | −0.343★ | 1.65 | Transport Dept / Taxi Unions / Airports | Critical |
-| 2 | **Overcrowding, Traffic & Parking** | 29.7% | −0.197★ | 2.5 | Traffic Police / Local Panchayats / GTDC | High |
+| 1 | **Taxi Fares & App-Cab Restrictions** | 40.5% | −0.367★ | 1.72 | Transport Dept / Taxi Unions / Airports | Critical |
+| 2 | **Overcrowding, Traffic & Parking** | 27.7% | −0.185★ | 2.49 | Traffic Police / Local Panchayats / GTDC | High |
 | 3 | **Late-Night Noise & Beach Touts** | 12.2% | −0.097★ | 2.06 | District Administration / Tourist Police | Medium |
-| 4 | **Service Delays & Value Erosion** | 10.8% | −0.080★ | 2.25 | Restaurants / Beach Shacks / NRAI Goa | High |
-| 5 | **Beach Water Quality & Sewage** | 7.4% | −0.071★ | 1.55 | GSPCB / Municipalities / Beach Management | Critical |
-| 6 | **Tariff Surge, Mould & Room Upkeep** | 2.7% | −0.020★ | 2.25 | Hoteliers / Homestay Operators / OTAs | High |
+| 4 | **Service Delays & Value Erosion** | 10.8% | −0.090★ | 1.94 | Restaurants / Beach Shacks / NRAI Goa | High |
+| 5 | **Beach Water Quality & Sewage** | 6.1% | −0.052★ | 1.89 | GSPCB / Municipalities / Beach Management | Critical |
+| 6 | **Tariff Surge, Mould & Room Upkeep** | 2.7% | −0.018★ | 2.5 | Hoteliers / Homestay Operators / OTAs | High |
 
 ## 3. Recommended Fixes by Issue
 
@@ -83,4 +84,4 @@ Models: NMF (TF-IDF, 1–2 n-grams), LDA (CountVectorizer, batch VB) · Reviews 
 - **Tambdi Surla Mahadev Temple** (Hinterland · Heritage & Nature) — 4.8★ (+0.4★ trend) · 12th-century carved basalt temple — Goa's oldest surviving monument
 
 ---
-*Data provenance: Official arrivals & infrastructure from Dept. of Tourism, Govt. of Goa (`goatourism.gov.in`) and GSPCB. Review corpus is structured sample data modeled on verified 2025–2026 public signals; swap in live Google Places / OTA CSV data anytime via `pipeline/fetch_live_sources.py`.*
+*Data provenance: Official arrivals & infrastructure from Dept. of Tourism, Govt. of Goa (`goatourism.gov.in`) and GSPCB. Active review corpus (`structured_corpus_modeled_on_verified_2025_2026_themes` — Structured Corpus (modeled on 2025–2026 public themes): 480). Set `SERPAPI_KEY` to ingest live Google Maps & verified Reddit reviews automatically; synthetic starter rows graduate out automatically at >= 150 real reviews.*

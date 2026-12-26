@@ -16,9 +16,12 @@
     "overall_avg_rating": 3.85,
     "baseline_benchmark_rating": 4.65,
     "total_rating_drag": 0.8,
-    "corpus_provenance": "structured_corpus_modeled_on_verified_2025_2026_themes"
+    "corpus_provenance": "structured_corpus_modeled_on_verified_2025_2026_themes",
+    "source_breakdown": {
+      "Structured Corpus (modeled on 2025–2026 public themes)": 480
+    }
   },
-  "executive_summary": "Goa achieved a record 10.80M arrivals in 2025 and reached 9.70M through Nov 2026 (+1.19% YoY), yet implied foreign arrivals contracted 18.3% — directly echoing guest-review frustration around Taxi Fares & App-Cab Restrictions (−0.343★), Overcrowding, Traffic & Parking (−0.197★), and Late-Night Noise & Beach Touts (−0.097★). Meanwhile, official GSPCB testing recorded 79/240 coastal water-quality exceedances (32.9%), creating sharp brand separation between slipping mass beaches (Baga, Calangute, Colva, Miramar) and rising Blue Flag / culinary stars (Morjim, Galgibaga, Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits). Latest monitored signal: “Goa not chasing numbers, for volume go to Vietnam, Thailand, says Khaunte - ETHospitalityWorld”. Immediate 30-day priority: enforce fixed QR taxi rates at GOX/GOI and beach gates, deploy live GSPCB bathing-status boards, and push transparent seafood/tariff pricing.",
+  "executive_summary": "Goa achieved a record 10.80M arrivals in 2025 and reached 9.70M through Nov 2026 (+1.19% YoY), yet implied foreign arrivals contracted 18.3% — directly echoing guest-review feedback (n=480, avg 3.85★) frustration around Taxi Fares & App-Cab Restrictions (−0.367★), Overcrowding, Traffic & Parking (−0.185★), Late-Night Noise & Beach Touts (−0.097★). Meanwhile, official GSPCB testing recorded 79/240 coastal water-quality exceedances (32.9%), creating sharp brand separation between slipping mass beaches (Baga, Calangute, Colva, Miramar) and rising Blue Flag / culinary stars (Morjim, Galgibaga, Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits). Latest monitored signal: “Goa not chasing numbers, for volume go to Vietnam, Thailand, says Khaunte - ETHospitalityWorld”. Immediate 30-day priority: enforce fixed QR taxi rates at GOX/GOI and beach gates, deploy live GSPCB bathing-status boards, and push transparent seafood/tariff pricing.",
   "topics": [
     {
       "id": "taxi_transport",
@@ -26,14 +29,14 @@
       "owner": "Transport Dept / Taxi Unions / Airports",
       "effort": "High",
       "impact": "Critical",
-      "review_count": 55,
-      "share_of_negative_pct": 37.2,
-      "avg_topic_rating": 1.65,
-      "rating_drag_stars": 0.343,
+      "review_count": 60,
+      "share_of_negative_pct": 40.5,
+      "avg_topic_rating": 1.72,
+      "rating_drag_stars": 0.367,
       "nmf_keywords": [
         "local",
-        "cab",
         "app",
+        "cab",
         "meter",
         "arrange alternate",
         "arrange",
@@ -41,49 +44,49 @@
       ],
       "lda_keywords": [
         "local",
-        "cab",
         "app",
+        "cab",
         "meter",
-        "alternate",
-        "arrange"
+        "arrange",
+        "alternate"
       ],
       "monthly_mentions": [
-        6,
+        7,
         3,
         4,
         5,
         4,
         3,
-        3,
+        4,
         3,
         5,
-        2,
-        11,
-        6
+        3,
+        12,
+        7
       ],
       "category_breakdown": {
-        "Restaurant": 10,
-        "Heritage & Nature": 24,
-        "Beach": 10,
-        "Hotel": 11
+        "Hotel": 13,
+        "Restaurant": 12,
+        "Heritage & Nature": 26,
+        "Beach": 9
       },
       "region_breakdown": {
-        "North Goa": 28,
-        "Hinterland": 11,
-        "South Goa": 16
+        "South Goa": 17,
+        "North Goa": 31,
+        "Hinterland": 12
       },
       "top_impacted_venues": [
         {
           "name": "Tropical Spice Plantation",
+          "count": 4
+        },
+        {
+          "name": "Se Cathedral (Old Goa)",
           "count": 3
         },
         {
           "name": "Caravela Beach Resort",
           "count": 3
-        },
-        {
-          "name": "Calangute Beach",
-          "count": 2
         },
         {
           "name": "Shri Mangueshi Temple",
@@ -101,21 +104,30 @@
           "rating": 1,
           "month": "2026-12",
           "traveler": "Domestic Family",
-          "text": "Local taxi cartel pricing around Arambol & Sweet Water Lake felt completely unfair. The driver demanded ₹700 extra for a second hotel drop and left us stranded. Without transparent meter rates, local travel costs exceed airfare."
+          "text": "Local taxi cartel pricing around Arambol & Sweet Water Lake felt completely unfair. The driver demanded ₹700 extra for a second hotel drop and left us stranded. Without transparent meter rates, local travel costs exceed airfare.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         },
         {
           "venue": "Mum's Kitchen (Panaji)",
           "rating": 1,
           "month": "2026-03",
           "traveler": "International Long-Stay",
-          "text": "Local taxi cartel pricing around Mum's Kitchen (Panaji) felt completely unfair. Local unions blocked Uber and Ola app cabs from entering the main road. Without transparent meter rates, local travel costs exceed airfare."
+          "text": "Local taxi cartel pricing around Mum's Kitchen (Panaji) felt completely unfair. Local unions blocked Uber and Ola app cabs from entering the main road. Without transparent meter rates, local travel costs exceed airfare.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         },
         {
           "venue": "Salim Ali Bird Sanctuary",
           "rating": 1,
           "month": "2026-09",
           "traveler": "Domestic Family",
-          "text": "Local taxi cartel pricing around Salim Ali Bird Sanctuary felt completely unfair. Local unions blocked Uber and Ola app cabs from entering the main road. We waited 45 minutes just to arrange an alternate cab."
+          "text": "Local taxi cartel pricing around Salim Ali Bird Sanctuary felt completely unfair. Local unions blocked Uber and Ola app cabs from entering the main road. We waited 45 minutes just to arrange an alternate cab.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         }
       ]
     },
@@ -125,15 +137,14 @@
       "owner": "Traffic Police / Local Panchayats / GTDC",
       "effort": "Medium",
       "impact": "High",
-      "review_count": 44,
-      "share_of_negative_pct": 29.7,
-      "avg_topic_rating": 2.5,
-      "rating_drag_stars": 0.197,
+      "review_count": 41,
+      "share_of_negative_pct": 27.7,
+      "avg_topic_rating": 2.49,
+      "rating_drag_stars": 0.185,
       "nmf_keywords": [
         "traffic",
-        "lane",
         "chaotic",
-        "entry",
+        "lane",
         "parking",
         "compared",
         "congested"
@@ -144,10 +155,12 @@
         "lane",
         "entry",
         "parking",
+        "lane",
+        "entry",
         "corners"
       ],
       "monthly_mentions": [
-        9,
+        8,
         5,
         3,
         3,
@@ -157,18 +170,18 @@
         3,
         1,
         0,
-        7,
-        7
+        6,
+        6
       ],
       "category_breakdown": {
         "Restaurant": 11,
-        "Heritage & Nature": 27,
+        "Heritage & Nature": 24,
         "Beach": 6
       },
       "region_breakdown": {
-        "North Goa": 27,
+        "North Goa": 25,
         "South Goa": 11,
-        "Hinterland": 6
+        "Hinterland": 5
       },
       "top_impacted_venues": [
         {
@@ -199,21 +212,30 @@
           "rating": 2,
           "month": "2026-02",
           "traveler": "Domestic Family",
-          "text": "Parking and narrow lane traffic near Partagali Mutt Spiritual Circuit were chaotic. Chaotic unmarked queues at the jeep and entry counters dragged under hot sun. It feels far too congested compared to quieter corners of Goa."
+          "text": "Parking and narrow lane traffic near Partagali Mutt Spiritual Circuit were chaotic. Chaotic unmarked queues at the jeep and entry counters dragged under hot sun. It feels far too congested compared to quieter corners of Goa.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         },
         {
           "venue": "Church of St. Anne, Talaulim",
           "rating": 2,
           "month": "2026-11",
           "traveler": "Domestic Group",
-          "text": "Extreme crowds made reaching Church of St. Anne, Talaulim stressful. Chaotic unmarked queues at the jeep and entry counters dragged under hot sun. Timed QR entry slots and EV park-and-ride shuttles would transform this spot."
+          "text": "Extreme crowds made reaching Church of St. Anne, Talaulim stressful. Chaotic unmarked queues at the jeep and entry counters dragged under hot sun. Timed QR entry slots and EV park-and-ride shuttles would transform this spot.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         },
         {
           "venue": "Dona Paula Jetty & Viewpoint",
           "rating": 2,
           "month": "2026-01",
           "traveler": "Solo / Remote Worker",
-          "text": "Extreme crowds made reaching Dona Paula Jetty & Viewpoint stressful. Overflowing tour coaches filled the dust lot and public toilets were dirty. Timed QR entry slots and EV park-and-ride shuttles would transform this spot."
+          "text": "Extreme crowds made reaching Dona Paula Jetty & Viewpoint stressful. Overflowing tour coaches filled the dust lot and public toilets were dirty. Timed QR entry slots and EV park-and-ride shuttles would transform this spot.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         }
       ]
     },
@@ -296,21 +318,30 @@
           "rating": 1,
           "month": "2026-11",
           "traveler": "Domestic Group",
-          "text": "Aggressive beach hawkers pressured guests constantly at Canacona. Heavy bass music pounded past 1 AM from nearby cliff clubs rattling windows. Licensed kiosk zones would stop aggressive touting along family beaches."
+          "text": "Aggressive beach hawkers pressured guests constantly at Canacona. Heavy bass music pounded past 1 AM from nearby cliff clubs rattling windows. Licensed kiosk zones would stop aggressive touting along family beaches.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         },
         {
           "venue": "Zest Cafe (Agonda)",
           "rating": 1,
           "month": "2026-02",
           "traveler": "International Long-Stay",
-          "text": "Peace and quiet were hard to find around Zest Cafe (Agonda). Roaming massage touts and hawkers interrupted sunset every ten minutes. Decibel monitors and visible Tourist Police patrols would restore balance."
+          "text": "Peace and quiet were hard to find around Zest Cafe (Agonda). Roaming massage touts and hawkers interrupted sunset every ten minutes. Decibel monitors and visible Tourist Police patrols would restore balance.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         },
         {
           "venue": "Mum's Kitchen (Panaji)",
           "rating": 1,
           "month": "2026-01",
           "traveler": "Domestic Group",
-          "text": "Late-night club audio spoilt sleep near Mum's Kitchen (Panaji). Shouting water-sports brokers pushed inflated packages with no safety brief. Solo travellers and families need quieter evenings to relax."
+          "text": "Late-night club audio spoilt sleep near Mum's Kitchen (Panaji). Shouting water-sports brokers pushed inflated packages with no safety brief. Solo travellers and families need quieter evenings to relax.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         }
       ]
     },
@@ -322,13 +353,12 @@
       "impact": "High",
       "review_count": 16,
       "share_of_negative_pct": 10.8,
-      "avg_topic_rating": 2.25,
-      "rating_drag_stars": 0.08,
+      "avg_topic_rating": 1.94,
+      "rating_drag_stars": 0.09,
       "nmf_keywords": [
         "hospitality",
         "service",
         "staff",
-        "table",
         "weekend",
         "tables",
         "tables waiting"
@@ -344,21 +374,21 @@
       "monthly_mentions": [
         2,
         0,
-        1,
         2,
+        3,
         4,
         1,
-        2,
+        1,
         1,
         0,
-        1,
+        0,
         1,
         1
       ],
       "category_breakdown": {
-        "Beach": 5,
-        "Hotel": 4,
-        "Restaurant": 7
+        "Beach": 9,
+        "Restaurant": 5,
+        "Hotel": 2
       },
       "region_breakdown": {
         "North Goa": 12,
@@ -366,15 +396,15 @@
       },
       "top_impacted_venues": [
         {
+          "name": "Calangute Beach",
+          "count": 2
+        },
+        {
           "name": "Bambolim Beach",
           "count": 1
         },
         {
-          "name": "Amaraanth (Varca)",
-          "count": 1
-        },
-        {
-          "name": "Calangute Beach",
+          "name": "Sinquerim Beach",
           "count": 1
         },
         {
@@ -389,25 +419,34 @@
       ],
       "sample_quotes": [
         {
-          "venue": "Fort Tiracol Heritage Hotel",
-          "rating": 2,
-          "month": "2026-05",
-          "traveler": "International Long-Stay",
-          "text": "Service pacing and bill transparency disappointed us at Fort Tiracol Heritage Hotel. Slow kitchen turnaround during live-band nights left tables waiting an hour. Printed transparent menus and SMS waitlists would fix half the complaints."
-        },
-        {
-          "venue": "Cafe Bodega (Altinho)",
-          "rating": 2,
-          "month": "2026-07",
+          "venue": "Cavelossim Beach",
+          "rating": 1,
+          "month": "2026-11",
           "traveler": "Domestic Family",
-          "text": "Pricing at Cafe Bodega (Altinho) now feels steep for what arrives on the table. Waited 45 minutes for a table despite booking, then starters arrived lukewarm. Printed transparent menus and SMS waitlists would fix half the complaints."
+          "text": "Disappointed by coastal water quality at Cavelossim Beach. There was a noticeable sewage drain odor mixing with the sea water after rain. Municipal cleaning teams should monitor water quality visibly every morning.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         },
         {
-          "venue": "Britto's Bar & Restaurant",
-          "rating": 2,
-          "month": "2026-05",
+          "venue": "Sinquerim Beach",
+          "rating": 1,
+          "month": "2026-03",
+          "traveler": "Domestic Family",
+          "text": "Disappointed by coastal water quality at Sinquerim Beach. Beach entrance restrooms had broken taps, foul smell, and overflowing bins. Municipal cleaning teams should monitor water quality visibly every morning.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
+        },
+        {
+          "venue": "Baga Beach",
+          "rating": 1,
+          "month": "2026-04",
           "traveler": "Domestic Group",
-          "text": "Expected better value at a headline Bardez spot like Britto's Bar & Restaurant. Slow kitchen turnaround during live-band nights left tables waiting an hour. Printed transparent menus and SMS waitlists would fix half the complaints."
+          "text": "Disappointed by coastal water quality at Baga Beach. Beach entrance restrooms had broken taps, foul smell, and overflowing bins. Municipal cleaning teams should monitor water quality visibly every morning.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         }
       ]
     },
@@ -417,10 +456,10 @@
       "owner": "GSPCB / Municipalities / Beach Management",
       "effort": "High",
       "impact": "Critical",
-      "review_count": 11,
-      "share_of_negative_pct": 7.4,
-      "avg_topic_rating": 1.55,
-      "rating_drag_stars": 0.071,
+      "review_count": 9,
+      "share_of_negative_pct": 6.1,
+      "avg_topic_rating": 1.89,
+      "rating_drag_stars": 0.052,
       "nmf_keywords": [
         "taps foul",
         "foul",
@@ -441,8 +480,8 @@
       "monthly_mentions": [
         1,
         1,
-        3,
         2,
+        1,
         1,
         0,
         0,
@@ -453,19 +492,16 @@
         1
       ],
       "category_breakdown": {
-        "Beach": 11
+        "Beach": 8,
+        "Heritage & Nature": 1
       },
       "region_breakdown": {
-        "North Goa": 5,
-        "South Goa": 6
+        "North Goa": 4,
+        "South Goa": 5
       },
       "top_impacted_venues": [
         {
           "name": "Colva Beach",
-          "count": 2
-        },
-        {
-          "name": "Baga Beach",
           "count": 2
         },
         {
@@ -474,6 +510,10 @@
         },
         {
           "name": "Miramar Beach",
+          "count": 1
+        },
+        {
+          "name": "Majorda Beach",
           "count": 1
         }
       ],
@@ -484,25 +524,34 @@
       ],
       "sample_quotes": [
         {
-          "venue": "Cavelossim Beach",
-          "rating": 1,
-          "month": "2026-11",
-          "traveler": "Domestic Family",
-          "text": "Disappointed by coastal water quality at Cavelossim Beach. There was a noticeable sewage drain odor mixing with the sea water after rain. Municipal cleaning teams should monitor water quality visibly every morning."
-        },
-        {
           "venue": "Majorda Beach",
           "rating": 1,
           "month": "2026-03",
           "traveler": "International Long-Stay",
-          "text": "Swimming safety at Majorda Beach felt questionable this week. Beach entrance restrooms had broken taps, foul smell, and overflowing bins. Fell unwell after the first swim; water treatment urgently needs upgrading."
+          "text": "Swimming safety at Majorda Beach felt questionable this week. Beach entrance restrooms had broken taps, foul smell, and overflowing bins. Fell unwell after the first swim; water treatment urgently needs upgrading.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         },
         {
-          "venue": "Sinquerim Beach",
+          "venue": "Miramar Beach",
           "rating": 1,
-          "month": "2026-03",
-          "traveler": "Domestic Family",
-          "text": "Disappointed by coastal water quality at Sinquerim Beach. Beach entrance restrooms had broken taps, foul smell, and overflowing bins. Municipal cleaning teams should monitor water quality visibly every morning."
+          "month": "2026-02",
+          "traveler": "International Long-Stay",
+          "text": "Disappointed by coastal water quality at Miramar Beach. Beach entrance restrooms had broken taps, foul smell, and overflowing bins. We avoided swimming because of contamination concerns.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
+        },
+        {
+          "venue": "Butterfly Beach",
+          "rating": 2,
+          "month": "2026-12",
+          "traveler": "Solo / Remote Worker",
+          "text": "Waste management around the Butterfly Beach approach road needs urgent help. Beach entrance restrooms had broken taps, foul smell, and overflowing bins. Municipal cleaning teams should monitor water quality visibly every morning.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         }
       ]
     },
@@ -514,8 +563,8 @@
       "impact": "High",
       "review_count": 4,
       "share_of_negative_pct": 2.7,
-      "avg_topic_rating": 2.25,
-      "rating_drag_stars": 0.02,
+      "avg_topic_rating": 2.5,
+      "rating_drag_stars": 0.018,
       "nmf_keywords": [
         "room",
         "weak",
@@ -556,7 +605,7 @@
       },
       "top_impacted_venues": [
         {
-          "name": "Taj Exotica Resort & Spa",
+          "name": "Amaraanth (Varca)",
           "count": 1
         },
         {
@@ -583,21 +632,30 @@
           "rating": 2,
           "month": "2026-02",
           "traveler": "Domestic Group",
-          "text": "Room upkeep at Taj Fort Aguada Resort & Spa did not match the high tariff. Damp mould patches covered the bathroom wall and the AC smelled musty. Renovating the older wing bathrooms would easily lift guest ratings."
+          "text": "Room upkeep at Taj Fort Aguada Resort & Spa did not match the high tariff. Damp mould patches covered the bathroom wall and the AC smelled musty. Renovating the older wing bathrooms would easily lift guest ratings.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         },
         {
           "venue": "W Goa (Vagator)",
           "rating": 2,
           "month": "2026-01",
           "traveler": "International Long-Stay",
-          "text": "Value for money at W Goa (Vagator) felt weak during peak week. Paid ₹5500+ per night for dated fittings, peeling paint, and weak hot water. At these tariffs, Vietnam and Sri Lanka offer far better room standards."
+          "text": "Value for money at W Goa (Vagator) felt weak during peak week. Paid ₹5500+ per night for dated fittings, peeling paint, and weak hot water. At these tariffs, Vietnam and Sri Lanka offer far better room standards.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         },
         {
-          "venue": "Taj Exotica Resort & Spa",
-          "rating": 2,
-          "month": "2026-01",
-          "traveler": "International Long-Stay",
-          "text": "Property maintenance needs serious attention in Salcete. Paid ₹5500+ per night for dated fittings, peeling paint, and weak hot water. Renovating the older wing bathrooms would easily lift guest ratings."
+          "venue": "Gateway Goa, Palolem (IHCL)",
+          "rating": 3,
+          "month": "2026-10",
+          "traveler": "Domestic Group",
+          "text": "Room upkeep at Gateway Goa, Palolem (IHCL) did not match the high tariff. Peak holiday room rates jumped sharply while housekeeping skipped fresh towels. Humidity control, waterproofing, and faster check-in are urgently needed.",
+          "source": "Structured Corpus (modeled on 2025–2026 public themes)",
+          "verification_score": null,
+          "url": ""
         }
       ]
     }
@@ -750,8 +808,8 @@
       "avg_rating": 4.29,
       "negative_share_pct": 14.3,
       "avg_sentiment": 0.54,
-      "top_pain_topic_id": "noise_touts",
-      "top_pain_topic": "Late-Night Noise & Beach Touts"
+      "top_pain_topic_id": "taxi_transport",
+      "top_pain_topic": "Taxi Fares & App-Cab Restrictions"
     },
     {
       "month": 11,
@@ -770,8 +828,8 @@
       "avg_rating": 3.95,
       "negative_share_pct": 28.1,
       "avg_sentiment": 0.321,
-      "top_pain_topic_id": "crowding_parking",
-      "top_pain_topic": "Overcrowding, Traffic & Parking"
+      "top_pain_topic_id": "taxi_transport",
+      "top_pain_topic": "Taxi Fares & App-Cab Restrictions"
     }
   ],
   "tier_comparison": {

@@ -32,17 +32,20 @@ python3 -m http.server 8080
 ```
 Open `http://localhost:8080` in your browser.
 
-## Plug In Live Review APIs (Optional)
-Add any of these secrets in **GitHub Repository Settings → Secrets and variables → Actions** for real-time property review syncing inside the monthly cron workflow:
-- `GOOGLE_PLACES_API_KEY` — Google Places review snippets
-- `SERPAPI_KEY` — TripAdvisor / Google Maps reviews
-- `OLLAMA_HOST` & `OLLAMA_MODEL` — Remote/self-hosted Ollama endpoint for automated LLM executive summaries
+## Live Verified Review Pipeline (`SERPAPI_KEY`)
+Add `SERPAPI_KEY` (free tier: 250 calls/month, no card required) in **GitHub Repository Settings → Secrets and variables → Actions** to enable hands-free monthly collection of real guest reviews:
+- **SerpApi Google Maps Reviews:** Caches each venue's `serpapi_data_id` / `serpapi_place_id` permanently (validating Goa GPS bounds), rotates balanced batches across all 4 categories & tiers, and paginates up to 2 pages per venue (`~28–30` real reviews/venue).
+- **Rate-Limit & Credit Guard:** Enforces `SERPAPI_MAX_CALLS_PER_RUN=42` (safely under SerpApi Free's `50/hr` rate limit and `250/mo` quota), reserving `4` calls for Reddit verification search and `38` for Google Maps.
+- **6-Rule Verified Reddit Gate (`r/goatravel` & `r/Goa`):** Discovers threads via targeted SerpApi Google Search (+ non-fatal PullPush enrichment) and rejects ticket resale/spam, solicitation, itinerary questions, deleted/bot authors, non-Goa posts, short blurbs, stale (`>24mo`) threads, and ambiguous sentiment. Only posts passing all hard gates with verification score `≥ 60/100` enter the topic model, with a full audit trail written to `data/live_signals.json`.
+- **Automatic Corpus Graduation:** Once `≥ 150` real verified reviews accumulate in `data/reviews_corpus.json`, all synthetic `"Structured Corpus"` starter rows are automatically pruned so the model runs strictly on real guest feedback.
+- **Optional additional secrets:** `GOOGLE_PLACES_API_KEY` (Places API New), `OLLAMA_HOST` & `OLLAMA_MODEL` (remote/self-hosted Ollama endpoint for automated LLM executive summaries).
 
 ## Monthly Automation
 - `.github/workflows/monthly-update.yml` runs on cron **`0 4 1 * *`** (1st of every month, 04:00 UTC) and can also be triggered manually via **Actions → Run workflow**.
-- `.github/workflows/pages.yml` automatically deploys the updated site to GitHub Pages.
+- `.github/workflows/pages.yml` automatically deploys the updated site to GitHub Pages via `workflow_run`.
 
 ## Data Provenance
 - **Official Macro Stats:** [Dept. of Tourism, Govt. of Goa](https://goatourism.gov.in/) press releases, H1 2025 monthly release, Assembly replies (2022–2025), and Dec 13, 2026 statement. Months not directly published individually (Jul–Sep, Nov, Dec 2025) are reconciled mathematically to exact official YTD/annual totals and explicitly labeled in the UI.
 - **Water Quality:** Publicly reported GSPCB test exceedances (Apr 2025–Mar 2026).
-- **Guest Review Corpus:** Structured 480-review demonstration corpus (`data/reviews_corpus.json`) anchored to real Goa venues and verified 2025–2026 public themes so the `scikit-learn` LDA/TF-IDF topic engine runs reproducibly out of the box.
+- **Guest Review Corpus:** Starts from a structured demonstration corpus and automatically graduates to 100% live verified Google Maps & 6-rule verified Reddit reviews (`data/reviews_corpus.json`) once `SERPAPI_KEY` brings the real count past `150`.
+

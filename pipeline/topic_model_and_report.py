@@ -30,14 +30,25 @@ CUSTOM_STOPWORDS = [
     "goa", "goan", "beach", "day", "night", "went", "got", "saw", "felt", "one",
     "two", "three", "near", "back", "like", "just", "even", "much", "also", "very",
     "really", "place", "places", "trip", "holiday", "visit", "visited", "good", "bad",
-    "minutes", "hours", "rs", "inr"
+    "minutes", "hours", "rs", "inr",
+    # Generic Google Maps & Reddit review filler
+    "nice", "worst", "best", "experience", "ever", "dont", "didn", "came", "time",
+    "people", "told", "said", "asked", "great", "awesome", "amazing", "super",
+    "superb", "loved", "recommend", "recommended", "definitely", "must", "try",
+    "reddit", "r", "goatravel", "amp", "https", "com"
 ]
 
 TOPIC_CATALOG = [
     {
         "id": "taxi_transport",
         "title": "Taxi Fares & App-Cab Restrictions",
-        "match_words": {"taxi", "cabs", "cab", "uber", "ola", "fare", "fares", "driver", "cartel", "ride", "unions", "scooter", "meter", "drops"},
+        "match_words": {
+            "taxi", "cabs", "cab", "uber", "ola", "fare", "fares", "driver", "cartel",
+            "ride", "unions", "scooter", "meter", "drops",
+            "auto", "rickshaw", "transport", "commute", "overcharge", "overcharged",
+            "goamiles", "rent", "bike", "scooty", "reach", "distance", "road", "roads",
+            "access", "shuttle", "bus", "mafia", "charge", "charged"
+        },
         "owner": "Transport Dept / Taxi Unions / Airports",
         "effort": "High",
         "impact": "Critical",
@@ -50,7 +61,14 @@ TOPIC_CATALOG = [
     {
         "id": "water_sanitation",
         "title": "Beach Water Quality & Sewage",
-        "match_words": {"sewage", "drain", "fecal", "bacteria", "gspcb", "odor", "plastic", "garbage", "litter", "murky", "runoff", "hygiene", "wastewater", "sanitation", "unwell"},
+        "match_words": {
+            "sewage", "drain", "fecal", "bacteria", "gspcb", "odor", "plastic", "garbage",
+            "litter", "murky", "runoff", "hygiene", "wastewater", "sanitation", "unwell",
+            "dirty", "unclean", "cleanliness", "trash", "waste", "stink", "stinking",
+            "smell", "smelly", "polluted", "pollution", "water", "sand", "filthy",
+            "unhygienic", "washroom", "washrooms", "toilet", "toilets", "restroom",
+            "restrooms", "stray", "dogs", "bottles", "glass"
+        },
         "owner": "GSPCB / Municipalities / Beach Management",
         "effort": "High",
         "impact": "Critical",
@@ -63,7 +81,15 @@ TOPIC_CATALOG = [
     {
         "id": "hotel_tariff_maintenance",
         "title": "Tariff Surge, Mould & Room Upkeep",
-        "match_words": {"mould", "damp", "tariff", "tariffs", "room", "rooms", "bathroom", "ac", "check", "musty", "paint", "renovation", "humidity", "housekeeping", "leaked", "gala"},
+        "match_words": {
+            "mould", "damp", "tariff", "tariffs", "room", "rooms", "bathroom", "ac",
+            "check", "musty", "paint", "renovation", "humidity", "housekeeping", "leaked",
+            "gala", "hotel", "resort", "property", "bed", "beds", "linen", "sheets",
+            "towel", "towels", "wifi", "pool", "breakfast", "power", "electricity",
+            "old", "dated", "broken", "maintenance", "cockroach", "insects", "mosquito",
+            "mosquitoes", "checkin", "checkout", "reception", "front", "desk",
+            "overpriced", "expensive", "worth", "money"
+        },
         "owner": "Hoteliers / Homestay Operators / OTAs",
         "effort": "Medium",
         "impact": "High",
@@ -76,7 +102,13 @@ TOPIC_CATALOG = [
     {
         "id": "crowding_parking",
         "title": "Overcrowding, Traffic & Parking",
-        "match_words": {"traffic", "parking", "crowd", "crowds", "crowded", "overcrowded", "queue", "lanes", "gridlock", "jeep", "sanctuary", "overflow", "coaches", "toilets", "shade"},
+        "match_words": {
+            "traffic", "parking", "crowd", "crowds", "crowded", "overcrowded", "queue",
+            "lanes", "gridlock", "jeep", "sanctuary", "overflow", "coaches", "toilets",
+            "shade", "rush", "busy", "jam", "jams", "narrow", "congestion", "congested",
+            "line", "lines", "packed", "tourists", "commercial", "commercialized",
+            "overrated", "hype", "hyped", "ticket", "entry", "fee", "waiting"
+        },
         "owner": "Traffic Police / Local Panchayats / GTDC",
         "effort": "Medium",
         "impact": "High",
@@ -89,7 +121,16 @@ TOPIC_CATALOG = [
     {
         "id": "service_pricing_value",
         "title": "Service Delays & Value Erosion",
-        "match_words": {"waited", "wait", "slow", "bill", "billing", "prices", "pricey", "cover", "charges", "service", "staff", "seafood", "menu", "cocktail", "value", "thailand", "cold"},
+        "match_words": {
+            "waited", "wait", "slow", "bill", "billing", "prices", "pricey", "cover",
+            "charges", "service", "staff", "seafood", "menu", "cocktail", "value",
+            "thailand", "cold", "food", "taste", "tasteless", "bland", "average",
+            "portion", "portions", "overpriced", "expensive", "costly", "worth", "rude",
+            "arrogant", "attitude", "manager", "waiter", "waiters", "order", "delayed",
+            "delay", "late", "gst", "drink", "drinks", "fish", "prawns", "thali", "fresh",
+            "stale", "quality", "quantity", "hospitality", "pathetic", "disappointing",
+            "disappointed"
+        },
         "owner": "Restaurants / Beach Shacks / NRAI Goa",
         "effort": "Low",
         "impact": "High",
@@ -102,7 +143,13 @@ TOPIC_CATALOG = [
     {
         "id": "noise_touts",
         "title": "Late-Night Noise & Beach Touts",
-        "match_words": {"bass", "music", "loud", "hawkers", "touts", "massage", "nightclub", "audio", "sound", "brokers", "water-sports", "shouting"},
+        "match_words": {
+            "bass", "music", "loud", "hawkers", "touts", "massage", "nightclub", "audio",
+            "sound", "brokers", "water-sports", "shouting", "noise", "noisy", "dj",
+            "party", "drunk", "harass", "harassment", "beggars", "scam", "scams",
+            "scammer", "scammers", "cheat", "cheated", "fraud", "pushy", "annoying",
+            "safety", "unsafe", "bouncers", "shacks", "shack", "sunbed", "chairs"
+        },
         "owner": "District Administration / Tourist Police",
         "effort": "Low",
         "impact": "Medium",
@@ -139,6 +186,10 @@ def run_topic_models(neg_reviews, venues, n_topics=6):
     from sklearn.metrics.pairwise import cosine_similarity
     import re
 
+    if not neg_reviews:
+        empty_kw = {cat["id"]: sorted(cat["match_words"])[:6] for cat in TOPIC_CATALOG}
+        return empty_kw, empty_kw, 0.0
+
     texts = [r["text"] for r in neg_reviews]
     venue_words = set()
     for v in venues:
@@ -147,21 +198,33 @@ def run_topic_models(neg_reviews, venues, n_topics=6):
                 venue_words.add(tok)
     stop_words = list(ENGLISH_STOP_WORDS.union(CUSTOM_STOPWORDS).union(venue_words))
 
-    tfidf_vec = TfidfVectorizer(max_features=500, ngram_range=(1, 2), min_df=2, max_df=0.80, sublinear_tf=True, stop_words=stop_words)
+    effective_n = min(n_topics, max(2, len(neg_reviews) // 2))
+    min_df = 2 if len(neg_reviews) >= 25 else 1
+
+    tfidf_vec = TfidfVectorizer(max_features=600, ngram_range=(1, 2), min_df=min_df, max_df=0.80, sublinear_tf=True, stop_words=stop_words)
     X_tfidf = tfidf_vec.fit_transform(texts)
     tfidf_terms = np.array(tfidf_vec.get_feature_names_out())
 
     # Fit unsupervised NMF & LDA for corpus-level modeling diagnostics
-    nmf = NMF(n_components=n_topics, random_state=42, init="nndsvda", max_iter=500)
+    nmf = NMF(n_components=effective_n, random_state=42, init="nndsvda", max_iter=500)
     W_nmf = nmf.fit_transform(X_tfidf)
+    H_nmf = nmf.components_
 
-    cnt_vec = CountVectorizer(max_features=500, ngram_range=(1, 1), min_df=2, max_df=0.80, stop_words=stop_words)
+    cnt_vec = CountVectorizer(max_features=600, ngram_range=(1, 1), min_df=min_df, max_df=0.80, stop_words=stop_words)
     X_cnt = cnt_vec.fit_transform(texts)
     cnt_terms = np.array(cnt_vec.get_feature_names_out())
 
-    lda = LatentDirichletAllocation(n_components=n_topics, random_state=42, learning_method="batch", max_iter=40, doc_topic_prior=0.25)
+    lda = LatentDirichletAllocation(n_components=effective_n, random_state=42, learning_method="batch", max_iter=40, doc_topic_prior=0.25)
     lda.fit(X_cnt)
     perplexity = round(float(lda.perplexity(X_cnt)), 1)
+
+    # Map each unsupervised NMF component to its closest canonical TOPIC_CATALOG ID (fallback for zero-overlap reviews)
+    nmf_comp_to_cat = {}
+    for k in range(effective_n):
+        top_idx = H_nmf[k].argsort()[::-1][:10]
+        raw_kws = {w for j in top_idx for w in str(tfidf_terms[j]).split()}
+        cid, sc = assign_catalog_topic(raw_kws)
+        nmf_comp_to_cat[k] = cid if sc > 0 else "service_pricing_value"
 
     # Guided centroid scoring in TF-IDF space (KeyATM-style anchor alignment)
     seed_docs = [" ".join(sorted(cat["match_words"])) for cat in TOPIC_CATALOG]
@@ -178,8 +241,22 @@ def run_topic_models(neg_reviews, venues, n_topics=6):
             r["topic_id"] = TOPIC_CATALOG[best_idx]["id"]
             r["topic_confidence"] = round(best_score, 3)
         else:
-            r["topic_id"] = r.get("ground_truth_aspect", TOPIC_CATALOG[0]["id"])
-            r["topic_confidence"] = round(float(W_nmf[i].max() / (W_nmf[i].sum() + 1e-9)), 3)
+            # Category-aware or NMF-component fallback (never requires ground_truth_aspect)
+            w_sum = float(W_nmf[i].sum())
+            if w_sum > 1e-9:
+                dom_k = int(np.argmax(W_nmf[i]))
+                fallback_id = nmf_comp_to_cat.get(dom_k, "service_pricing_value")
+                r["topic_confidence"] = round(float(W_nmf[i, dom_k] / w_sum), 3)
+            else:
+                cat_defaults = {
+                    "Beach": "water_sanitation",
+                    "Hotel": "hotel_tariff_maintenance",
+                    "Restaurant": "service_pricing_value",
+                    "Heritage & Nature": "crowding_parking",
+                }
+                fallback_id = cat_defaults.get(r.get("category"), "service_pricing_value")
+                r["topic_confidence"] = 0.0
+            r["topic_id"] = fallback_id
 
     # Extract genuine discriminative TF-IDF (NMF-style) and term-freq (LDA-style) keywords per topic
     for cat in TOPIC_CATALOG:
@@ -192,12 +269,10 @@ def run_topic_models(neg_reviews, venues, n_topics=6):
         in_tfidf = np.asarray(X_tfidf[idxs].mean(axis=0)).ravel()
         out_idxs = [i for i in range(len(neg_reviews)) if i not in idxs]
         out_tfidf = np.asarray(X_tfidf[out_idxs].mean(axis=0)).ravel() if out_idxs else np.zeros_like(in_tfidf)
-        # Class-discriminative TF-IDF uplift (removes generic stopwords cleanly)
         disc_score = in_tfidf - 0.65 * out_tfidf
         top_nmf = [str(tfidf_terms[j]) for j in disc_score.argsort()[::-1][:7] if in_tfidf[j] > 0]
         nmf_kw_by_cat[cid] = top_nmf[:7]
 
-        # Topic-conditional term frequency ranking (equivalent to smoothed LDA phi_k)
         tf_sum = np.asarray(X_cnt[idxs].sum(axis=0)).ravel()
         bg_sum = np.asarray(X_cnt.sum(axis=0)).ravel() + 1.0
         lda_rank = tf_sum * np.log((len(neg_reviews) + 1.0) / bg_sum)
@@ -208,17 +283,24 @@ def run_topic_models(neg_reviews, venues, n_topics=6):
 
 
 def run_positive_themes(pos_reviews):
+    if not pos_reviews:
+        return []
     from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
     stop_words = list(ENGLISH_STOP_WORDS.union(CUSTOM_STOPWORDS))
     texts = [r["text"] for r in pos_reviews]
-    vec = TfidfVectorizer(max_features=300, ngram_range=(1, 2), min_df=2, stop_words=stop_words)
+    min_df = 2 if len(pos_reviews) >= 20 else 1
+    n_comp = min(4, max(1, len(pos_reviews) // 3))
+    vec = TfidfVectorizer(max_features=300, ngram_range=(1, 2), min_df=min_df, stop_words=stop_words)
     X = vec.fit_transform(texts)
     terms = np.array(vec.get_feature_names_out())
-    nmf = NMF(n_components=4, random_state=42, init="nndsvda", max_iter=300)
+    n_comp = min(n_comp, X.shape[0], X.shape[1])
+    if n_comp < 1:
+        return []
+    nmf = NMF(n_components=n_comp, random_state=42, init="nndsvda", max_iter=300)
     W = nmf.fit_transform(X)
     H = nmf.components_
     themes = []
-    for k in range(4):
+    for k in range(n_comp):
         idx = H[k].argsort()[::-1][:6]
         share = round(float((W.argmax(axis=1) == k).mean() * 100), 1)
         themes.append({
@@ -289,7 +371,7 @@ def build_insights():
         by_venue = Counter(r["venue_name"] for r in matched)
         sample_quotes = []
         seen_txt = set()
-        for r in sorted(matched, key=lambda x: (x["rating"], -len(x["text"]))):
+        for r in sorted(matched, key=lambda x: (x["rating"], -x.get("verification_score", 0), -len(x["text"]))):
             if r["text"] not in seen_txt:
                 seen_txt.add(r["text"])
                 sample_quotes.append({
@@ -297,7 +379,10 @@ def build_insights():
                     "rating": r["rating"],
                     "month": r["date"][:7],
                     "traveler": r["traveler_type"],
-                    "text": r["text"]
+                    "text": r["text"],
+                    "source": r.get("source", "Structured Corpus"),
+                    "verification_score": r.get("verification_score"),
+                    "url": r.get("review_url") or "",
                 })
             if len(sample_quotes) >= 3:
                 break
@@ -324,7 +409,7 @@ def build_insights():
 
     topic_stats.sort(key=lambda x: -x["rating_drag_stars"])
 
-    # Monthly review summary metrics
+    # Monthly review summary metrics (safe when a month has 0 reviews)
     monthly_summary = []
     for m in range(1, 13):
         m_revs = [r for r in reviews if r["month"] == m]
@@ -335,9 +420,9 @@ def build_insights():
             "month": m,
             "label": footfall["monthly_2025"][m - 1]["label"],
             "review_count": len(m_revs),
-            "avg_rating": round(float(np.mean([r["rating"] for r in m_revs])), 2),
-            "negative_share_pct": round(len(m_neg) / max(len(m_revs), 1) * 100, 1),
-            "avg_sentiment": round(float(np.mean([r["sentiment_score"] for r in m_revs])), 3),
+            "avg_rating": round(float(np.mean([r["rating"] for r in m_revs])), 2) if m_revs else None,
+            "negative_share_pct": round(len(m_neg) / len(m_revs) * 100, 1) if m_revs else 0.0,
+            "avg_sentiment": round(float(np.mean([r["sentiment_score"] for r in m_revs])), 3) if m_revs else 0.0,
             "top_pain_topic_id": top_topic_id,
             "top_pain_topic": cat_map[top_topic_id]["title"] if top_topic_id else "None"
         })
@@ -356,6 +441,9 @@ def build_insights():
             "rising_count": sum(1 for v in v_tier if v["trend"] == "rising")
         }
 
+    # Source breakdown across active corpus
+    source_breakdown = dict(Counter(r.get("source", "Unknown") for r in reviews))
+
     # Dynamic monthly cycle (rolls automatically into 2027, 2028, ...)
     now_utc = dt.datetime.now(dt.timezone.utc)
     report_month = now_utc.strftime("%Y-%m")
@@ -364,23 +452,27 @@ def build_insights():
     headline_note = f" Latest monitored signal: “{latest_headline}”." if latest_headline else ""
 
     # Build executive summary via local Ollama LLM (or grounded analytical fallback)
-    top3 = topic_stats[:3]
+    top_slice = topic_stats[:3]
+    top_clause = ", ".join(
+        f"{t['title']} (−{t['rating_drag_stars']}★)" for t in top_slice
+    ) if top_slice else "no dominant negative clusters yet"
     prompt = (
         f"You are a Goa Tourism Intelligence analyst writing the {report_month_label} monthly executive brief.\n"
         f"Official DoT Goa baseline: 2025 total = 10,802,410 (10.28M dom, 517,802 foreign). "
         f"Latest YTD (Jan-Nov 2026) = 9,698,737 (+1.19% YoY; domestic +2.15%, implied foreign -18.3%). "
         f"GSPCB water tests: 79/240 samples failed (Miramar 8/12, Colva 7/12, Baga/Calangute 6/12).{headline_note} "
-        f"Topic model (n={len(reviews)}, avg {avg_rating}★) top 3 rating drags: "
-        + "; ".join([f"{t['title']} (-{t['rating_drag_stars']}★, {t['share_of_negative_pct']}% neg)" for t in top3])
+        f"Topic model (n={len(reviews)}, avg {avg_rating}★, sources={source_breakdown}) top rating drags: "
+        + "; ".join([f"{t['title']} (-{t['rating_drag_stars']}★, {t['share_of_negative_pct']}% neg)" for t in top_slice])
         + ". Write a concise 3-sentence executive verdict and 2 priority actions."
     )
     llm_summary, llm_mode = try_ollama_summary(prompt)
     if not llm_summary:
+        is_live = corpus.get("provenance") == "live_verified_google_maps_and_reddit"
+        corpus_desc = f"live verified feedback (n={len(reviews)}, avg {avg_rating}★)" if is_live else f"guest-review feedback (n={len(reviews)}, avg {avg_rating}★)"
         llm_summary = (
             f"Goa achieved a record 10.80M arrivals in 2025 and reached 9.70M through Nov 2026 (+1.19% YoY), "
-            f"yet implied foreign arrivals contracted 18.3% — directly echoing guest-review frustration around "
-            f"{top3[0]['title']} (−{top3[0]['rating_drag_stars']}★), {top3[1]['title']} (−{top3[1]['rating_drag_stars']}★), "
-            f"and {top3[2]['title']} (−{top3[2]['rating_drag_stars']}★). Meanwhile, official GSPCB testing recorded "
+            f"yet implied foreign arrivals contracted 18.3% — directly echoing {corpus_desc} frustration around "
+            f"{top_clause}. Meanwhile, official GSPCB testing recorded "
             f"79/240 coastal water-quality exceedances (32.9%), creating sharp brand separation between slipping mass "
             f"beaches (Baga, Calangute, Colva, Miramar) and rising Blue Flag / culinary stars (Morjim, Galgibaga, "
             f"Boilermaker, Kesar Bagh, Pincode Bungalow, and the Partagali & Mayem hinterland circuits).{headline_note} "
@@ -403,7 +495,8 @@ def build_insights():
             "overall_avg_rating": avg_rating,
             "baseline_benchmark_rating": baseline_rating,
             "total_rating_drag": round(baseline_rating - avg_rating, 2),
-            "corpus_provenance": corpus["provenance"]
+            "corpus_provenance": corpus["provenance"],
+            "source_breakdown": source_breakdown,
         },
         "executive_summary": llm_summary,
         "topics": topic_stats,
@@ -433,10 +526,10 @@ def build_insights():
         reverse=True,
     )
     (REPORTS_DIR / "archive_index.json").write_text(
-        json.dumps({"latest": f"reports/latest_report.md", "reports": archive_entries}, indent=2),
+        json.dumps({"latest": "reports/latest_report.md", "reports": archive_entries}, indent=2),
         encoding="utf-8",
     )
-    print(f"Topic model complete ({llm_mode}, cycle={report_month}). LDA perplexity={lda_perplexity}. Wrote {OUT_JSON}")
+    print(f"Topic model complete ({llm_mode}, cycle={report_month}, provenance={corpus['provenance']}). LDA perplexity={lda_perplexity}. Wrote {OUT_JSON}")
 
 
 def write_markdown_report(insights, footfall, venues, path: Path):
@@ -444,6 +537,8 @@ def write_markdown_report(insights, footfall, venues, path: Path):
     h25 = footfall["headline_2025"]
     h26 = footfall["headline_2026_ytd"]
     gq = footfall["gspcb_water_quality"]
+    sb = m.get("source_breakdown") or {}
+    sb_str = ", ".join(f"{k}: {v}" for k, v in sb.items()) if sb else m.get("corpus_provenance", "unknown")
 
     lines = [
         "# Goa Tourism Pulse — Monthly Review & Footfall Intelligence Report",
@@ -460,6 +555,7 @@ def write_markdown_report(insights, footfall, venues, path: Path):
         "",
         "## 2. Topic Modelling: What's Hurting Ratings",
         f"Models: {', '.join(m['algorithms'])} · Reviews analyzed: **{m['total_reviews_analyzed']}** ({m['negative_reviews_modeled']} critical ≤3★) · Avg rating: **{m['overall_avg_rating']}★** vs {m['baseline_benchmark_rating']}★ benchmark (LDA perplexity: {m['lda_perplexity']})",
+        f"Source breakdown: {sb_str}",
         "",
         "| Rank | Topic | Neg Share | Rating Drag | Avg ★ | Owner | Priority |",
         "| :--- | :--- | ---: | ---: | ---: | :--- | :--- |"
@@ -488,10 +584,15 @@ def write_markdown_report(insights, footfall, venues, path: Path):
     for v in new_top:
         lines.append(f"- **{v['name']}** ({v['region']} · {v['category']}) — {v['rating']}★ (+{v['trend_delta']}★ trend) · {v['signature']}")
 
+    provenance_note = (
+        f"Live verified guest review corpus (`{m.get('corpus_provenance')}` — {sb_str}) updated automatically via SerpApi Google Maps Reviews and 6-rule verified Reddit (`r/goatravel`, `r/Goa`) threads."
+        if m.get("corpus_provenance") == "live_verified_google_maps_and_reddit"
+        else f"Active review corpus (`{m.get('corpus_provenance')}` — {sb_str}). Set `SERPAPI_KEY` to ingest live Google Maps & verified Reddit reviews automatically; synthetic starter rows graduate out automatically at >= 150 real reviews."
+    )
     lines.extend([
         "",
         "---",
-        "*Data provenance: Official arrivals & infrastructure from Dept. of Tourism, Govt. of Goa (`goatourism.gov.in`) and GSPCB. Review corpus is structured sample data modeled on verified 2025–2026 public signals; swap in live Google Places / OTA CSV data anytime via `pipeline/fetch_live_sources.py`.*"
+        f"*Data provenance: Official arrivals & infrastructure from Dept. of Tourism, Govt. of Goa (`goatourism.gov.in`) and GSPCB. {provenance_note}*"
     ])
     path.write_text("\n".join(lines), encoding="utf-8")
 
