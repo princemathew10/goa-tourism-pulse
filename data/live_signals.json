@@ -1,34 +1,137 @@
 {
-  "last_checked_utc": "2026-12-26T19:04:18Z",
+  "last_checked_utc": "2026-12-26T19:38:54Z",
   "query_year": 2026,
   "fetch_status": "ok",
   "live_ingest_summary": {
     "custom_csv_reviews_added": 0,
     "google_places_reviews_added": 0,
     "google_places_venues_updated": 0,
-    "serpapi_maps_reviews_added": 0,
-    "serpapi_venues_updated": 0,
-    "serpapi_venues_attempted": 0,
-    "reddit_verified_reviews_added": 0,
-    "serpapi_calls_used_this_run": 0,
+    "serpapi_maps_reviews_added": 125,
+    "serpapi_venues_updated": 13,
+    "serpapi_venues_attempted": 13,
+    "reddit_verified_reviews_added": 7,
+    "serpapi_calls_used_this_run": 42,
     "serpapi_call_budget": 42,
     "serpapi_last_error": null,
-    "corpus_total_reviews": 480,
+    "corpus_total_reviews": 612,
     "corpus_provenance": "structured_corpus_modeled_on_verified_2025_2026_themes"
   },
   "reddit_verification_audit": {
-    "candidates_scanned": 0,
-    "verified_accepted": 0,
-    "newly_added_to_corpus": 0,
-    "rejected_count": 0,
-    "rejection_reasons": {},
-    "verified_samples": []
+    "candidates_scanned": 39,
+    "verified_accepted": 7,
+    "newly_added_to_corpus": 7,
+    "rejected_count": 32,
+    "rejection_reasons": {
+      "ambiguous_sentiment": 16,
+      "no_experience_marker": 14,
+      "no_goa_location_match": 2
+    },
+    "verified_samples": [
+      {
+        "title": "Rococo Pelton, Palolem - worst hotel experience ever",
+        "url": "https://www.reddit.com/r/goatravel/comments/1rv74sp/rococo_pelton_palolem_worst_hotel_experience_ever/",
+        "subreddit": "goatravel",
+        "verification_score": 85,
+        "inferred_rating": 3.0,
+        "matched_venue": "Palolem",
+        "signals": [
+          "first_hand_experience",
+          "substantive_text",
+          "place:Palolem",
+          "recent_qdr_y"
+        ]
+      },
+      {
+        "title": "Little Vagator beach today- review below : r/goatravel",
+        "url": "https://www.reddit.com/r/goatravel/comments/1ytc11k/little_vagator_beach_today_review_below/",
+        "subreddit": "goatravel",
+        "verification_score": 85,
+        "inferred_rating": 3.0,
+        "matched_venue": "Vagator Beach",
+        "signals": [
+          "first_hand_experience",
+          "substantive_text",
+          "place:Vagator Beach",
+          "recent_qdr_y"
+        ]
+      },
+      {
+        "title": "Why won't the taxi 'mafias' back down despite of tourism ...",
+        "url": "https://www.reddit.com/r/goatravel/comments/1yrt7fe/curious_why_wont_the_taxi_mafias_back_down/",
+        "subreddit": "goatravel",
+        "verification_score": 85,
+        "inferred_rating": 3.0,
+        "matched_venue": "Goa",
+        "signals": [
+          "first_hand_experience",
+          "substantive_text",
+          "place:Goa",
+          "recent_qdr_y"
+        ]
+      },
+      {
+        "title": "love Goa, but the 'taxi mafia' prices are out of control. Today ...",
+        "url": "https://www.reddit.com/r/goatravel/comments/1pxy8jj/love_goa_but_the_taxi_mafia_prices_are_out_of/",
+        "subreddit": "goatravel",
+        "verification_score": 85,
+        "inferred_rating": 2.0,
+        "matched_venue": "Goa",
+        "signals": [
+          "first_hand_experience",
+          "substantive_text",
+          "place:Goa",
+          "recent_qdr_y"
+        ]
+      },
+      {
+        "title": "Day 3 in South Goa – Cafés, Patnem, Agonda sunset, food ...",
+        "url": "https://www.reddit.com/r/goatravel/comments/1y8l4nk/day_3_in_south_goa_caf%C3%A9s_patnem_agonda_sunset/",
+        "subreddit": "goatravel",
+        "verification_score": 85,
+        "inferred_rating": 4.5,
+        "matched_venue": "Patnem Beach",
+        "signals": [
+          "first_hand_experience",
+          "substantive_text",
+          "place:Patnem Beach",
+          "recent_qdr_y"
+        ]
+      },
+      {
+        "title": "Best in north goa🍛 : r/goatravel",
+        "url": "https://www.reddit.com/r/goatravel/comments/1se0h2p/best_in_north_goa/",
+        "subreddit": "goatravel",
+        "verification_score": 85,
+        "inferred_rating": 4.5,
+        "matched_venue": "North Goa",
+        "signals": [
+          "first_hand_experience",
+          "substantive_text",
+          "place:North Goa",
+          "recent_qdr_y"
+        ]
+      },
+      {
+        "title": "Visited a waterfall in Goa today, and honestly, I left feeling ...",
+        "url": "https://www.reddit.com/r/Goa/comments/1vxu8e4/visited_a_waterfall_in_goa_today_and_honestly_i/",
+        "subreddit": "Goa",
+        "verification_score": 85,
+        "inferred_rating": 3.0,
+        "matched_venue": "Goa",
+        "signals": [
+          "first_hand_experience",
+          "substantive_text",
+          "place:Goa",
+          "recent_<=18mo"
+        ]
+      }
+    ]
   },
   "connectors": {
-    "google_maps_serpapi": "optional (set SERPAPI_KEY secret)",
-    "reddit_verified_gate": "optional (uses SERPAPI_KEY)",
-    "serpapi_calls_used_this_run": "0 / 42 (no key)",
-    "google_news_rss": "ok (20 headlines)",
+    "google_maps_serpapi": "live (+125 rev, 13 ratings)",
+    "reddit_verified_gate": "live (7/39 verified, +7)",
+    "serpapi_calls_used_this_run": "42 / 42 calls",
+    "google_news_rss": "ok (19 headlines)",
     "google_places_api": "optional (set GOOGLE_PLACES_API_KEY)",
     "local_ollama_llm": "ready locally (ollama serve)"
   },
@@ -116,13 +219,6 @@
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVGtIbmR6V3BIWmEyTWxxSmNjTi1lMUR0X1Bld016bEZQdm1TSXFyT3BsUi1kYVFBMVZPTTkzWm5NLVFzNVBqTlFpYTVRc2JMb21BUXhNYmJ2UHk3VHV4OVdSYlpaU3NNbUlPZG1TSmFYMGJFcV9LOGFUQ0NENmFadzM5b2pjS092ckpCNURjYmNkaEZ2Wl9VT3hvTUc?oc=5",
       "published": "Sun, 13 Dec 2026 08:00:00 GMT",
       "source": "The News Mill"
-    },
-    {
-      "stream": "Goa beaches & infrastructure",
-      "title": "Goa's Palolem Beach is Asia's best and world's sixth best: Things to do, best time to visit and more - Firstpost",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQckpHS05BZThQQzBQR082UzBZS1N2X3lZWjAwSGx5ZVdMWEFac2xrUjFWcjB1Y05IVUhrNHJnamNjbndra1lWeEt3amVJMHNWLTh3VnNSLTJ4cWxFd3ZCMmt4QXFnbGYyZkVOV1RXdV82V1ZaWFpXWjhudEZCNFFBUGhPeFlidUZrNk4wYjFqMkkzUVY5VFAza3VtVWRFN3lpZ1BjYy1PeTYxSjNNcEEwQ3p4SlJQZ0FXblUwa0xQS0Yyek9LbjZaVWZhcHNMT0xYV1lnTlEtOEZ0RnJEdmfSAeMBQVVfeXFMTnJyOHRSc2Z1SWZESmZ4Vk41S3BaTTdUY1FXUHlpVHh4Yms2b3pJS2NBY1VlUFpQX2J2LTQxU1ZHOUtMX1duaTJVTGRWRW5MMEJzRkJMZmNGcTJzRE0zQkVrc2RnWE9ZUXZfX2Q4Y1pJVFRiY1FOa0tEU0p1SElrZlpqUHZyZERSSWxqZUlva2RnRTN2WXJndWV6dlNxd1QtQzJGV25wSElYcmxyZlYxMVJpZFEwencyNjNQY09BUHdSSlBrOVV2bFoyYmV3cGFGb2NNYjM0emdpOEVVZ1U4ZmQ3RU0?oc=5",
-      "published": "Wed, 11 Nov 2026 08:00:00 GMT",
-      "source": "Firstpost"
     },
     {
       "stream": "Goa beaches & infrastructure",

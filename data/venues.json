@@ -52,8 +52,8 @@
     "taluka": "Bardez",
     "lat": 15.5439,
     "lng": 73.7553,
-    "rating": 3.7,
-    "review_count": 62400,
+    "rating": 4.4,
+    "review_count": 31651,
     "price_tier": "$$",
     "sentiment": 0.38,
     "trend": "slipping",
@@ -85,7 +85,10 @@
       "Water quality concerns",
       "Traffic gridlock"
     ],
-    "highlight": "Highest domestic volume but steepest rating drag on cleanliness and touting."
+    "highlight": "Highest domestic volume but steepest rating drag on cleanliness and touting.",
+    "serpapi_data_id": "0x3bbfea0148f4ed2b:0xcb592fad5d257d17",
+    "serpapi_place_id": "ChIJK-30SAHqvzsRF30lXa0vWcs",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "anjuna-beach",
@@ -452,7 +455,7 @@
     "lat": 15.5566,
     "lng": 73.751,
     "rating": 4.3,
-    "review_count": 39029,
+    "review_count": 39031,
     "price_tier": "$$",
     "sentiment": 0.71,
     "trend": "steady",
@@ -484,7 +487,10 @@
       "35–50 min peak-season wait",
       "Menu prices crept up"
     ],
-    "highlight": "Nearly 40K reviews — a living Goan institution that anchors North Goa dining."
+    "highlight": "Nearly 40K reviews — a living Goan institution that anchors North Goa dining.",
+    "serpapi_data_id": "0x3bbfea1ddfc53547:0x4af2a99129e6d044",
+    "serpapi_place_id": "ChIJRzXF3x3qvzsRRNDmKZGp8ko",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "martins-corner",
@@ -638,7 +644,7 @@
     "lat": 15.6195,
     "lng": 73.76,
     "rating": 4.2,
-    "review_count": 40535,
+    "review_count": 40538,
     "price_tier": "$$$$",
     "sentiment": 0.65,
     "trend": "slipping",
@@ -669,7 +675,10 @@
       "Cover charges & high bills",
       "Long wait for sunset tables"
     ],
-    "highlight": "40K+ reviews; facing competition from newer design-forward Siolim bars."
+    "highlight": "40K+ reviews; facing competition from newer design-forward Siolim bars.",
+    "serpapi_data_id": "0x3bbfe970ad8bd35f:0x60425614f6bda5bc",
+    "serpapi_place_id": "ChIJX9OLrXDpvzsRvKW99hRWQmA",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "taj-exotica",
@@ -680,8 +689,8 @@
     "taluka": "Salcete",
     "lat": 15.2368,
     "lng": 73.9228,
-    "rating": 4.8,
-    "review_count": 14800,
+    "rating": 4.7,
+    "review_count": 7831,
     "price_tier": "$$$$",
     "sentiment": 0.92,
     "trend": "rising",
@@ -714,7 +723,10 @@
     "pain_points": [
       "Peak holiday tariffs above ₹45K/night"
     ],
-    "highlight": "Gold standard for luxury service & destination weddings in India."
+    "highlight": "Gold standard for luxury service & destination weddings in India.",
+    "serpapi_data_id": "0x3bbfb0ac6be75689:0x31a73ca5d4a80468",
+    "serpapi_place_id": "ChIJiVbna6ywvzsRaASo1KU8pzE",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "caravela-varca",
@@ -850,7 +862,10 @@
     "pain_points": [
       "Check-in queue during peak flight bank"
     ],
-    "highlight": "16K+ reviews and top family value score in South Goa."
+    "highlight": "16K+ reviews and top family value score in South Goa.",
+    "serpapi_data_id": "0x3bbe4c8f7104b1ed:0x9b4eba313c551ef4",
+    "serpapi_place_id": "ChIJ7bEEcY9MvjsR9B5VPDG6Tps",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "fontainhas",
@@ -910,8 +925,8 @@
     "taluka": "Tiswadi",
     "lat": 15.5009,
     "lng": 73.9116,
-    "rating": 4.6,
-    "review_count": 44500,
+    "rating": 4.5,
+    "review_count": 71770,
     "price_tier": "$",
     "sentiment": 0.83,
     "trend": "steady",
@@ -947,7 +962,10 @@
       "Midday heat & lack of shade",
       "Restroom maintenance"
     ],
-    "highlight": "December Feast drives massive domestic & pilgrim surges."
+    "highlight": "December Feast drives massive domestic & pilgrim surges.",
+    "serpapi_data_id": "0x3bbfbef2b99b0289:0x1e8056689f15a7b8",
+    "serpapi_place_id": "ChIJiQKbufK-vzsRuKcVn2hWgB4",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "dudhsagar-falls",
@@ -1871,8 +1889,8 @@
     "taluka": "Pernem",
     "lat": 15.7107,
     "lng": 73.6939,
-    "rating": 4.7,
-    "review_count": 6800,
+    "rating": 4.6,
+    "review_count": 5271,
     "price_tier": "$",
     "sentiment": 0.89,
     "trend": "rising",
@@ -1907,7 +1925,10 @@
       "Taxi rate transparency"
     ],
     "highlight": "Untouched golden stretch ideal for solitude seekers.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbfefd0f08aace1:0x2caf7ff8743cc9ef",
+    "serpapi_place_id": "ChIJ4ayK8NDvvzsR78k8dPh_ryw",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "sinquerim-beach",
@@ -1965,8 +1986,8 @@
     "taluka": "Bardez",
     "lat": 15.5181,
     "lng": 73.7626,
-    "rating": 4.3,
-    "review_count": 49671,
+    "rating": 4.5,
+    "review_count": 49696,
     "price_tier": "$$",
     "sentiment": 0.66,
     "trend": "steady",
@@ -2001,7 +2022,10 @@
       "Weekend parking"
     ],
     "highlight": "Nearly 50K reviews; calmer sibling south of Calangute.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbfc13c227bd1bf:0xfa2f8c6c1efa4aef",
+    "serpapi_place_id": "ChIJv9F7IjzBvzsR70r6HmyML_o",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "bambolim-beach",
@@ -2624,7 +2648,7 @@
     "lat": 15.0894,
     "lng": 73.9228,
     "rating": 4.7,
-    "review_count": 6300,
+    "review_count": 4593,
     "price_tier": "$",
     "sentiment": 0.89,
     "trend": "rising",
@@ -2659,7 +2683,10 @@
       "Taxi rate transparency"
     ],
     "highlight": "Top sunset cove pairing with the fort above.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbe4bfd44daf1e5:0x6678f36253fe7b44",
+    "serpapi_place_id": "ChIJ5fHaRP1LvjsRRHv-U2LzeGY",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "fort-aguada",
@@ -2670,8 +2697,8 @@
     "taluka": "Bardez",
     "lat": 15.4922,
     "lng": 73.7736,
-    "rating": 4.2,
-    "review_count": 113220,
+    "rating": 4.3,
+    "review_count": 2667,
     "price_tier": "$",
     "sentiment": 0.72,
     "trend": "steady",
@@ -2706,7 +2733,10 @@
       "Taxi rate transparency"
     ],
     "highlight": "113K+ reviews — Goa's most-visited historic fortress.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbfc10d209bb54d:0xe6f3fac922150cf9",
+    "serpapi_place_id": "ChIJTbWbIA3BvzsR-QwVIsn68-Y",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "chapora-fort",
@@ -3370,8 +3400,8 @@
     "taluka": "Sanguem",
     "lat": 15.2072,
     "lng": 74.167,
-    "rating": 4.6,
-    "review_count": 8900,
+    "rating": 4.5,
+    "review_count": 1295,
     "price_tier": "$",
     "sentiment": 0.87,
     "trend": "rising",
@@ -3405,7 +3435,10 @@
       "Limited public bus frequency"
     ],
     "highlight": "Dramatic monsoon spillway attraction in South Goa hinterland.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbfaad30e068d19:0xd475549283343bfe",
+    "serpapi_place_id": "ChIJGY0GDtOqvzsR_js0g5JUddQ",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "cotigao-sanctuary",
@@ -4051,7 +4084,7 @@
     "lat": 15.4791,
     "lng": 73.8098,
     "rating": 4.7,
-    "review_count": 2132,
+    "review_count": 2134,
     "price_tier": "$$",
     "sentiment": 0.92,
     "trend": "rising",
@@ -4090,7 +4123,10 @@
       "Advance booking advised on weekends"
     ],
     "highlight": "Crown jewel of Goa's craft bakery movement.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbfc146bd63b4fb:0x82674e3ddd89d01f",
+    "serpapi_place_id": "ChIJ-7RjvUbBvzsRH9CJ3T1OZ4I",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "gshot-assagao",
@@ -4593,8 +4629,8 @@
     "taluka": "Bardez",
     "lat": 15.5985,
     "lng": 73.7405,
-    "rating": 4.7,
-    "review_count": 3400,
+    "rating": 4.6,
+    "review_count": 1361,
     "price_tier": "$$$$",
     "sentiment": 0.9,
     "trend": "rising",
@@ -4629,7 +4665,10 @@
       "Airport transfer quotes"
     ],
     "highlight": "Newer North Goa flagship drawing premium MICE & weddings.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbfe92f8f73fff7:0xa62b7bc7aee1b292",
+    "serpapi_place_id": "ChIJ9_9zjy_pvzsRkrLhrsd7K6Y",
+    "serpapi_last_fetched": "2026-12-26"
   },
   {
     "id": "ronil-goa-hyatt",
