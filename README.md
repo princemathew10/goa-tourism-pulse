@@ -1,4 +1,5 @@
 # Goa Tourism Pulse
+**Live Dashboard:** https://princemathew10.github.io/goa-tourism-pulse/
 
 An interactive, monthly-updated tourism intelligence dashboard for Goa combining:
 1. **Official Government Footfall & Water Quality Data** (Department of Tourism, Govt. of Goa, Assembly replies, and GSPCB beach monitoring)
