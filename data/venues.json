@@ -8,8 +8,8 @@
     "taluka": "Bardez",
     "lat": 15.5553,
     "lng": 73.7517,
-    "rating": 3.8,
-    "review_count": 48200,
+    "rating": 4.5,
+    "review_count": 43173,
     "price_tier": "$$",
     "sentiment": 0.42,
     "trend": "slipping",
@@ -41,7 +41,10 @@
       "Beach cleanliness & sewage",
       "Severe crowding & parking"
     ],
-    "highlight": "Iconic nightlife hub undergoing severe congestion and water-quality pressure."
+    "highlight": "Iconic nightlife hub undergoing severe congestion and water-quality pressure.",
+    "serpapi_data_id": "0x3bbfea1cd3bb00c3:0x4d841716929dd0c2",
+    "serpapi_place_id": "ChIJwwC70xzqvzsRwtCdkhYXhE0",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "calangute-beach",
@@ -232,8 +235,8 @@
     "taluka": "Canacona",
     "lat": 15.01,
     "lng": 74.0232,
-    "rating": 4.7,
-    "review_count": 38500,
+    "rating": 4.6,
+    "review_count": 30589,
     "price_tier": "$$",
     "sentiment": 0.86,
     "trend": "rising",
@@ -266,7 +269,10 @@
       "Seasonal sewage spot checks",
       "Long taxi transfer quotes"
     ],
-    "highlight": "Recognised globally as one of Asia's best beaches; calmest swimming crescent."
+    "highlight": "Recognised globally as one of Asia's best beaches; calmest swimming crescent.",
+    "serpapi_data_id": "0x3bbe4551d05b02bb:0x1e1bc67d4b0fbbf5",
+    "serpapi_place_id": "ChIJuwJb0FFFvjsR9bsPS33GGx4",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "galgibaga-beach",
@@ -502,7 +508,7 @@
     "lat": 15.2974,
     "lng": 73.9204,
     "rating": 4.4,
-    "review_count": 29800,
+    "review_count": 25572,
     "price_tier": "$$$",
     "sentiment": 0.79,
     "trend": "steady",
@@ -537,7 +543,10 @@
       "Mandatory wait without reservation",
       "Steep seafood market pricing"
     ],
-    "highlight": "South Goa's culinary pilgrimage spot praised for consistent coastal warmth."
+    "highlight": "South Goa's culinary pilgrimage spot praised for consistent coastal warmth.",
+    "serpapi_data_id": "0x3bbfb6dda67ab363:0x7be42cfd4e9de95",
+    "serpapi_place_id": "ChIJY7N6pt22vzsRld7p1M9Cvgc",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "fishermans-wharf",
@@ -548,8 +557,8 @@
     "taluka": "Salcete",
     "lat": 15.174,
     "lng": 73.9438,
-    "rating": 4.4,
-    "review_count": 22100,
+    "rating": 4.5,
+    "review_count": 17627,
     "price_tier": "$$$",
     "sentiment": 0.8,
     "trend": "steady",
@@ -581,7 +590,10 @@
     "pain_points": [
       "Service slow on live-band nights"
     ],
-    "highlight": "Two-decade riverside staple bridging heritage families & luxury resort guests."
+    "highlight": "Two-decade riverside staple bridging heritage families & luxury resort guests.",
+    "serpapi_data_id": "0x3bbe4c8e3c183545:0x86a5d36c0de501c4",
+    "serpapi_place_id": "ChIJRTUYPI5MvjsRxAHlDWzTpYY",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "ritz-classic",
@@ -783,8 +795,8 @@
     "taluka": "Bardez",
     "lat": 15.4956,
     "lng": 73.7736,
-    "rating": 4.7,
-    "review_count": 12400,
+    "rating": 4.6,
+    "review_count": 7697,
     "price_tier": "$$$$",
     "sentiment": 0.88,
     "trend": "steady",
@@ -816,7 +828,10 @@
     "pain_points": [
       "Weekend crowds around Sinquerim road"
     ],
-    "highlight": "Over 50 years old yet consistently outscores newer North Goa luxury rivals."
+    "highlight": "Over 50 years old yet consistently outscores newer North Goa luxury rivals.",
+    "serpapi_data_id": "0x3bbfc17572c6093d:0xc2b14e0b1a4873ef",
+    "serpapi_place_id": "ChIJPQnGcnXBvzsR73NIGgtOscI",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "holiday-inn-cavelossim",
@@ -977,7 +992,7 @@
     "lat": 15.3144,
     "lng": 74.3143,
     "rating": 4.6,
-    "review_count": 32900,
+    "review_count": 32863,
     "price_tier": "$$",
     "sentiment": 0.78,
     "trend": "rising",
@@ -1010,7 +1025,10 @@
       "Jeep syndicate pricing & wait",
       "Slippery trekking regulation"
     ],
-    "highlight": "Goa's #1 monsoon magnet — fuels the DoT 'Goa Beyond Beaches' surge."
+    "highlight": "Goa's #1 monsoon magnet — fuels the DoT 'Goa Beyond Beaches' surge.",
+    "serpapi_data_id": "0x3bbfa618142b8b43:0xfd9448e7283b0225",
+    "serpapi_place_id": "ChIJQ4srFBimvzsRJQI7KOdIlP0",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "boilermaker-siolim",
@@ -2506,8 +2524,8 @@
     "taluka": "Canacona",
     "lat": 15.0672,
     "lng": 73.9636,
-    "rating": 4.7,
-    "review_count": 5600,
+    "rating": 4.6,
+    "review_count": 12627,
     "price_tier": "$$",
     "sentiment": 0.89,
     "trend": "rising",
@@ -2542,7 +2560,10 @@
       "Taxi rate transparency"
     ],
     "highlight": "Bucket-list hidden cove reached via coastal cliff track.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbe4f034b05b837:0xf52f19eaf1b9498a",
+    "serpapi_place_id": "ChIJN7gFSwNPvjsRikm58eoZL_U",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "butterfly-beach",
@@ -2553,8 +2574,8 @@
     "taluka": "Canacona",
     "lat": 15.0211,
     "lng": 74.0029,
-    "rating": 4.6,
-    "review_count": 4900,
+    "rating": 4.4,
+    "review_count": 2584,
     "price_tier": "$$",
     "sentiment": 0.83,
     "trend": "rising",
@@ -2589,7 +2610,10 @@
       "Taxi rate transparency"
     ],
     "highlight": "Stunning sunset spot; watch littering during peak boat rush.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbe4f07af8dce7b:0xa9b2ef010f9cfa16",
+    "serpapi_place_id": "ChIJe86NrwdPvjsRFvqcDwHvsqk",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "kakolem-beach",
@@ -3167,8 +3191,8 @@
     "taluka": "Tiswadi",
     "lat": 15.4534,
     "lng": 73.8012,
-    "rating": 4.0,
-    "review_count": 42100,
+    "rating": 4.1,
+    "review_count": 51192,
     "price_tier": "$",
     "sentiment": 0.56,
     "trend": "slipping",
@@ -3203,7 +3227,10 @@
       "Taxi rate transparency"
     ],
     "highlight": "Heavy hawker & parking congestion on weekends.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbfc72e8d006fb5:0x830d8e7a119709e",
+    "serpapi_place_id": "ChIJtW8AjS7HvzsRnnAZoefYMAg",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "mangueshi-temple",
@@ -3354,8 +3381,8 @@
     "taluka": "Bicholim",
     "lat": 15.5529,
     "lng": 74.0281,
-    "rating": 4.5,
-    "review_count": 8100,
+    "rating": 4.3,
+    "review_count": 9693,
     "price_tier": "$",
     "sentiment": 0.84,
     "trend": "rising",
@@ -3389,7 +3416,10 @@
       "Limited public bus frequency"
     ],
     "highlight": "Pairs effortlessly with Mayem Lake & Sanquelim.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbfbd4c54c04655:0x623633fe068aab4b",
+    "serpapi_place_id": "ChIJVUbAVEy9vzsRS6uKBv4zNmI",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "salaulim-dam",
@@ -4237,7 +4267,7 @@
     "lat": 15.0419,
     "lng": 73.9888,
     "rating": 4.6,
-    "review_count": 1941,
+    "review_count": 1945,
     "price_tier": "$$",
     "sentiment": 0.89,
     "trend": "rising",
@@ -4277,7 +4307,10 @@
       "Taxi rate transparency"
     ],
     "highlight": "South Goa wellness dining benchmark.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbe4f98adc7290f:0x4f8e5c342640e052",
+    "serpapi_place_id": "ChIJDynHrZhPvjsRUuBAJjRcjk8",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "pas-agonda",
@@ -4679,8 +4712,8 @@
     "taluka": "Bardez",
     "lat": 15.5579,
     "lng": 73.7575,
-    "rating": 4.4,
-    "review_count": 1430,
+    "rating": 4.5,
+    "review_count": 1018,
     "price_tier": "$$$",
     "sentiment": 0.82,
     "trend": "rising",
@@ -4715,7 +4748,10 @@
       "Airport transfer quotes"
     ],
     "highlight": "Outscores neighboring legacy Baga resorts on upkeep.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbfeb93d62ee8b5:0x657296404dab2b2e",
+    "serpapi_place_id": "ChIJtegu1pPrvzsRLiurTUCWcmU",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "ahilya-by-the-sea",
@@ -4821,7 +4857,7 @@
     "lat": 15.4586,
     "lng": 73.8466,
     "rating": 4.6,
-    "review_count": 11200,
+    "review_count": 14024,
     "price_tier": "$$$$",
     "sentiment": 0.87,
     "trend": "steady",
@@ -4856,7 +4892,10 @@
       "Airport transfer quotes"
     ],
     "highlight": "Major MICE & wedding resort near Panaji.",
-    "geo_source": "Curated + Open-Source GPS"
+    "geo_source": "Curated + Open-Source GPS",
+    "serpapi_data_id": "0x3bbfb8a991555555:0xb9238d62be942f9a",
+    "serpapi_place_id": "ChIJVVVVkam4vzsRmi-UvmKNI7k",
+    "serpapi_last_fetched": "2027-01-01"
   },
   {
     "id": "w-goa-vagator",

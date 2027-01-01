@@ -1,30 +1,31 @@
 {
-  "last_checked_utc": "2026-12-26T19:38:54Z",
-  "query_year": 2026,
+  "last_checked_utc": "2027-01-01T04:52:16Z",
+  "query_year": 2027,
   "fetch_status": "ok",
   "live_ingest_summary": {
     "custom_csv_reviews_added": 0,
     "google_places_reviews_added": 0,
     "google_places_venues_updated": 0,
-    "serpapi_maps_reviews_added": 125,
+    "serpapi_maps_reviews_added": 142,
     "serpapi_venues_updated": 13,
     "serpapi_venues_attempted": 13,
-    "reddit_verified_reviews_added": 7,
+    "reddit_verified_reviews_added": 5,
     "serpapi_calls_used_this_run": 42,
     "serpapi_call_budget": 42,
     "serpapi_last_error": null,
-    "corpus_total_reviews": 612,
-    "corpus_provenance": "structured_corpus_modeled_on_verified_2025_2026_themes"
+    "corpus_total_reviews": 279,
+    "corpus_provenance": "live_verified_google_maps_and_reddit"
   },
   "reddit_verification_audit": {
-    "candidates_scanned": 39,
-    "verified_accepted": 7,
-    "newly_added_to_corpus": 7,
-    "rejected_count": 32,
+    "candidates_scanned": 38,
+    "verified_accepted": 9,
+    "newly_added_to_corpus": 5,
+    "rejected_count": 29,
     "rejection_reasons": {
-      "ambiguous_sentiment": 16,
-      "no_experience_marker": 14,
-      "no_goa_location_match": 2
+      "ambiguous_sentiment": 15,
+      "no_experience_marker": 10,
+      "no_goa_location_match": 2,
+      "spam_or_solicitation": 2
     },
     "verified_samples": [
       {
@@ -42,16 +43,16 @@
         ]
       },
       {
-        "title": "Little Vagator beach today- review below : r/goatravel",
-        "url": "https://www.reddit.com/r/goatravel/comments/1ytc11k/little_vagator_beach_today_review_below/",
+        "title": "Ashwem Beach always treats you well : r/goatravel",
+        "url": "https://www.reddit.com/r/goatravel/comments/1sb6j1k/ashwem_beach_always_treats_you_well/",
         "subreddit": "goatravel",
         "verification_score": 85,
         "inferred_rating": 3.0,
-        "matched_venue": "Vagator Beach",
+        "matched_venue": "Ashwem Beach",
         "signals": [
           "first_hand_experience",
           "substantive_text",
-          "place:Vagator Beach",
+          "place:Ashwem Beach",
           "recent_qdr_y"
         ]
       },
@@ -70,8 +71,8 @@
         ]
       },
       {
-        "title": "love Goa, but the 'taxi mafia' prices are out of control. Today ...",
-        "url": "https://www.reddit.com/r/goatravel/comments/1pxy8jj/love_goa_but_the_taxi_mafia_prices_are_out_of/",
+        "title": "Why only target goan taxi scams why not the overpriced ...",
+        "url": "https://www.reddit.com/r/goatravel/comments/1yxw0y1/why_only_target_goan_taxi_scams_why_not_the/",
         "subreddit": "goatravel",
         "verification_score": 85,
         "inferred_rating": 2.0,
@@ -98,11 +99,11 @@
         ]
       },
       {
-        "title": "Best in north goa🍛 : r/goatravel",
-        "url": "https://www.reddit.com/r/goatravel/comments/1se0h2p/best_in_north_goa/",
+        "title": "What are some best cafes with beach views? North goa ...",
+        "url": "https://www.reddit.com/r/goatravel/comments/1yi5eu7/what_are_some_best_cafes_with_beach_views_north/",
         "subreddit": "goatravel",
         "verification_score": 85,
-        "inferred_rating": 4.5,
+        "inferred_rating": 5.0,
         "matched_venue": "North Goa",
         "signals": [
           "first_hand_experience",
@@ -112,85 +113,92 @@
         ]
       },
       {
-        "title": "Visited a waterfall in Goa today, and honestly, I left feeling ...",
-        "url": "https://www.reddit.com/r/Goa/comments/1vxu8e4/visited_a_waterfall_in_goa_today_and_honestly_i/",
-        "subreddit": "Goa",
+        "title": "Best places to visit in south goa. Please recommend ...",
+        "url": "https://www.reddit.com/r/goatravel/comments/1wo1sxf/best_places_to_visit_in_south_goa_please/",
+        "subreddit": "goatravel",
         "verification_score": 85,
-        "inferred_rating": 3.0,
-        "matched_venue": "Goa",
+        "inferred_rating": 5.0,
+        "matched_venue": "South Goa",
         "signals": [
           "first_hand_experience",
           "substantive_text",
-          "place:Goa",
-          "recent_<=18mo"
+          "place:South Goa",
+          "recent_qdr_y"
+        ]
+      },
+      {
+        "title": "Food reccs/things to do near palolem beach : r/goatravel",
+        "url": "https://www.reddit.com/r/goatravel/comments/1vwsxz5/food_reccsthings_to_do_near_palolem_beach/",
+        "subreddit": "goatravel",
+        "verification_score": 85,
+        "inferred_rating": 4.5,
+        "matched_venue": "Palolem Beach",
+        "signals": [
+          "first_hand_experience",
+          "substantive_text",
+          "place:Palolem Beach",
+          "recent_qdr_y"
         ]
       }
     ]
   },
   "connectors": {
-    "google_maps_serpapi": "live (+125 rev, 13 ratings)",
-    "reddit_verified_gate": "live (7/39 verified, +7)",
+    "google_maps_serpapi": "live (+142 rev, 13 ratings)",
+    "reddit_verified_gate": "live (9/38 verified, +5)",
     "serpapi_calls_used_this_run": "42 / 42 calls",
-    "google_news_rss": "ok (19 headlines)",
+    "google_news_rss": "ok (21 headlines)",
     "google_places_api": "optional (set GOOGLE_PLACES_API_KEY)",
     "local_ollama_llm": "ready locally (ollama serve)"
   },
   "headlines": [
     {
       "stream": "Goa tourist arrivals",
-      "title": "Goa not chasing numbers, for volume go to Vietnam, Thailand, says Khaunte - ETHospitalityWorld",
+      "title": "Happy New Year 2027: From Delhi to Goa, India celebrates in style | In Pics - WION",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQa1pFWkxlS05ZYmJvc3JGRDAwNDZxZTJhSC1fQ19fTXk3T0paWFYwQTBGVVpGdVJoSGFCb2FyMkQxODlKLXFYX2V1aTVjTjJ5SG1HM3g0QS13SFhsLWJ3VE50cnBtbWZxNlRoc3psRTRfa2lxTWRFNVZBeVhMd0JaUmpiY1NtYnI5enRGT0dzWDZGZWhqR3hxWFQxV0I4RDhJYThmd1FpdjRaOGp5R09hRU1mUzVPck0?oc=5",
+      "published": "Fri, 01 Jan 2027 02:53:00 GMT",
+      "source": "WION"
+    },
+    {
+      "stream": "Goa tourist arrivals",
+      "title": "goa tourism faces challenges as new year influx rises but foreign tourists decline - India Today - India Today",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObzM3SkVMU0lUdmtpcXM0U1ExYWIwclBPXzVlZFpYcmd2OGo2b2dRVUVJSEl1S2VJTTgzemZ4bmI4WlJ1RFN1cExXYk1RaTR3Z0VDYTNLdlVyTU1SRjNEbUVKTkdDU3hDelBPTUZLVTNWaXJ3WG1QTnJOZ2p0d2c3eTB1LVJ6RUNEbzJENXlDNUdOX1liTzRqTHNUd3Zqb2R6RVZ1R3FJVFJmWVppd2Npbk5NbU5uTmZVWlHSAboBQVVfeXFMTm8zN0pFTFNJVHZraXFzNFNRMWFiMHJQT181ZWRaWHJndjhqNm9nUVVFSUhJdUtlSU04M3pmeG5iOFpSdURTdXBMV2JNUWk0d2dFQ2EzS3ZVck1NUkYzRG1FSk5HQ1N4Q3pQT01GS1UzVmlyd1htUE5yTmdqdHdnN3kwdS1SekVDRG8yRDV5QzVHTl9ZYk80akxzVHd2am9kekVWdUdxSVRSZllaaXdjaW5OTW1Obk5mVVpR?oc=5",
+      "published": "Wed, 30 Dec 2026 16:56:19 GMT",
+      "source": "India Today"
+    },
+    {
+      "stream": "Goa tourist arrivals",
+      "title": "Goa not chasing numbers, for volume go to Vietnam, Thailand, says Khaunte - ET HospitalityWorld",
       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQNl9Wdjg5dXpxb0FQRExLV2tBSnFQZkQ2QjFkWWRfQkhvdC04M3I5LXZNSXUwLVpkNWlrOUxSTHVtU09uVGoxODFzN01ZWWpaUVBOQ2VUX0c1WEM1Yjk1TEVBQ1BvbEE1bVNicEFwV1hDNmF0alpDSGdaVXByaUdaMHZlNzhINGtsUmxFaHhlNFY0ZmFDUW5LbHRoa0ZORGtWaUdKWUR6Rk9QbVdTMVJrS2daa1JfTGs1YUp2aUhSZXBiSWN2TndwOVYyMWxNRVd4bEw3WWpUSUfSAd4BQVVfeXFMTkNjd29VYmozLXJEQ1JISENwXzF2bmJwQWYxLUM0OG1zd2F4NzZjaDBOOHZfRDBUUU9mek5sYnp1M1NjeUlTMjR3X2FSSFVxcVJZRi1rS2RLZC1fMGVfc1BQOTBTcmRoaWZzYXBtdE1HZkhsTmFoYnFjQlMxUHlEZVI5UHRGM1dMZ2diOGRjbzNnZlhoS0dYV1AxUXRhZ3psZmk2VG84amVvRnFTZkRfWnhiZDhydXhLNFg1bzJWOEdDalRrRWs3a2dDV1JSbFhJVDVEUE56TUtkT2ZZSVRB?oc=5",
       "published": "Thu, 24 Dec 2026 05:40:15 GMT",
-      "source": "ETHospitalityWorld"
+      "source": "ET HospitalityWorld"
     },
     {
       "stream": "Goa tourist arrivals",
-      "title": "Goa records 50% rise in tourist footfall since 2022, number of foreign visitors triples - DD News",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOYnZLdVFSa2F5bmF4ajB5MEJuZHMyVzlYUVJURkowcTFfU2g2WmZGM09MeURHNFFBTk5YYkY4VFVVRWV0aExQNXFJVFIyMlNBX3o3eFhQcVdLam1WNnAzZEI0YjgwNzhNNElGYkJmZDlyUUVBRHd4XzlmQzFTajlLYUZRcEtYbFVEQ0tXU2lNalBvNVNtWGNybXZQeTJXVjI4b1dkYUItend3a1puZzFJNQ?oc=5",
-      "published": "Thu, 24 Dec 2026 05:19:00 GMT",
-      "source": "DD News"
+      "title": "Is Goa Crowded and Expensive in January 2027? - ItsGoa",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1ZRC0yMlF3YzJQSTNuZTF0VV9fZDBIZmhub1BhM3VqcDUyYW5lUW45NGdnY0FiRUV6d3pDQzBKYVV2eXB5SWw2cVJHTEF2aS1kWkpqN3QzajJVVmthek4wenlCMVNTRFNW?oc=5",
+      "published": "Thu, 24 Dec 2026 05:04:16 GMT",
+      "source": "ItsGoa"
     },
     {
       "stream": "Goa tourist arrivals",
-      "title": "'We are losing out to Vietnam, Thailand': Goa hotel operator flags growing challenges for Indian tourism - Business Today",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQUkN6VUQxYlpDcXlvQlMwOFk0S3lDUkVBMVp5WWNaYUJKX3FLcGVvODJES3FnVDFWQ2h5Vk1yOTZyTVk3M3VvVVdFbl9UOWRJMlE1T0xLdWU5YUF5VVZ2T2xQZkxES0xLR0NhVkc5OWhuaFNwZWdmVmx3UklRRDNIU19ZbV82Z0lKR1VZd29JVEd5ZklzUHVjTlRReEh2VXc0VDR1RE9ub1VmZGJXTG5RWEFlWUVyMlIzdl9ObU9fVFJKWjFmZWNXRG1MTWxvek10ZHNDZTBqeXNZUTZnNXNEUFZHcWYzNllCWnhSeC16XzjSAfYBQVVfeXFMTUNfZm9LdFJoTTQyT3ozR0QwVHhadC1SQVdNNG05b0F4X1RtTU84QkJhd0otZkNpbEw5YjFfd2JPS3ZmV1lVbkpJZzFCaFNvZWZua0g2Q0pTU1BRczFLbGF3T1R1QkdVSGpKT2NqTkUxVFBrUW9yZTZaZGJEeEVudlpnUGRCeGl6MGNDbHNlWVk0ZFhHUExtOUJyZU1GTnBxbV9OOXVieXJiMzR5S29iSnpqVnRtMGJDdDkwM1VZT0VaVjVjbUc0OTlxTXZHRmpmZFVxbkFqZXRoTnVGemZlcUotRVlIOHBzVEdYNFN3QUNjbHFnX21R?oc=5",
-      "published": "Sun, 20 Dec 2026 15:10:06 GMT",
-      "source": "Business Today"
+      "title": "Goa plans 5,000+ new hotel rooms amid slowing tourist arrivals: Where are the next big stays coming up? - IndulgExpress",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxObUdrUHl4ampBX3hsZWdLa04xZl95N240QUF0ay1PLVQ5ckdMWk9DX2t6YVdOa0ZyQ1BmbzdwRUpBcDdzbEtHeDNYX0JwYms5al9KLUNiRVAzbDdoMnN1blg3M2JfdHRNM1NDZjVZZkNTeUs1Mkl5SWc1endGdS1DRGtydU4zM0VXNE16XzhscHF3cXdPMmk2Z3p1OFVmaTF3T1VhbTRUalUwWjU1eVdaSmdHS2V5VHpySXRPX0k3dkg4a05yZ0NOLW1tR3FVaXo5ZFcxOURsT1Bkay1wNmFlQzNB0gHvAUFVX3lxTFA0QVhlVzhTS2ZMcGdTaXlRRmt3cW1CRXNISU9aWmFlRFhFWncxVlU0Wnh5SUJ5NXROV1A4WnI0WnFIOHA1aFZscnYzajBXX2VkTEFCQnVfWXp3YW9uTlNPNnlPRXRJTm95Y1FJRlFIMGt3UjduSldMb205MHdOdmhoQVdKNDZhVjVLcHFxZjg3VHF4anItZmdaM1N0RTNqLTQ3dXNZSHFSbVhmSGRtTUExR09uS1BXTm1DU1ZqQkNWZWNuU2JIbjUtUkNBZlljVXRKalJkeEs3Nm1sZWZpSDEtUHBXWDBjOGFPUWpLaXd3?oc=5",
+      "published": "Tue, 22 Dec 2026 07:15:11 GMT",
+      "source": "IndulgExpress"
     },
     {
       "stream": "Goa tourist arrivals",
-      "title": "Goa records strong tourist arrivals, 4-5 star hotels fully booked - The News Mill",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbjJ0dHR1QThPZ1VKMm5SLVhVMUlvLW1QXzVHLVJNeW1KWmFXZW5uRVA4cF92OW55dTJFdktXZnpsY2hGZFUtMklnaE03SVRlZm00S2taZWU5TGlLVjlJa2M4WTNESVkwM3p4RFVyMGFIMHVTckU1YVhwbVR4b245VkJEdG5vckRleTZXRXlaakQ3SVhjYTM3RzVoWVNFQQ?oc=5",
-      "published": "Wed, 23 Dec 2026 15:38:03 GMT",
-      "source": "The News Mill"
-    },
-    {
-      "stream": "Goa tourist arrivals",
-      "title": "Goa minister doesn't want state to become cheap holiday hotspot like Thailand or Vietnam; says 'Goa is Goa - The Economic Times",
-      "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxQWXd4ZF9xNktlZHZQU2Y1a2h6YkljM1BVcmE4bWxGV0djc09RQUtZaGxrUjZ6UmxTYlowa3VjTzZFaVRYZVhoZWtOSWt5WDgtWVpxcmhZbGQyNU4wVWJ3a0NCMUt0MmtXOFkzRndWQWFpbzRPbHpDeGNjaEEtR1l1U0d3VHdYdlBST1MtVVF2eTdOc09oQXdWSTRZVkl6ZTBpUnNCWEtpY2tqWGF3dHQ3VVdHMjZkZzdMbzVVZzNDempGU0RsQXM1TkU1SWViTm45TE9QcVFRdjJoN0g2Q0lIb0QzT2I3bzhqRUJkbmhuWEdfVzNKdTNSSDdSUm5kUVFPTmFTVlAyb1lOcndWQWp6RlloTy14cDRUdnlVNWoyTHFYRnd4czAzNVJZYVlWczRPU2hjQ3Vya3lsd3dfZkFsREpjeW04eWZtUm5CaNIB0gJBVV95cUxPZEgwckxwMU44enQtV2ZvMkNMblJWaW9hR3BIV0pVc2JuNHpFeDBtUFEtYjk4MUZSdUtHdlNTVUNHV1VUcHY5ZXRFczRWdlI1SFJRcmVJQUl6cEoyWDFwY2g4RUNIV3NpTUkzaExsRVRDUjRMSVpYYmhCWmptR0JJWkxqTnM2dEJRd20xdGl1Wk1hYUFrMFdYbjl5OG5lM2RYRjBpNmFNd25yWXlodUFBYkVoV3ducU5GLUp4clNfMGI3YjV2alFiN3p3QkNtaHJQdlowbmpRVE9PWVZkY1BmalJ6V0ttb2FOTW5RQ01meEdvUkR3TFZsX3NuX195VTktdGEzSFFZTGZYYUFBN3FsVTM0SzgxOHRFSFNnT1BLdE5iYmxQZFlWQ2hJa0FySHg5c2ZvckNXZkVmeUpzbGM5R2F3TWFJZUNGUmJfeFdVMHJmZw?oc=5",
-      "published": "Wed, 23 Dec 2026 05:59:12 GMT",
-      "source": "The Economic Times"
-    },
-    {
-      "stream": "Goa tourist arrivals",
-      "title": "Goa Records Strong Tourism Growth, International Arrivals Rise By 45.2%: Rohan Khaunte - Goemkarponn",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPU09oRlUzS202SXJIaGIwUHpKZEttaUNGbm9MNmFwdFV5Z1QyU195TTAtZ2JwMV93RXJkM2NaUlVRQ3BpMWcyLUNWbVpKc1hOdmJGb29kSk1nVEdWcVFFOXQ0aHNDSlVrVm5xREFLUWJTUHFGeW1nU2h2d0VZeXlGbjhZTTRCWk5kLVB1ampIODJVTHFNWmNmY0tKLVpfeElGbGdROVktS0thbmcw?oc=5",
-      "published": "Thu, 24 Dec 2026 10:48:38 GMT",
-      "source": "Goemkarponn"
+      "title": "Goa's Tourism Makeover: From Visa-On-Arrival To QR-Code Taxis, CM Sawant Reveals Big Plan - NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOV2RVVnlmd2ZyOVAxQ3VGTDQzbm5tZVlwSElaeVQ5QUMwT1VweFZVbXB5MzZqYm16S2F2UjQxNG95UUszOUhwcjFBSjB1bUNVeHcza29Oc0Y0aFBZclR6YjhCSWRWekcwTENIZTVvd3R1cEk1MlQ2bmdZYm9ZYmtrNE5Ba1o3N1dVMGZzWlRfNjZ5ZXVpSDgxZmFGM0lXSHlGT3FkRjd2WlZyalk4ZzEzRjQ1T01telU3YWJNQk5zQW1hRXFIcXRCaG1kcw?oc=5",
+      "published": "Sat, 05 Dec 2026 08:00:00 GMT",
+      "source": "NDTV Profit"
     },
     {
       "stream": "DoT Goa official updates",
-      "title": "Goa battles Bali, Vietnam: Foreign tourists desert beaches, domestic growth hits the brakes - Moneycontrol.com",
-      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPcnlfOV9lZjVkVi0tcXo2bWVzOGVZZ1o3X1VQWXo5YlhlYzhXbUc4WGFhMUZJT2MxWnZ3eEFqelp3VTR3RW9UN2ZTblRDRTJxaWRkWDlrQUNuV0RvUHBpaEJwOGxRaDRsYl9SNk1obGFsc0M1WTd2cVUyazJaeTB2VTRnWUFGWjFZZXRGV1NYZGEtU2lkWWNzd2hQaVF3eGx2clJYSG1yTks3bENxMTUxZnFmZHBKVWZILWRhcEJwR0hDSWhHaTB3YThrTWFDb2swZGZLb2FJLWQ3NEFqaXhUNGZGYmxxZTNHbTFqVi1WMXFZUWfSAfgBQVVfeXFMT2xhV1dzZWVVZTZIZVVRYldSZkJmdlM0cVFzaVBzMlBDcXNFZFBLQ0tETWNuWG82MWdnWGhsZXVkeEp0UHJObUhpekJLY2dmM1dtMGdJZGx6Q2xvX0hQQ0lNa3RUQXNjMy1iOWdTUDJxMUs3WEtWbWd0RkptVllIb0NFZ0dUY1ptaWQycTB2LXNZS3ZmdndRZkNDTFV3Y3JfMjdvMV84ZWRHck9pam0yenJzMTZVLTlTTW8wTFBVVFB1WExNUjZTRUJ5SUZpekpxQl96bmtPcTYyWWg2ektJbmxOY0p4Q0ZVdGJQY0pWZVl5ZVE4TWhfa2s?oc=5",
-      "published": "Wed, 23 Dec 2026 07:28:46 GMT",
-      "source": "Moneycontrol.com"
-    },
-    {
-      "stream": "DoT Goa official updates",
-      "title": "Goa Records 6.14 Million Visitors in Seven Months - safariindia.com",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9FXy1hOXVZWXowdVQ3anRkRXdJZFpSOWp3RnA1cjdQdnd1T3NWVHdYeGpKaDNLYXZ4ZVFFRWxCS2Y4SnBiYVRSRU5BVUllenh0eVhwbXJXbmlTYmtYWmVIU3hYNzJUSlB0NWVCZkNBV0lMNHp0S0I2U1FzM1lvYU0?oc=5",
-      "published": "Tue, 22 Dec 2026 10:42:52 GMT",
-      "source": "safariindia.com"
+      "title": "Spirit of Goa Festival 2026 Brings Goan Flavours to Colva - https://safariindia.com/",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5iSGdoMnZoRm44alA4cFhQQnJKaENJbDlIUFppR3NITmxReDZ0cXRaTFRaZnJ0S1RpbU9OaXdkWmVWcXBJdTM0LW1BWENmMDhEeWlCYmVUMUVjREt0ektBcFdkSm1TcEpkN0E?oc=5",
+      "published": "Tue, 29 Dec 2026 10:47:18 GMT",
+      "source": "https://safariindia.com/"
     },
     {
       "stream": "DoT Goa official updates",
@@ -208,17 +216,38 @@
     },
     {
       "stream": "DoT Goa official updates",
+      "title": "Foreign tourist arrivals in Goa drop 18.3 pc in January-November - Media India Group",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdlh3OVpNSThOWVNYWDUtZmRMLWk3cnBVdi1YaUp6cXRMNEY2SmRfVG1aLXBRVmd2cW9yeHB0WWFZd2NMaEk1emtsWXZ2OHpub000eVBuNkRxa29nTTE4M3MyM0pCRzVWalFHdHcxWVBkeDV5Z2ZWSEpLdVNDSmFvTXZTeW85RWg4dGVORmk5bjY1TjJhTWphaFlObw?oc=5",
+      "published": "Mon, 14 Dec 2026 09:57:15 GMT",
+      "source": "Media India Group"
+    },
+    {
+      "stream": "DoT Goa official updates",
+      "title": "Goa battles Bali, Vietnam: Foreign tourists desert beaches, domestic growth hits the brakes - Moneycontrol.com",
+      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPcnlfOV9lZjVkVi0tcXo2bWVzOGVZZ1o3X1VQWXo5YlhlYzhXbUc4WGFhMUZJT2MxWnZ3eEFqelp3VTR3RW9UN2ZTblRDRTJxaWRkWDlrQUNuV0RvUHBpaEJwOGxRaDRsYl9SNk1obGFsc0M1WTd2cVUyazJaeTB2VTRnWUFGWjFZZXRGV1NYZGEtU2lkWWNzd2hQaVF3eGx2clJYSG1yTks3bENxMTUxZnFmZHBKVWZILWRhcEJwR0hDSWhHaTB3YThrTWFDb2swZGZLb2FJLWQ3NEFqaXhUNGZGYmxxZTNHbTFqVi1WMXFZUWfSAfgBQVVfeXFMT2xhV1dzZWVVZTZIZVVRYldSZkJmdlM0cVFzaVBzMlBDcXNFZFBLQ0tETWNuWG82MWdnWGhsZXVkeEp0UHJObUhpekJLY2dmM1dtMGdJZGx6Q2xvX0hQQ0lNa3RUQXNjMy1iOWdTUDJxMUs3WEtWbWd0RkptVllIb0NFZ0dUY1ptaWQycTB2LXNZS3ZmdndRZkNDTFV3Y3JfMjdvMV84ZWRHck9pam0yenJzMTZVLTlTTW8wTFBVVFB1WExNUjZTRUJ5SUZpekpxQl96bmtPcTYyWWg2ektJbmxOY0p4Q0ZVdGJQY0pWZVl5ZVE4TWhfa2s?oc=5",
+      "published": "Wed, 23 Dec 2026 07:28:46 GMT",
+      "source": "Moneycontrol.com"
+    },
+    {
+      "stream": "DoT Goa official updates",
       "title": "From temple trails to monsoon adventures, Goa reinvents its tourism pitch - The Hindu",
       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxORkNKWGhHdU1kV2pUb3NoUEpSVzExa3QtTzhXUUptbi05VXctaDE3RUtkMGxmOGRqazZfZWJMems1cWZKS0ZGeU5ucmF6N2lFXzR6cDE1bmlmU3YwYlpuMTFtZEFLdGQ3V3NHV3Q5amFIZ1c5bVMyS19QQVVQYmJUOWpWT2g1cHhFdEwxaTI3cWRQekRoVXJHSzM3NXp3d1hUY3g4UXpPRzFuN0hyVDFUb1lnLVgzQnlUWTNsekgybjV3ajVhd3RBMnVWcV9RdWlp0gHXAUFVX3lxTE1BOFBBS25vbThydVZVQUZObnpNLU00VEx1bFFUOE5YVzNUMHREekR6WTlMX2M3WUZ4S2NoeEFwTmZXdl9TSzhTYXVZYVdKd05kYzJyWVV0NTlqeEZaLVQ4eFp0TXk0OEltdk1XZEhsaVNfQUt4THBEeHhFRzhPWDF1cEw5TnhidWJtdE83aXgzbG1jRnNtRFdpeU1fUGd4SnB6bmNuSU5JeXI1Mno3Z041Q3BTV0VsQzNreHRWbkZFaldBYTlqdk1PZVBabDlBUzliUFluTFlr?oc=5",
       "published": "Wed, 09 Dec 2026 08:00:00 GMT",
       "source": "The Hindu"
     },
     {
-      "stream": "DoT Goa official updates",
-      "title": "Tourist arrivals in Goa increase during monsoon by 1.32% in 2026 - The News Mill",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVGtIbmR6V3BIWmEyTWxxSmNjTi1lMUR0X1Bld016bEZQdm1TSXFyT3BsUi1kYVFBMVZPTTkzWm5NLVFzNVBqTlFpYTVRc2JMb21BUXhNYmJ2UHk3VHV4OVdSYlpaU3NNbUlPZG1TSmFYMGJFcV9LOGFUQ0NENmFadzM5b2pjS092ckpCNURjYmNkaEZ2Wl9VT3hvTUc?oc=5",
-      "published": "Sun, 13 Dec 2026 08:00:00 GMT",
-      "source": "The News Mill"
+      "stream": "Goa beaches & infrastructure",
+      "title": "Goa Taxi Row: Startup CEO Says Driver Charged Rs 700 Extra For Second Beach Drop - NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTWJpM1NUeGhZU0Y3NVJ6UVVQczg0SzJ2Z285V3hpRzVaei1EdWY3bFAxMmgwT3hyVlVkVTJ4RDljX3VVbkgxNHA3NkR1QXV3UXhVNGlfZGtJeE1TNFY3MUJWdzd2dU9reEQ3TnZVbDYxcjVBcHpjYVV1TkhKTEJQXzZYenEwS0g1YjlYTkRxSUhEZjBOcVdSZzQwZVFQcnZ0TlJTWVBpNklScEx0aVU0RTRyMDNjQk5CVkJMWjI1WUd5d9IBygFBVV95cUxOZHNBX1hOcEc5ODhSSzBLc2NMYlhabjFCSmNvRmJXNkNBT1F2bDJGc3BWaWZiNzVzelU2QzVJZkFqSmk3LXJqQUZ2R09yZUNEdE4wM05WNV9SX2x5WEpFWk5rNU9pd2lBQUtKREFjcS1DYVZ6dGhhejdLb1czaE16WWpjSUVEcDEwLXd6VTJkSnZEbnpFcldad1NraElpcWV1WGt2anlqNUdWcVROMENkVVpuRENQelpEVlMyTGhUVWI3eE9SZGhjTkpB?oc=5",
+      "published": "Fri, 25 Dec 2026 14:33:44 GMT",
+      "source": "NDTV Profit"
+    },
+    {
+      "stream": "Goa beaches & infrastructure",
+      "title": "Entrepreneur's Goa Trip Turns Sour, Calls Out Costly Taxis, Dirty Beaches, Poor Hotels - NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOYjh4QWdnajVveVJfX05OdnZPNEdJVW1IZTNET2pBLW1lQ1ptRHprTTdETnVTbUMtbkRnSDlCTXNROWJBclVFZzF1Q3hQaUNvbTZSRzZGOFVCQ0VZX0tfNlBXa2Z2VDJoTk5yMlo1RUMzdWppaklHendybzBxTjJITTBSUGY5eTBlRGUzZW1oTWlkT2RTZFRmUkJ3cEc2NWtRQllIWl9aNEhPWEVNQnhOU0lqUWRqM0RBX1o2TGJJYWhUMFRtYXc?oc=5",
+      "published": "Sat, 26 Dec 2026 09:29:49 GMT",
+      "source": "NDTV Profit"
     },
     {
       "stream": "Goa beaches & infrastructure",
@@ -229,6 +258,13 @@
     },
     {
       "stream": "Goa new restaurants & openings",
+      "title": "Best Brunch in Goa in January 2027: New Year's Day Brunches, Sunday Buffets and Cafes - ItsGoa",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5id1k1UkpJU2xCbXBCcHhQRHVlS3R1VC0zRk9KbTZESEhRSWpuTTRFYmxNQ1Y1WnA3dTdVWWlPd1hXSFdSTHJYOEo0eFZmZDlUaEFYRXlkcG9xa25nX3ZMRllycHV3UQ?oc=5",
+      "published": "Thu, 24 Dec 2026 07:00:00 GMT",
+      "source": "ItsGoa"
+    },
+    {
+      "stream": "Goa new restaurants & openings",
       "title": "The Best New Restaurants in Goa in 2026 - Time Out Worldwide",
       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9iWm9CSWFHa0JUTXF2dktpTVZLRjRyT0xXZDRVbjBTVmZWalpLV1pFc2E1cWtpcWlJLW9PZ3VHZUJUN0dUaHItRFhfTnhMRW11LXlON2dOSXhhNlZnTDhvQXYtbHlFbE13eUNjRkgybkRDNFVhVENPNFZVMA?oc=5",
       "published": "Wed, 28 Oct 2026 07:00:00 GMT",
@@ -236,38 +272,31 @@
     },
     {
       "stream": "Goa new restaurants & openings",
-      "title": "New restaurants in Goa in 2026 - Condé Nast Traveller India",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5VWTJoajd4Q1lMZm5ZMWlQSEZKY1NEWkVuUGRiWXZoVWpNeVp1MGNEb2ZScmpuakRRQ0dDMmN0bXBXTWVfZkZJVzNKVE41Mnh4c3BZYmg5Q0VvSXh3VTNfQVZZZVB2d1d0YnBnTU5PbloxUQ?oc=5",
-      "published": "Tue, 21 Jul 2026 07:00:00 GMT",
+      "title": "New Year 2027 Party In Lucknow: 7 Best Places, Events To Book, And Where To Celebrate - Herzindagi",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNS1XbjFuZHZOeUNadS11eTdFSkZwaFJGeGxkY3NQMXhBM3YwbHlyend1NEhVazFxaUxBVk8yT2w3QTRiVUhqQmpsak9TOEp2RVNHSmpKVGpIaVFVM1FkaUFBQ3d0dXFSSE94VDJTNEhHN2NPMzE0SXFoZ1BHRG8xY1k1TjczY0hZbmxKS2RrR0ppWURqT3VJNzJrMmxPaFBwOE1PYi1jZVF2UE1WZFh4VVRjVHNVQnN1cGcxcVkzdXFwYzZDcElleG9Wc3RqLXlqaU9oM05R0gHcAUFVX3lxTE85eDJ3YkVOeWdfUndPVHlZcU5BM21ZRHUxeU5LU1NRUzhveWJBcllXUUlPeDVFWFJOT3BKZzBCZHEzTzBOX0thNFE5RzlUdW5yajVacEZFMExZTVQyM3RYTXkzeVBJdU04ZV9NSjNFZWVJdzdudldoRzRES0tvQTNZU0RwelhxaC1nTUtkME1FQ3Vpd2dPcnhROWJhOEoyTFlIZU1KaXg1X2hKZ1FwTlZUX0kxR2ZZekd4Ynd1ZWdtb3BiRkhLN3IwWXJMU1pScVhJTnNESXk5YWo1N0s?oc=5",
+      "published": "Thu, 31 Dec 2026 08:27:07 GMT",
+      "source": "Herzindagi"
+    },
+    {
+      "stream": "Goa new restaurants & openings",
+      "title": "The best sundowner spots in Goa in 2025 - Condé Nast Traveller India",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE04cUpBR0xXOWVuZ2ZHUDdNcWJSZHFvOHBDejVaZzA5SFJZQXZuYmdFa0xVT0JjVmZHMDRYeUtrZmszS19YSFpiZ3NuTXF1ME5oTmJzWENsSnNCMV96ZmoyVjcycmZmcWgyR1VzWUZTQm5IX28?oc=5",
+      "published": "Fri, 27 Nov 2026 08:00:00 GMT",
       "source": "Condé Nast Traveller India"
     },
     {
       "stream": "Goa new restaurants & openings",
-      "title": "The best restaurants in North Goa - Condé Nast Traveller India",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBpWWRObjB2eVpYa1QtV3VqRE9ERHdOMTBNVnN6VHZNOGJOeVdubVFjOHFqRXZBVlJYNEVWRVR0NTlaVDUxSFdNUmNSWW4zZk5nWFloOVdBS3ZJV3dncEhucVBGX3RPSDJxREs1SXVCSkRTd0tKblE?oc=5",
-      "published": "Sun, 06 Sep 2026 07:00:00 GMT",
-      "source": "Condé Nast Traveller India"
+      "title": "The 15 best Sunday hotel brunches in Mumbai – plus Christmas and New Year specials - Time Out Worldwide",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE14SUFwbnZCWTJQRWg1R1ozR2hWdFlUcDhwc0luc2tURTF1MXhsME1wNkQ1ZlFpLW9ZSmlTRVhvVmNDZHA4My1jcE1POG0yTFAxRDFQWkYyZ1lyWHcyeWZXeEtmRnJVQUV6SUZPSnp4dmgtaXJRTXc?oc=5",
+      "published": "Tue, 22 Dec 2026 08:00:00 GMT",
+      "source": "Time Out Worldwide"
     },
     {
       "stream": "Goa new restaurants & openings",
-      "title": "7 new restaurants and bars in Goa to check out this summer - Architectural Digest India",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONUdyekRveE1aNVIzN3phZU1BWUlickQ0Ry1sbThDUzVpbHlKQ21TeVJiWkZmSU1GelhFT1dJSWNTY1FycG9JZEhHZVRtcUdZSGhlX1hwdUNVeFdrc2ZWZG1CWjl6T0NPZXRPSk1vZlJyUjdBVnRQR1ZsaDFaOWwwLWdQVXJfaXA0UVg5aUxFc3JHa0tyYlRIOVgyUDNGdUdIYlE?oc=5",
-      "published": "Sat, 21 Mar 2026 07:00:00 GMT",
-      "source": "Architectural Digest India"
-    },
-    {
-      "stream": "Goa new restaurants & openings",
-      "title": "Fresh tables, fresh menus: New restaurants in Mumbai worth trying in August 2026 - Lifestyle Asia Hong Kong",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaURGb2ZpRTEwVHVHV3dXMkJVRmNoVlhBZ2lfem94MlMtWVJHWTNKWTFIOWFBNTJLbkNyeGR3c3VZOUNGQk13Y05jQTJTaFc0Z25ncGRQNi0wWmZvejlHRGJEMm9fVWV2clA2NGZtYlR4Wmdvang1RmEyX184TFBMLXV0NGFWY3M1dHp5YTRILTB3SkJueTRiMml4ZFdvOVhXMks1TjFrOUdFTm_SAbABQVVfeXFMTTNKSTM5MU9UR3JEQnRtZjB4QzNmSklwR3FXZDFsSzZqajN1dDhWMmFxY1pUVWhzWjhCVnF6ZExhS3NNNEx1X2poLUtSbUZ1ZzhpSk44R1ZTYk10YjFOcFN0UENfNGEwZnR2b0poYkwyckQxa0Jvb1FFbVBoUEVOdHJoQVhic1lXMFBZU0lTLUo2UXN6NW1DM1M2VVlEU3hwTXoybWtuUnczREM0QWFjSU0?oc=5",
-      "published": "Mon, 17 Aug 2026 07:00:00 GMT",
-      "source": "Lifestyle Asia Hong Kong"
-    },
-    {
-      "stream": "Goa new restaurants & openings",
-      "title": "From Vaarta To Dupion: 10 New Restaurants Across India To Check Out In April 2026 - Curly Tales",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVjlwcGczTm02bUFoZHBlYzFtbUxETkU2OXZTMGpqSWx5el9PaFZLekJ5YU9xX1ZZV3o1OGlLUHdZS2xrbmRWcnE1bnFxdWc0TzRVZWRhY3ltUy12Tm5NMVVDTHdIYUI4Q2puMEVDd2ZSSG1yZUxRNU4xdjhoQUpVSEU3YzBzTTJ3TGdQVG5JVkJDdVk4MmRScnlBYmh2Tk1GQnBzem5nSFhuNGvSAbABQVVfeXFMT0dWZVlNU2J2aTJ0R3VNYVloME1BR3ZGQUJ1YnRhVXBNWWw5Wl95SkhEMG9ERU9WSllvQTczMHN6Y0JIWjhfenhnN2dTeFpHUFVaejN1VlRkRkJXam51WHJSY1Q2a2ZrNDVUNE1MMndKaTRXVjg5X1pkSlFlSnRiczQ2Vmo5V1JMak1uaXl1R055YWdpZnlZV2QydmFLNDMyUk82QzdrdmtGZTJrZE1NVkg?oc=5",
-      "published": "Wed, 01 Apr 2026 07:00:00 GMT",
-      "source": "Curly Tales"
+      "title": "New Year's Day in Goa 2027: Brunches, Quiet Beaches, What's Open - ItsGoa",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQbHZ2MThlSk9EaTVwN1ExR2g1b1c3SENna1h0anpqVEJPRHUzUE5VaWVVV3RtRWczX3JfdGw3TVVjWDlSSk5UVDNkYXdKREpOZzlGbU8zS0c1LW54V2VoUnlHR2lVakk0LWJlWDhJVS0yM0xOM1BoWlpELUF3NW9hejNHaw?oc=5",
+      "published": "Mon, 14 Dec 2026 08:00:00 GMT",
+      "source": "ItsGoa"
     }
   ]
 }

@@ -2,6 +2,10 @@
   "latest": "reports/latest_report.md",
   "reports": [
     {
+      "month": "2027-01",
+      "file": "reports/monthly_report_2027-01.md"
+    },
+    {
       "month": "2026-12",
       "file": "reports/monthly_report_2026-12.md"
     }
